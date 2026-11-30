@@ -853,7 +853,7 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 <div class="menu-logo-ring">
 <svg class="svg-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 6 3 4-1 5H10l-1-5 3-4Z"/><path d="M12 2v4"/><path d="m4.93 10.93 4.07-.93"/><path d="m19.07 10.93-4.07-.93"/><path d="m6.5 18.5 3.5-3.5"/><path d="m17.5 18.5-3.5-3.5"/></svg>
 </div>
-<div class="btn-soft" style="display:inline-flex;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;margin-bottom:6px;">2026–27 DÜNYA SÜRÜMÜ · 7 LİG · v151</div>
+<div class="btn-soft" style="display:inline-flex;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;margin-bottom:6px;">2026–27 DÜNYA SÜRÜMÜ · 7 LİG · v152</div>
 <h1 style="font-size:24px;font-weight:800;margin:0 0 4px;letter-spacing:-0.02em;">Soccer Simulator</h1>
 <p style="font-size:12px;color:var(--muted);margin:0;">Kendi teknik direktörlük kariyerini kur ve yönet.</p>
 </div>
@@ -1174,139 +1174,140 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 </div>
 </section>
 <!-- TAB 2: TACTICS -->
-<section id="tab-tactics" class="hidden stack-md">
-<div class="tab-scene-banner scene-tactics-bg">
-<svg class="scene-art" viewBox="0 0 600 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<rect x="20" y="12" width="560" height="106" rx="10" fill="none" stroke="#86efac" stroke-opacity="0.35" stroke-width="2"/>
-<line x1="300" y1="12" x2="300" y2="118" stroke="#86efac" stroke-opacity="0.3" stroke-width="2"/>
-<circle cx="300" cy="65" r="28" fill="none" stroke="#86efac" stroke-opacity="0.35" stroke-width="2"/>
-<circle cx="150" cy="48" r="7" fill="#34d399" opacity="0.8"/><circle cx="220" cy="82" r="7" fill="#34d399" opacity="0.8"/><circle cx="390" cy="45" r="7" fill="#38bdf8" opacity="0.8"/><circle cx="450" cy="84" r="7" fill="#38bdf8" opacity="0.8"/>
-<path d="M160 48 Q260 22 375 44" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.75"/>
-<path d="M230 82 Q330 105 436 84" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.75"/>
-</svg>
-<div class="scene-fg"><div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#6ee7b7;">SOYUNMA ODASI &amp; TAKTİK TAHTASI</div><div style="font-size:14px;font-weight:800;">Diziliş, Oyun Planı &amp; Antrenman</div></div>
-<div class="scene-fg" style="font-size:20px;">📋</div>
+<section id="tab-tactics" class="hidden stack-sm">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:rgba(15,23,42,0.82);border:1px solid var(--border);border-radius:11px;padding:4px;">
+  <button type="button" data-v152-tac-tab="squad" style="padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.22);color:#6ee7b7;cursor:pointer;">⚽ Kadro</button>
+  <button type="button" data-v152-tac-tab="plan" style="padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid transparent;background:transparent;color:#94a3b8;cursor:pointer;">🎛️ Oyun Planı</button>
+  <button type="button" data-v152-tac-tab="train" style="padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid transparent;background:transparent;color:#94a3b8;cursor:pointer;">🏋️ Antrenman</button>
 </div>
-<div class="surface stack-sm" style="padding:10px 12px;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:11.5px;font-weight:800;">Haftalık Antrenman Odağı</span>
-<span id="trainingActiveHint" style="font-size:10.5px;color:var(--accent-text);font-weight:700;">Bitiricilik</span>
+
+<!-- PANE 1: KADRO & SAHA (Default — zero scrolling to see XI!) -->
+<div id="v152TacPane_squad" class="stack-sm">
+  <div class="surface" style="padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:140px;">
+      <select id="formationSelect" style="font-size:12px;font-weight:800;padding:6px 10px;border-radius:8px;width:auto;min-width:108px;">
+        <option value="4-2-3-1">4-2-3-1</option>
+        <option value="4-3-3">4-3-3</option>
+        <option value="4-4-2">4-4-2</option>
+        <option value="4-1-4-1">4-1-4-1</option>
+        <option value="4-3-1-2">4-3-1-2</option>
+        <option value="4-2-2-2">4-2-2-2</option>
+        <option value="4-3-2-1">4-3-2-1</option>
+        <option value="4-5-1">4-5-1</option>
+        <option value="4-1-2-1-2">4-1-2-1-2 (Elmas)</option>
+        <option value="4-4-1-1">4-4-1-1</option>
+        <option value="3-5-2">3-5-2</option>
+        <option value="3-4-3">3-4-3</option>
+        <option value="3-4-2-1">3-4-2-1</option>
+        <option value="3-4-1-2">3-4-1-2</option>
+        <option value="5-3-2">5-3-2</option>
+        <option value="5-4-1">5-4-1</option>
+        <option value="5-2-3">5-2-3</option>
+      </select>
+      <div style="display:flex;align-items:baseline;gap:4px;">
+        <span style="font-size:10.5px;color:var(--muted);font-weight:700;">ORT</span>
+        <strong id="tacticsAvgOvr" style="font-size:15px;color:var(--accent-text);">84</strong>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="autoPickBtn" type="button" class="btn btn-soft" style="padding:6px 10px;font-size:11px;">✨ En İyi 11</button>
+      <button id="toggleBenchViewBtn" type="button" class="btn btn-ghost" style="padding:6px 9px;font-size:11px;">Yedek (<span id="tacticsBenchCount">0</span>)</button>
+    </div>
+  </div>
+  <div id="swapHintBanner" style="padding:2px 4px;font-size:10.5px;color:var(--muted);text-align:center;">
+    <span id="swapHintText">Oyuncu değiştirmek için dokun · Mevki dışı sarı halka ile görünür</span>
+  </div>
+  <div class="tactics-layout stack-sm">
+    <div id="pitch2d" class="pitch-2d"></div>
+    <div class="stack-sm" style="margin-top:0;">
+      <div id="benchRail" class="bench-rail"></div>
+      <div id="benchList" class="stack-sm hidden"></div>
+    </div>
+  </div>
 </div>
-<div class="train-pills">
-<button type="button" data-train-focus="attack" class="train-btn active">🎯 Bitiricilik <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">Maçta +Hücum bonusu</span></button>
-<button type="button" data-train-focus="defense" class="train-btn">🛡️ Savunma &amp; Duran Top <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">Maçta +Defans bonusu</span></button>
-<button type="button" data-train-focus="fitness" class="train-btn">⚡ Kondisyon Toparlama <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">+Ekstra dayanıklılık</span></button>
-<button type="button" data-train-focus="youth" class="train-btn">🌱 Genç Gelişimi <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">U23 hızlı OVR artışı</span></button>
+
+<!-- PANE 2: OYUN PLANI & ROLLER -->
+<div id="v152TacPane_plan" class="hidden stack-sm">
+  <div class="surface stack-sm" style="padding:12px;">
+    <div style="font-size:11.5px;font-weight:800;color:#e2e8f0;">Oyun Planı</div>
+    <div class="tactics-controls" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">
+      <div>
+        <label for="mentalitySelect">Anlayış</label>
+        <select id="mentalitySelect">
+          <option value="asiri_defans">Aşırı Defans</option>
+          <option value="defansif">Defansif</option>
+          <option value="dengeli">Dengeli</option>
+          <option value="hucum">Hücum</option>
+          <option value="asiri_hucum">Aşırı Hücum</option>
+        </select>
+      </div>
+      <div>
+        <label for="tempoSelect">Tempo</label>
+        <select id="tempoSelect">
+          <option value="dusuk">Düşük</option>
+          <option value="normal">Normal</option>
+          <option value="yuksek">Yüksek</option>
+        </select>
+      </div>
+      <div>
+        <label for="pressSelect">Pres Şiddeti</label>
+        <select id="pressSelect">
+          <option value="dusuk">Düşük (Geride Bekle)</option>
+          <option value="orta">Orta (Dengeli)</option>
+          <option value="yuksek">Yüksek (Önde Pres)</option>
+        </select>
+      </div>
+      <div>
+        <label for="passingSelect">Pas Stili</label>
+        <select id="passingSelect">
+          <option value="kisa">Kısa Pas</option>
+          <option value="karisik">Karışık</option>
+          <option value="uzun">Uzun / Direkt</option>
+        </select>
+      </div>
+      <div style="grid-column:1 / -1;">
+        <label for="attackSideSelect">Hücum Yönü</label>
+        <select id="attackSideSelect">
+          <option value="dengeli">Dengeli</option>
+          <option value="kanat">Kanatlardan</option>
+          <option value="merkez">Merkezden</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="surface stack-sm" style="padding:12px;">
+    <div style="font-size:11.5px;font-weight:800;color:#e2e8f0;">Takım Rolleri</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;">
+      <div>
+        <label for="roleCaptainSelect" style="display:block;font-size:10px;color:#fbbf24;font-weight:700;margin-bottom:3px;">©️ Kaptan</label>
+        <select id="roleCaptainSelect" style="font-size:11px;padding:6px;"></select>
+      </div>
+      <div>
+        <label for="rolePenaltySelect" style="display:block;font-size:10px;color:#34d399;font-weight:700;margin-bottom:3px;">🎯 Penaltıcı</label>
+        <select id="rolePenaltySelect" style="font-size:11px;padding:6px;"></select>
+      </div>
+      <div>
+        <label for="roleFreeKickSelect" style="display:block;font-size:10px;color:#38bdf8;font-weight:700;margin-bottom:3px;">⚡ Frikikçi</label>
+        <select id="roleFreeKickSelect" style="font-size:11px;padding:6px;"></select>
+      </div>
+    </div>
+  </div>
 </div>
-</div>
-<div class="surface stack-sm" style="padding:10px 12px;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:11.5px;font-weight:800;">Takım Rolleri &amp; Duran Top Uzmanları</span>
-<span style="font-size:10px;color:var(--muted);">Maç motoruna etki eder</span>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-<div>
-<label for="roleCaptainSelect" style="display:block;font-size:10px;color:#fbbf24;font-weight:700;margin-bottom:3px;">©️ Kaptan</label>
-<select id="roleCaptainSelect" style="font-size:11px;padding:6px;"></select>
-</div>
-<div>
-<label for="rolePenaltySelect" style="display:block;font-size:10px;color:#34d399;font-weight:700;margin-bottom:3px;">🎯 Penaltıcı</label>
-<select id="rolePenaltySelect" style="font-size:11px;padding:6px;"></select>
-</div>
-<div>
-<label for="roleFreeKickSelect" style="display:block;font-size:10px;color:#38bdf8;font-weight:700;margin-bottom:3px;">⚡ Frikikçi</label>
-<select id="roleFreeKickSelect" style="font-size:11px;padding:6px;"></select>
-</div>
-</div>
-</div>
-<div class="surface" style="padding:12px;">
-<div class="tactics-controls">
-<div>
-<label for="formationSelect">Diziliş</label>
-<select id="formationSelect">
-<option value="4-2-3-1">4-2-3-1</option>
-<option value="4-3-3">4-3-3</option>
-<option value="4-4-2">4-4-2</option>
-<option value="4-1-4-1">4-1-4-1</option>
-<option value="4-3-1-2">4-3-1-2</option>
-<option value="4-2-2-2">4-2-2-2</option>
-<option value="4-3-2-1">4-3-2-1</option>
-<option value="4-5-1">4-5-1</option>
-<option value="4-1-2-1-2">4-1-2-1-2 (Elmas)</option>
-<option value="4-4-1-1">4-4-1-1</option>
-<option value="3-5-2">3-5-2</option>
-<option value="3-4-3">3-4-3</option>
-<option value="3-4-2-1">3-4-2-1</option>
-<option value="3-4-1-2">3-4-1-2</option>
-<option value="5-3-2">5-3-2</option>
-<option value="5-4-1">5-4-1</option>
-<option value="5-2-3">5-2-3</option>
-</select>
-</div>
-<div>
-<label for="mentalitySelect">Anlayış</label>
-<select id="mentalitySelect">
-<option value="asiri_defans">Aşırı Defans</option>
-<option value="defansif">Defansif</option>
-<option value="dengeli">Dengeli</option>
-<option value="hucum">Hücum</option>
-<option value="asiri_hucum">Aşırı Hücum</option>
-</select>
-</div>
-<div>
-<label for="tempoSelect">Tempo</label>
-<select id="tempoSelect">
-<option value="dusuk">Düşük</option>
-<option value="normal">Normal</option>
-<option value="yuksek">Yüksek</option>
-</select>
-</div>
-<div>
-<label for="pressSelect">Pres Şiddeti</label>
-<select id="pressSelect">
-<option value="dusuk">Düşük (Geride Bekle)</option>
-<option value="orta">Orta (Dengeli)</option>
-<option value="yuksek">Yüksek (Önde Pres)</option>
-</select>
-</div>
-<div>
-<label for="passingSelect">Pas Stili</label>
-<select id="passingSelect">
-<option value="kisa">Kısa Pas</option>
-<option value="karisik">Karışık</option>
-<option value="uzun">Uzun / Direkt</option>
-</select>
-</div>
-<div>
-<label for="attackSideSelect">Hücum Yönü</label>
-<select id="attackSideSelect">
-<option value="dengeli">Dengeli</option>
-<option value="kanat">Kanatlardan</option>
-<option value="merkez">Merkezden</option>
-</select>
-</div>
-</div>
-</div>
-<div id="swapHintBanner" class="elevated" style="padding:9px 12px;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;">
-<span id="swapHintText">Oyuncu değiştirmek için dokun. Mevki dışı oyuncular sarı halka ile uyarı verir.</span>
-<button id="autoPickBtn" type="button" class="btn btn-soft" style="padding:5px 10px;font-size:11px;">En İyi 11</button>
-</div>
-<div class="tactics-stat-row">
-<div class="tactics-stat-box">
-<span style="font-size:11px;color:var(--muted);font-weight:600;">İlk 11 Ort.</span>
-<strong id="tacticsAvgOvr" style="font-size:15px;color:var(--accent-text);">84</strong>
-</div>
-<div class="tactics-stat-box">
-<span style="font-size:11px;color:var(--muted);font-weight:600;">Yedekler (<span id="tacticsBenchCount">0</span>)</span>
-<button id="toggleBenchViewBtn" type="button" class="btn btn-soft" style="padding:3px 8px;font-size:10px;">Liste</button>
-</div>
-</div>
-<div class="tactics-layout stack-sm">
-<div id="pitch2d" class="pitch-2d"></div>
-<div class="stack-sm" style="margin-top:0;">
-<div id="benchRail" class="bench-rail"></div>
-<div id="benchList" class="stack-sm hidden"></div>
-</div>
+
+<!-- PANE 3: ANTRENMAN -->
+<div id="v152TacPane_train" class="hidden stack-sm">
+  <div class="surface stack-sm" style="padding:12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:12px;font-weight:800;">Haftalık Antrenman Odağı</span>
+      <span id="trainingActiveHint" style="font-size:11px;color:var(--accent-text);font-weight:700;">Bitiricilik</span>
+    </div>
+    <div class="train-pills">
+      <button type="button" data-train-focus="attack" class="train-btn active">🎯 Bitiricilik <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">Maçta +Hücum bonusu</span></button>
+      <button type="button" data-train-focus="defense" class="train-btn">🛡️ Savunma &amp; Duran Top <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">Maçta +Defans bonusu</span></button>
+      <button type="button" data-train-focus="fitness" class="train-btn">⚡ Kondisyon Toparlama <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">+Ekstra dayanıklılık</span></button>
+      <button type="button" data-train-focus="youth" class="train-btn">🌱 Genç Gelişimi <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">U23 hızlı OVR artışı</span></button>
+    </div>
+  </div>
 </div>
 </section>
 <!-- TAB 3: CALENDAR -->
@@ -1482,6 +1483,16 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 </section>
 <!-- TAB 6: MANAGER / TEKNİK DİREKTÖR -->
 <section id="tab-manager" class="hidden stack-lg">
+<div class="surface" style="padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+  <div>
+    <div style="font-size:12px;font-weight:800;">💾 Kariyer Yedekleme</div>
+    <div style="font-size:10.5px;color:var(--muted);">Kariyerini JSON dosyası olarak sakla veya geri yükle</div>
+  </div>
+  <div style="display:flex;gap:6px;">
+    <button id="v152QuickExportBtn" type="button" class="btn btn-soft" style="padding:6px 10px;font-size:11px;">Dışa Aktar</button>
+    <button id="v152QuickImportBtn" type="button" class="btn btn-ghost" style="padding:6px 10px;font-size:11px;">İçe Aktar</button>
+  </div>
+</div>
 <div class="tab-scene-banner scene-office-bg">
 <svg class="scene-art" viewBox="0 0 600 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <rect x="380" y="18" width="170" height="84" rx="6" fill="#0f172a" stroke="#64748b" stroke-opacity="0.45" stroke-width="2"/>
@@ -12820,48 +12831,51 @@ enterCareer = function(careerObj) {
 
       const weights = list.map(p => {
         const pos = p.pos || 'MO';
-        let w = 0.25; // Small floor so ANY outfield player can occasionally pop up (e.g. LB shooting from arc)
+        let w = 0.03; // Very tiny floor so players stay in realistic zones (no CB on wing or RB on left sideline!)
         if (inBox) {
-          if (pos === 'SNT') w = isShot ? 5.6 : 4.2;
-          else if (pos === 'SLK' || pos === 'SGK') w = isShot ? 2.5 : 2.3;
-          else if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = isShot ? 1.6 : 1.8;
-          else if (pos === 'DOS') w = 0.45;
-          else if (pos === 'SLB' || pos === 'SGB') w = 0.35;
-          else if (pos === 'STP') w = 0.22;
+          if (pos === 'SNT') w = isShot ? 7.2 : 5.4;
+          else if (pos === 'SLK' || pos === 'SGK') w = isShot ? 2.8 : 2.5;
+          else if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = isShot ? 1.5 : 1.7;
+          else if (pos === 'DOS') w = 0.20;
+          else if (pos === 'SLB' || pos === 'SGB') w = 0.16;
+          else if (pos === 'STP') w = 0.03; // CBs stay back in open play (only up on set-pieces!)
         } else if (isLeft) {
-          if (pos === 'SLK') w = 4.8;
-          else if (pos === 'SLB') w = 3.6;
-          else if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = 1.45;
-          else if (pos === 'SNT') w = 0.85;
-          else if (pos === 'DOS' || pos === 'STP') w = 0.45;
-          else w = 0.18;
+          if (pos === 'SLK') w = 6.5;
+          else if (pos === 'SLB') w = 5.0;
+          else if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = 1.1;
+          else if (pos === 'SNT') w = 0.45;
+          else if (pos === 'DOS') w = 0.20;
+          else if (pos === 'STP') w = 0.08;
+          else w = 0.02; // Right-side players almost never teleport to left flank!
         } else if (isRight) {
-          if (pos === 'SGK') w = 4.8;
-          else if (pos === 'SGB') w = 3.6;
-          else if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = 1.45;
-          else if (pos === 'SNT') w = 0.85;
-          else if (pos === 'DOS' || pos === 'STP') w = 0.45;
-          else w = 0.18;
+          if (pos === 'SGK') w = 6.5;
+          else if (pos === 'SGB') w = 5.0;
+          else if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = 1.1;
+          else if (pos === 'SNT') w = 0.45;
+          else if (pos === 'DOS') w = 0.20;
+          else if (pos === 'STP') w = 0.08;
+          else w = 0.02; // Left-side players almost never teleport to right flank!
         } else if (edgeBox) {
-          if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = 4.4;
-          else if (pos === 'SLK' || pos === 'SGK') w = 2.4;
-          else if (pos === 'SNT') w = 2.2;
+          if (pos === 'OOS' || pos === 'MO' || pos === 'OS') w = 5.6;
+          else if (pos === 'SLK' || pos === 'SGK') w = 2.5;
+          else if (pos === 'SNT') w = 2.0;
           else if (pos === 'DOS') w = 1.6;
-          else if (pos === 'SLB' || pos === 'SGB') w = 0.55; // Occasional fullback stepping inside to shoot!
-          else w = 0.25;
+          else if (pos === 'SLB' || pos === 'SGB') w = 0.38; // Occasional fullback stepping inside to shoot!
+          else if (pos === 'STP') w = 0.04;
         } else if (deepDef) {
-          if (pos === 'STP') w = 4.4;
-          else if (pos === 'SLB' || pos === 'SGB') w = 3.0;
-          else if (pos === 'DOS') w = 2.8;
-          else if (pos === 'MO' || pos === 'OS') w = 1.3;
-          else w = 0.25;
+          if (pos === 'STP') w = 5.8;
+          else if (pos === 'SLB' || pos === 'SGB') w = 3.8;
+          else if (pos === 'DOS') w = 3.4;
+          else if (pos === 'MO' || pos === 'OS') w = 1.1;
+          else if (pos === 'SLK' || pos === 'SGK') w = 0.10;
+          else w = 0.02; // Striker doesn't receive in deep own defense!
         } else {
           // Central midfield progression
-          if (pos === 'DOS' || pos === 'MO' || pos === 'OS' || pos === 'OOS') w = 4.2;
-          else if (pos === 'SLB' || pos === 'SGB') w = 2.0;
-          else if (pos === 'SLK' || pos === 'SGK') w = 1.7;
-          else if (pos === 'STP') w = 1.5;
-          else if (pos === 'SNT') w = 0.75;
+          if (pos === 'DOS' || pos === 'MO' || pos === 'OS' || pos === 'OOS') w = 5.4;
+          else if (pos === 'SLB' || pos === 'SGB') w = 1.8;
+          else if (pos === 'SLK' || pos === 'SGK') w = 1.4;
+          else if (pos === 'STP') w = 1.2;
+          else if (pos === 'SNT') w = 0.55;
         }
         return w;
       });
@@ -13532,7 +13546,7 @@ enterCareer = function(careerObj) {
       const commitOutcome = (meta) => {
         if (meta && meta.interceptedOnly) {
           if (meta.interceptor) this.bumpRating(meta.interceptor, 0.28);
-          safeFeed(min, `🛡️ ${meta.interceptor ? meta.interceptor.name : 'Savunma'} araya girdi! ${sName}'nin ceza sahasına girişini temiz kesti.`, { type: 'neutral' });
+          safeFeed(min, meta.passIntercepted ? `🛡️ ${meta.interceptor ? meta.interceptor.name : 'Savunma'} pasın arasına girdi ve tehlikeyi başlamadan bitirdi!` : `🛡️ ${meta.interceptor ? meta.interceptor.name : 'Savunma'} araya girdi! ${sName}'nin ceza sahasına girişini temiz kesti.`, { type: 'neutral' });
           this.syncHUD();
           this.renderMomentum();
           return;
@@ -13849,8 +13863,56 @@ enterCareer = function(careerObj) {
 
       let nodes = reverseNodes.reverse();
 
-      // Check if ANY player in the build-up over-dribbled (long run) -> high (~68%) interception risk, low (~22%) counter-attack chance!
+      // Check if ANY pass gets intercepted mid-flight (higher on vertical/forward passes ~14%, lower on lateral/short ~4.5%)
+      // OR if ANY player over-dribbled (long run -> ~68% interception), both with rare (~22%) counter-attack flip!
       let overDribbleRunner = null;
+      let passIntercepted = false;
+      let passCutPoint = null;
+
+      if (!interceptedOnly && !counterInfo && info.defClub && info.outcome !== 'goal' && nodes.length >= 2) {
+        for (let pi = 0; pi < nodes.length - 1; pi++) {
+          const fromNd = nodes[pi];
+          const toNd = nodes[pi + 1];
+          const dxFwd = dir * (toNd.rx - fromNd.x);
+          const absDy = Math.abs(toNd.ry - fromNd.y);
+          const isVerticalPass = (dxFwd >= 11.5 && absDy <= 15.0);
+          const cutProb = isVerticalPass ? 0.14 : 0.045;
+          if (Math.random() < cutProb) {
+            passIntercepted = true;
+            const cutX = clamp(fromNd.x + (toNd.rx - fromNd.x) * 0.62, 10, PITCH_W - 10);
+            const cutY = clamp(fromNd.y + (toNd.ry - fromNd.y) * 0.62, 11.5, PITCH_H - 11.5);
+            passCutPoint = { x: cutX, y: cutY, isVerticalPass };
+            nodes = nodes.slice(0, pi + 1);
+            nodes[pi].isShooter = false;
+            interceptor = this.pickDefenderForDuel(info.defClub, cutX, cutY, isHome);
+            duelPoint = { x: cutX, y: cutY };
+            if (Math.random() < 0.22) {
+              const cIsHome = !isHome;
+              const cDir = cIsHome ? 1 : -1;
+              const cShotX = cIsHome ? (PITCH_W - (10 + Math.random() * 8)) : (10 + Math.random() * 8);
+              const cShotY = clamp(PITCH_H * 0.5 + (Math.random() - 0.5) * 18, 12, PITCH_H - 12);
+              const cShooter = this.pickPlayerForZone(info.defClub, cShotX, cShotY, cIsHome, true, interceptor ? interceptor.id : null) || this.pickAttacker(info.defClub);
+              const cXg = clamp(Number((0.18 + Math.random() * 0.26).toFixed(2)), 0.16, 0.48);
+              const cRoll = Math.random();
+              const cOutcome = cRoll < 0.34 ? 'goal' : (cRoll < 0.42 ? 'post' : 'save');
+              const cGoalY = PITCH_H * 0.5 + (Math.random() - 0.5) * 6.2;
+              counterInfo = {
+                side: cIsHome ? 'home' : 'away',
+                attClub: info.defClub, defClub: info.attClub,
+                shooter: cShooter, assister: interceptor,
+                xg: cXg, outcome: cOutcome,
+                shotX: cShotX, shotY: cShotY,
+                goalX: cIsHome ? (PITCH_W - 0.8) : 0.8,
+                goalY: cGoalY, cDir
+              };
+            } else {
+              interceptedOnly = true;
+            }
+            break;
+          }
+        }
+      }
+
       if (!interceptedOnly && !counterInfo && info.defClub && info.outcome !== 'goal') {
         const odIdx = nodes.findIndex(n => n.isOverDribble);
         if (odIdx !== -1 && Math.random() < 0.68) {
@@ -13913,7 +13975,6 @@ enterCareer = function(careerObj) {
       let badgeText;
 
       if (interceptedOnly && interceptor && duelPoint) {
-        // Defender steps in and kills the long dribble!
         const defIdx = nodes.length;
         nodes.push({
           rx: duelPoint.x, ry: duelPoint.y,
@@ -13924,8 +13985,11 @@ enterCareer = function(careerObj) {
           name: shortNm(interceptor.name),
           role: 'KESİCİ'
         });
+        if (passIntercepted && lastNd) {
+          actions.push({ type: 'pass', fromIdx: nodes.length - 2, toIdx: defIdx, x1: lastNd.x, y1: lastNd.y, x2: duelPoint.x, y2: duelPoint.y, isKey: false });
+        }
         actions.push({ type: 'intercept', nodeIdx: defIdx, x1: duelPoint.x, y1: duelPoint.y, x2: duelPoint.x, y2: duelPoint.y });
-        badgeText = '🛡️ ARAYA GİRDİ!';
+        badgeText = passIntercepted ? '🛡️ PASI KESTİ!' : '🛡️ ARAYA GİRDİ!';
       } else if (counterInfo && interceptor && duelPoint) {
         // Rare thrilling counter-attack flip: Defender intercepts -> sprints/passes forward -> Counter Shooter fires at the OTHER goal!
         const defIdx = nodes.length;
@@ -13952,6 +14016,9 @@ enterCareer = function(careerObj) {
           name: shortNm(counterInfo.shooter ? counterInfo.shooter.name : 'Forvet'),
           role: 'KONTRA'
         });
+        if (passIntercepted && lastNd) {
+          actions.push({ type: 'pass', fromIdx: defIdx - 1, toIdx: defIdx, x1: lastNd.x, y1: lastNd.y, x2: duelPoint.x, y2: duelPoint.y, isKey: false });
+        }
         actions.push({ type: 'intercept', nodeIdx: defIdx, x1: duelPoint.x, y1: duelPoint.y, x2: duelPoint.x, y2: duelPoint.y });
         actions.push({ type: 'dribble', nodeIdx: defIdx, x1: duelPoint.x, y1: duelPoint.y, x2: cMidX, y2: cMidY });
         actions.push({ type: 'pass', fromIdx: defIdx, toIdx: cShootIdx, x1: cMidX, y1: cMidY, x2: cSrx, y2: cSry, isKey: true });
@@ -13982,6 +14049,8 @@ enterCareer = function(careerObj) {
         interceptedOnly,
         hasCounter: !!counterInfo,
         overDribbleRunnerPos: overDribbleRunner ? overDribbleRunner.pos : null,
+        passIntercepted,
+        passWasVertical: !!(passCutPoint && passCutPoint.isVerticalPass),
         nodes,
         actions,
         t: 0,
@@ -13998,7 +14067,7 @@ enterCareer = function(careerObj) {
         repBtn.textContent = `🎬 Tekrar (${info.min}')`;
         repBtn.style.display = 'inline-block';
       }
-      return { hasAssistNode, isHeader: isCrossPlay, assistPlayer, interceptedOnly, interceptor, counterInfo };
+      return { hasAssistNode, isHeader: isCrossPlay, assistPlayer, interceptedOnly, interceptor, counterInfo, passIntercepted };
     },
 
     replayLastChance() {
@@ -14630,6 +14699,12 @@ enterCareer = function(careerObj) {
       this._fullTimeLocked = false;
       this.homeClubRef = home;
       this.awayClubRef = away;
+      // Sync team-colored scoreboard borders for League, Domestic Cup AND European Cup matches!
+      const { hCol: sbH, aCol: sbA } = resolveBroadcastColors(home, away);
+      const hb = document.getElementById('v102HomeBox');
+      const ab = document.getElementById('v102AwayBox');
+      if (hb) { hb.style.borderColor = sbH; }
+      if (ab) { ab.style.borderColor = sbA; }
       this.minuteAccum = 0;
       this.pulsePhase = 0;
       this.activeSide = 'home';
@@ -14685,6 +14760,48 @@ enterCareer = function(careerObj) {
       this.stopLoop();
     }
   };
+
+
+  // v152: Modern 3-subtab Tactics switcher & 1-tap Manager Save Backup/Restore hooks
+  function initV152UI() {
+    const tacTabs = document.querySelectorAll('[data-v152-tac-tab]');
+    if (tacTabs && tacTabs.length) {
+      tacTabs.forEach(btn => {
+        if (btn._v152Bound) return;
+        btn._v152Bound = true;
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-v152-tac-tab');
+          tacTabs.forEach(b => {
+            const on = b.getAttribute('data-v152-tac-tab') === target;
+            b.style.background = on ? 'rgba(16,185,129,0.22)' : 'transparent';
+            b.style.color = on ? '#6ee7b7' : '#94a3b8';
+            b.style.borderColor = on ? 'rgba(16,185,129,0.45)' : 'transparent';
+          });
+          ['squad', 'plan', 'train'].forEach(k => {
+            const pane = document.getElementById('v152TacPane_' + k);
+            if (pane) pane.classList.toggle('hidden', k !== target);
+          });
+        });
+      });
+    }
+    const qExp = document.getElementById('v152QuickExportBtn');
+    if (qExp && !qExp._v152Bound) {
+      qExp._v152Bound = true;
+      qExp.addEventListener('click', () => {
+        const realBtn = document.getElementById('exportSavesBtn');
+        if (realBtn) realBtn.click();
+      });
+    }
+    const qImp = document.getElementById('v152QuickImportBtn');
+    if (qImp && !qImp._v152Bound) {
+      qImp._v152Bound = true;
+      qImp.addEventListener('click', () => {
+        const realInp = document.getElementById('importSavesInput');
+        if (realInp) realInp.click();
+      });
+    }
+  }
+  initV152UI();
 
   window.Match2DEngine = center;
 
