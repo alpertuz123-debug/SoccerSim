@@ -793,15 +793,15 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 #live2dCanvas { display: block; width: 100%; height: 100%; }
 #live2dHudTag { position: absolute; top: 6px; left: 8px; padding: 2px 7px; border-radius: 999px; background: rgba(2,6,23,0.62); color: #e2e8f0; font-size: 9.5px; font-weight: 800; pointer-events: none; letter-spacing: 0.03em; }
 
-/* v158: Split Team-Colored Match Cards, Modern Transfer & Player Profile */
+/* v159: Theme-Adaptive Split Team Cards (Border-Only Colors), Modern Transfer & Player Profile */
 .v158-split-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 .v158-team-box {
-  border-radius: 12px;
-  padding: 10px 9px;
+  border-radius: 14px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -809,18 +809,23 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   text-align: center;
   position: relative;
   overflow: hidden;
-  border: 1.5px solid rgba(255,255,255,0.16);
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .v158-short-code {
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.04em;
   line-height: 1.1;
+  color: var(--text);
 }
 .v158-mgr-name {
   font-size: 10.5px;
   font-weight: 600;
-  opacity: 0.88;
+  color: var(--muted);
   max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -829,11 +834,11 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 .v158-ovr-pill {
   font-size: 10.5px;
   font-weight: 800;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(2,6,23,0.45);
-  border: 1px solid rgba(255,255,255,0.18);
-  color: #f8fafc;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
 }
 .v158-form-row {
   display: flex;
@@ -856,7 +861,7 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 .v158-fdot.W { background: #10b981; }
 .v158-fdot.D { background: #64748b; }
 .v158-fdot.L { background: #ef4444; }
-.v158-fdot.N { background: rgba(148,163,184,0.28); color: #cbd5e1; }
+.v158-fdot.N { background: var(--elevated); color: var(--muted); border: 1px solid var(--border); }
 
 .v158-transfer-row {
   display: flex;
@@ -865,33 +870,79 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   gap: 9px;
   padding: 9px 10px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(27,34,48,0.92), rgba(19,24,34,0.95));
+  background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border);
-  border-left: 3.5px solid #38bdf8;
-  transition: transform 0.12s ease, border-color 0.15s ease;
+  border-left: 3.5px solid var(--blue);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 .v158-transfer-row.pos-accent-KL { border-left-color: #f59e0b; }
 .v158-transfer-row.pos-accent-DF { border-left-color: #3b82f6; }
 .v158-transfer-row.pos-accent-OS { border-left-color: #10b981; }
 .v158-transfer-row.pos-accent-FV { border-left-color: #f43f5e; }
 .v158-ovr-chip {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 900;
-  padding: 3px 7px;
+  padding: 2px 7px;
   border-radius: 7px;
-  background: rgba(16,185,129,0.16);
-  color: #6ee7b7;
-  border: 1px solid rgba(16,185,129,0.32);
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 .v158-val-chip {
   font-size: 10.5px;
   font-weight: 800;
-  color: #7dd3fc;
+  color: var(--accent-text);
 }
-#playerModal .modal-box {
-  background: linear-gradient(180deg, #171f2e 0%, #111621 100%);
-  border: 1px solid rgba(148,163,184,0.2);
+.v159-pm-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
 }
+.v159-pm-ovr-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+.v159-pm-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 9px 6px;
+  border-radius: 11px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.v159-pm-stat-lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; }
+.v159-pm-stat-val { font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; }
+.v159-scout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.v159-scout-cell {
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+.v159-scout-k { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.v159-scout-v { font-size: 11.5px; font-weight: 800; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body data-theme="dark" data-accent="emerald" data-pitch="striped">
@@ -1207,8 +1258,8 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   </div>
   <div id="fmStripDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;"></div>
 </div>
-<div id="nextMatchCard" class="surface stack-sm" style="padding:11px 12px;">
-  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);">
+<div id="nextMatchCard" class="stack-sm" style="background:transparent;border:none;padding:0;box-shadow:none;">
+  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);padding:0 4px;">
     <span style="display:inline-flex;align-items:center;gap:6px;"><span id="nextMatchWeekLabel">Sıradaki Maç · Hafta 1</span><span id="nextMatchDerbyBadge" class="derby-badge hidden">🔥 DERBİ</span></span>
     <span id="nextMatchDateLabel">14 Ağu 2026</span>
   </div>
@@ -1228,8 +1279,8 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
       <div id="nextAwayFormMini" class="v158-form-row"></div>
     </div>
   </div>
-  <div id="nextMatchActions" style="padding-top:4px;border-top:1px solid var(--border);">
-    <button id="goToMatchCenterBtn" type="button" class="btn btn-primary" style="width:100%;padding:10px 14px;font-size:13px;font-weight:800;">Maça İlerle →</button>
+  <div id="nextMatchActions">
+    <button id="goToMatchCenterBtn" type="button" class="btn btn-primary" style="width:100%;padding:11px 14px;font-size:13px;font-weight:800;border-radius:12px;">Maça İlerle →</button>
   </div>
 </div>
 <div id="seasonEndCard" class="surface hidden" style="padding:22px;text-align:center;">
@@ -1415,15 +1466,13 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 
 <!-- PANE 3: ANTRENMAN -->
 <div id="v152TacPane_train" class="hidden stack-sm">
-  <div id="v158ScoutTrainCard" class="surface stack-sm" style="padding:12px;border-color:rgba(56,189,248,0.32);">
+  <div id="v158ScoutTrainCard" class="surface stack-sm" style="padding:12px;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <span style="font-size:12px;font-weight:800;color:#7dd3fc;">📊 Rakip Analiz &amp; Özel Önlem</span>
-      <span id="v158ScoutOppBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;">Hazırlanıyor</span>
+      <span style="font-size:12px;font-weight:800;color:var(--text);">Rakip Analizi</span>
+      <span id="v158ScoutOppBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--text);">Hazırlanıyor</span>
     </div>
-    <div id="v158ScoutSummary" style="font-size:11.5px;line-height:1.48;color:#cbd5e1;background:rgba(15,23,42,0.65);border:1px solid var(--border);border-radius:9px;padding:8px 10px;">
-      Sıradaki rakip analiz ediliyor...
-    </div>
-    <div style="font-size:11px;font-weight:700;color:#e2e8f0;">Rakibe Özel Karşı Plan Seç (Maç Motoruna Etki Eder · Riskli/Ödüllü)</div>
+    <div id="v158ScoutSummary" class="v159-scout-grid"></div>
+    <div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;">Özel Önlem</div>
     <div id="v158CounterGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;"></div>
   </div>
   <div class="surface stack-sm" style="padding:12px;">
@@ -2032,40 +2081,42 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 </div>
 <!-- MODAL: PLAYER PROFILE -->
 <div id="playerModal" class="modal-backdrop hidden" style="z-index:75;">
-<div class="modal-box stack-md" style="max-width:420px;">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-<div style="display:flex;align-items:center;gap:10px;min-width:0;">
-<span id="pmPosBadge" class="pos-pill pos-FV" style="width:38px;padding:6px 0;font-size:12px;">FV</span>
-<div style="min-width:0;">
-<h3 id="pmName" class="wrap-text" style="font-size:16px;font-weight:800;margin:0;"></h3>
-<div id="pmSub" style="font-size:11px;color:var(--muted);"></div>
-</div>
-</div>
-<div id="pmOvr" style="font-size:22px;font-weight:800;color:var(--accent-text);">88</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
-<div class="elevated" style="padding:8px;"><div style="font-size:10px;color:var(--muted);">Piyasa Değeri</div><div id="pmValue" style="font-size:13px;font-weight:700;color:var(--accent-text);">€15.0M</div></div>
-<div class="elevated" style="padding:8px;"><div style="font-size:10px;color:var(--muted);">Yıllık Maaş</div><div id="pmWage" style="font-size:13px;font-weight:700;">€2.5M</div></div>
-<div class="elevated" style="padding:8px;"><div style="font-size:10px;color:var(--muted);">Sözleşme</div><div id="pmContract" style="font-size:13px;font-weight:700;">2029</div></div>
-</div>
-<div id="pmAttrs" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;"></div>
-<div class="elevated" style="padding:10px;display:flex;justify-content:space-around;text-align:center;font-size:11px;">
-<div><span style="color:var(--muted);">Gol</span><div id="pmGoals" style="font-size:14px;font-weight:800;">0</div></div>
-<div><span style="color:var(--muted);">Asist</span><div id="pmAssists" style="font-size:14px;font-weight:800;">0</div></div>
-<div><span style="color:var(--muted);">Kondisyon</span><div id="pmStamina" style="font-size:14px;font-weight:800;">%100</div></div>
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
-<div class="elevated" style="padding:7px;"><div style="font-size:10px;color:var(--muted);">Moral</div><div id="pmMorale" style="font-size:13px;font-weight:800;color:#10b981;">%72</div></div>
-<div class="elevated" style="padding:7px;"><div style="font-size:10px;color:var(--muted);">Maçın Adamı</div><div id="pmMotm" style="font-size:13px;font-weight:800;color:#fbbf24;">0</div></div>
-</div>
-<div id="pmAwardsBox" class="hidden" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
-<div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;">
-<button id="pmRenewBtn" type="button" class="btn btn-soft hidden" style="font-size:11.5px;">Sözleşme Yenile</button>
-<button id="pmBuyOptionBtn" type="button" class="btn btn-primary hidden" style="font-size:11.5px;">Bonservisini Al</button>
-<button id="pmLoanBtn" type="button" class="btn btn-soft hidden" style="font-size:11.5px;">1 Sezon Kirala</button>
-<button id="pmOfferBtn" type="button" class="btn btn-primary hidden" style="font-size:11.5px;">Transfer Görüşmesi</button>
-<button id="closePlayerModalBtn" type="button" class="btn btn-ghost">Kapat</button>
-</div>
+<div class="modal-box stack-sm" style="max-width:420px;padding:14px;">
+  <div class="v159-pm-hero">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <span id="pmPosBadge" class="pos-pill pos-FV" style="width:36px;padding:6px 0;font-size:11.5px;border-radius:9px;">FV</span>
+      <div style="min-width:0;">
+        <h3 id="pmName" class="wrap-text" style="font-size:15.5px;font-weight:800;margin:0;color:var(--text);"></h3>
+        <div id="pmSub" style="font-size:11px;color:var(--muted);margin-top:2px;"></div>
+      </div>
+    </div>
+    <div id="pmOvr" class="v159-pm-ovr-box">88</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;">
+    <div class="elevated" style="padding:8px 6px;border-radius:10px;"><div style="font-size:9.5px;color:var(--muted);font-weight:700;">Değer</div><div id="pmValue" style="font-size:12.5px;font-weight:800;color:var(--accent-text);margin-top:2px;">€15.0M</div></div>
+    <div class="elevated" style="padding:8px 6px;border-radius:10px;"><div style="font-size:9.5px;color:var(--muted);font-weight:700;">Maaş</div><div id="pmWage" style="font-size:12.5px;font-weight:800;color:var(--text);margin-top:2px;">€2.5M</div></div>
+    <div class="elevated" style="padding:8px 6px;border-radius:10px;"><div style="font-size:9.5px;color:var(--muted);font-weight:700;">Sözleşme</div><div id="pmContract" style="font-size:12.5px;font-weight:800;color:var(--text);margin-top:2px;">2029</div></div>
+  </div>
+
+  <div class="v159-pm-stat-strip">
+    <div><div class="v159-pm-stat-lbl">Gol</div><div id="pmGoals" class="v159-pm-stat-val">0</div></div>
+    <div><div class="v159-pm-stat-lbl">Asist</div><div id="pmAssists" class="v159-pm-stat-val">0</div></div>
+    <div><div class="v159-pm-stat-lbl">Kondisyon</div><div id="pmStamina" class="v159-pm-stat-val">%100</div></div>
+    <div><div class="v159-pm-stat-lbl">Moral</div><div id="pmMorale" class="v159-pm-stat-val" style="color:#10b981;">%72</div></div>
+    <div><div class="v159-pm-stat-lbl">MOTM</div><div id="pmMotm" class="v159-pm-stat-val" style="color:#f59e0b;">0</div></div>
+  </div>
+
+  <div id="pmAttrs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px 0;"></div>
+  <div id="pmAwardsBox" class="hidden" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+
+  <div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--border);">
+    <button id="pmRenewBtn" type="button" class="btn btn-soft hidden" style="font-size:11.5px;">Sözleşme Yenile</button>
+    <button id="pmBuyOptionBtn" type="button" class="btn btn-primary hidden" style="font-size:11.5px;">Bonservisini Al</button>
+    <button id="pmLoanBtn" type="button" class="btn btn-soft hidden" style="font-size:11.5px;">1 Sezon Kirala</button>
+    <button id="pmOfferBtn" type="button" class="btn btn-primary hidden" style="font-size:11.5px;">Teklif Ver</button>
+    <button id="closePlayerModalBtn" type="button" class="btn btn-ghost">Kapat</button>
+  </div>
 </div>
 </div>
 <!-- MODAL: 2-STAGE TRANSFER NEGOTIATION -->
@@ -5351,9 +5402,9 @@ const renderSplitClubBox = (boxId, crestId, nameId, mgrId, ovrId, formId, cl) =>
   const box = document.getElementById(boxId);
   const bg = cl.bg || '#1e293b';
   if (box) {
-    box.style.background = `linear-gradient(155deg, ${bg}d9 0%, #0f172a 115%)`;
+    box.style.background = '';
     box.style.borderColor = bg;
-    box.style.color = '#f8fafc';
+    box.style.color = '';
   }
   const cr = document.getElementById(crestId);
   if (cr) { cr.textContent = cl.short; cr.style.background = bg; cr.style.color = cl.fg || '#ffffff'; cr.style.border = '1.5px solid rgba(255,255,255,0.28)'; }
@@ -5927,7 +5978,7 @@ const list = document.getElementById('transferMarketList');
 list.innerHTML = visible.length ? visible.map(entry => {
 const p = entry.player;
 const pGroup = p.pos === 'KL' ? 'KL' : (['STP','SLB','SGB','DF'].includes(p.pos) ? 'DF' : (['SNT','SLK','SGK','FV'].includes(p.pos) ? 'FV' : 'OS'));
-return `<div class="v158-transfer-row pos-accent-${pGroup}"><button type="button" data-market-profile="${p.id}" data-source-id="${entry.sourceId}" style="flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;"><span class="pos-pill pos-${p.pos}">${p.pos}</span><div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;"><span class="wrap-text" style="font-size:12.5px;font-weight:800;color:#f8fafc;">${p.name}</span><span class="v158-ovr-chip">${p.ovr}</span></div><div class="truncate" style="font-size:11px;color:var(--muted);margin-top:3px;"><span style="display:inline-block;padding:1px 6px;border-radius:5px;font-size:9.5px;font-weight:800;background:${entry.clubBg};color:${entry.clubFg};margin-right:5px;">${entry.clubShort}</span>Yaş ${p.age} · <span class="v158-val-chip">${fmtMoney(p.value)}</span></div></div></button><button type="button" data-negotiate-id="${p.id}" data-source-id="${entry.sourceId}" class="btn btn-primary" style="padding:7px 11px;font-size:11.5px;border-radius:9px;">Teklif Ver</button></div>`;
+return `<div class="v158-transfer-row pos-accent-${pGroup}"><button type="button" data-market-profile="${p.id}" data-source-id="${entry.sourceId}" style="flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;"><span class="pos-pill pos-${p.pos}">${p.pos}</span><div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;"><span class="wrap-text" style="font-size:12.5px;font-weight:800;color:var(--text);">${p.name}</span><span class="v158-ovr-chip">${p.ovr}</span></div><div class="truncate" style="font-size:11px;color:var(--muted);margin-top:3px;"><span style="display:inline-block;padding:1px 6px;border-radius:5px;font-size:9.5px;font-weight:800;background:${entry.clubBg};color:${entry.clubFg};margin-right:5px;">${entry.clubShort}</span>Yaş ${p.age} · <span class="v158-val-chip">${fmtMoney(p.value)}</span></div></div></button><button type="button" data-negotiate-id="${p.id}" data-source-id="${entry.sourceId}" class="btn btn-primary" style="padding:7px 11px;font-size:11.5px;border-radius:9px;">Teklif Ver</button></div>`;
 }).join('') : '<div style="text-align:center;font-size:12px;color:var(--muted);padding:16px;">Filtrene uyan oyuncu bulunamadı.</div>';
 const moreBtn = document.getElementById('transferLoadMoreBtn');
 if (items.length > visible.length) {
@@ -6797,13 +6848,17 @@ function renderScoutTrainingCard() {
   if (!rep || !grid) return;
   if (badge) badge.textContent = `${rep.oppShort} · ${rep.oppOvr} OVR`;
   if (sum) {
-    sum.innerHTML = `<strong style="color:#f8fafc;">${rep.oppName}</strong> (${rep.formation} · <span style="color:#7dd3fc;">${rep.styleName}</span>) · Hoca: ${rep.mgrName}<br>⚡ Tehlike: <strong style="color:#fca5a5;">${rep.starName}</strong> · 🎯 Zayıf Nokta: <strong style="color:#6ee7b7;">${rep.weakName}</strong>`;
+    sum.innerHTML = `
+      <div class="v159-scout-cell"><div class="v159-scout-k">Diziliş &amp; Stil</div><div class="v159-scout-v">${rep.formation} · ${rep.styleName}</div></div>
+      <div class="v159-scout-cell"><div class="v159-scout-k">Teknik Direktör</div><div class="v159-scout-v">${rep.mgrName}</div></div>
+      <div class="v159-scout-cell"><div class="v159-scout-k">Kilit Oyuncu</div><div class="v159-scout-v" style="color:#f43f5e;">${rep.starName}</div></div>
+      <div class="v159-scout-cell"><div class="v159-scout-k">Zayıf Nokta</div><div class="v159-scout-v" style="color:var(--accent-text);">${rep.weakName}</div></div>
+    `;
   }
   grid.innerHTML = Object.entries(V158_COUNTERS).map(([k, c]) => {
     const on = rep.userCounter === k;
-    return `<button type="button" data-v158-counter="${k}" style="text-align:left;padding:7px 8px;border-radius:8px;cursor:pointer;border:1px solid ${on ? 'rgba(56,189,248,0.6)' : 'var(--border)'};background:${on ? 'rgba(56,189,248,0.18)' : 'rgba(15,23,42,0.55)'};color:${on ? '#e0f2fe' : '#e2e8f0'};">
-      <div style="font-size:11px;font-weight:800;">${c.name}</div>
-      <div style="font-size:9.5px;color:${on ? '#bae6fd' : '#94a3b8'};margin-top:2px;">${c.short}</div>
+    return `<button type="button" data-v158-counter="${k}" style="text-align:left;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid ${on ? 'var(--accent)' : 'var(--border)'};background:${on ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--text);">
+      <div style="font-size:11.5px;font-weight:800;">${c.name}</div>
     </button>`;
   }).join('');
   grid.querySelectorAll('[data-v158-counter]').forEach(btn => {
