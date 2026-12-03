@@ -2705,18 +2705,18 @@ Kalecin kırmızı kart gördü! Devam etmek için sahadan bir oyuncuyu seçip y
 </div>
 
 <!-- MODAL: ALTYAPI / GENÇLİK AKADEMİSİ SEÇİMİ -->
-<div id="youthIntakeModal" class="modal-backdrop hidden">
-<div class="modal-sheet surface stack-md" style="max-width:520px;max-height:86vh;overflow-y:auto;">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-<div>
-<div style="font-size:10.5px;font-weight:800;color:#10b981;letter-spacing:0.06em;">GENÇLİK AKADEMİSİ</div>
-<div id="youthModalTitle" style="font-size:16px;font-weight:800;">Sezon Sonu Altyapı Adayları</div>
+<div id="youthIntakeModal" class="modal-backdrop hidden" style="padding:12px;">
+<div class="modal-box surface stack-sm" style="width:100%;max-width:480px;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden;padding:14px;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;">
+<div style="min-width:0;">
+<div style="font-size:10px;font-weight:800;color:#10b981;letter-spacing:0.06em;">GENÇLİK AKADEMİSİ</div>
+<div id="youthModalTitle" style="font-size:15px;font-weight:800;">Sezon Sonu Altyapı Adayları</div>
 </div>
-<button id="closeYouthModalBtn" type="button" class="btn btn-ghost">Kapat</button>
+<button id="closeYouthModalBtn" type="button" class="btn btn-ghost" style="flex-shrink:0;">Kapat</button>
 </div>
-<div style="font-size:12px;color:var(--muted);">Altyapından bu sezon yetişen genç yetenekler aşağıda. Beğendiklerini A Takıma alabilirsin!</div>
-<div id="youthProspectsList" class="stack-sm"></div>
-<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;padding-top:4px;">
+<div style="font-size:11.5px;color:var(--muted);flex-shrink:0;">Altyapından yetişen genç yetenekler aşağıda. Beğendiklerini A Takıma alabilirsin.</div>
+<div id="youthProspectsList" class="stack-sm" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:2px;"></div>
+<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;">
 <span id="youthSquadCountLabel" style="font-size:11.5px;color:var(--muted);"></span>
 <button id="youthFinishStartSeasonBtn" type="button" class="btn btn-primary">Yeni Sezonu Başlat →</button>
 </div>
@@ -3316,16 +3316,20 @@ function getManagedStatsForCurrentClub() {
 ensureManagerCareerData(game);
 const club = myClub();
 if (!club) return { p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
-const _unused_club = club, s = club.stats, b = game.managerMeta.clubBaseline || { clubId: club.id, p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
-if (b.clubId !== club.id) return { p: s.p, w: s.w, d: s.d, l: s.l, gf: s.gf, ga: s.ga, pts: s.pts };
+const s = club.stats || { p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
+const b = game.managerMeta.clubBaseline;
+if (!b || b.clubId !== club.id) {
+  game.managerMeta.clubBaseline = { clubId: club.id, p: s.p||0, w: s.w||0, d: s.d||0, l: s.l||0, gf: s.gf||0, ga: s.ga||0, pts: s.pts||0 };
+  return { p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
+}
 return {
-p: Math.max(0, s.p - (b.p || 0)),
-w: Math.max(0, s.w - (b.w || 0)),
-d: Math.max(0, s.d - (b.d || 0)),
-l: Math.max(0, s.l - (b.l || 0)),
-gf: Math.max(0, s.gf - (b.gf || 0)),
-ga: Math.max(0, s.ga - (b.ga || 0)),
-pts: Math.max(0, s.pts - (b.pts || 0))
+p: Math.max(0, (s.p||0) - (b.p || 0)),
+w: Math.max(0, (s.w||0) - (b.w || 0)),
+d: Math.max(0, (s.d||0) - (b.d || 0)),
+l: Math.max(0, (s.l||0) - (b.l || 0)),
+gf: Math.max(0, (s.gf||0) - (b.gf || 0)),
+ga: Math.max(0, (s.ga||0) - (b.ga || 0)),
+pts: Math.max(0, (s.pts||0) - (b.pts || 0))
 };
 }
 function setBaselineForClub(club) {
@@ -4590,7 +4594,7 @@ if (offer >= negState.minFee * 0.78) {
     minFee: negState.minFee,
     daysLeft: waitDays
   });
-  pushInboxMessage('Transfer', sellerName, `Teklif Değerlendirmeye Alındı: ${negState.player.name}`, `${sellerName}, ${negState.player.name} için yaptığın ${fmtMoney(offer)} tutarındaki teklifi değerlendirmeye aldı. ${waitDays} gün içinde Gelen Kutusu üzerinden yanıt verecekler.`);
+  pushInboxMsg('Transfer', sellerName, `Teklif Değerlendirmeye Alındı: ${negState.player.name}`, `${sellerName}, ${negState.player.name} için yaptığın ${fmtMoney(offer)} tutarındaki teklifi değerlendirmeye aldı. ${waitDays} gün içinde Gelen Kutusu üzerinden yanıt verecekler.`);
   saveActiveCareer();
   document.getElementById('negotiationModal').classList.add('hidden');
   showToast(`Teklif gönderildi! ${waitDays} gün içinde Gelen Kutusu'ndan yanıt gelecek.`);
@@ -6835,7 +6839,7 @@ function ensureOpponentScoutReport() {
   game.v158Scout = report;
 
   const body = `Sıradaki rakibimiz ${opp.name} (${opp.short}) hakkında teknik analiz raporu hazır:\n\n• Teknik Direktör: ${mgrName}\n• Diziliş & Stil: ${report.formation} · ${report.styleName} (${report.styleShort})\n• Takım Gücü: ${oppOvr} OVR · Son 5 Maç: ${formStr}\n• En Tehlikeli İsim: ${report.starName}\n• Zayıf Halka: ${report.weakName}\n\nTaktik > Antrenman ekranından bu maça özel karşı önlem seçebilirsin. Unutma: ${mgrName} de bize karşı özel bir plan hazırlıyor!`;
-  pushInboxMessage('Analiz', 'Baş Analist', `Rakip Analiz Kılavuzu: ${opp.name}`, body);
+  pushInboxMsg('Analiz', 'Baş Analist', `Rakip Analiz Kılavuzu: ${opp.name}`, body);
   saveActiveCareer();
   return report;
 }
@@ -6946,7 +6950,7 @@ window.processDailyTransfers = function() {
         });
         note = `📩 ${bid.sellerName}, ${bid.playerName} için karşı teklif gönderdi!`;
       } else {
-        pushInboxMessage('Transfer', bid.sellerName, `Teklif Reddedildi: ${bid.playerName}`, `${bid.sellerName}, ${bid.playerName} için yaptığın ${fmtMoney(bid.offerFee)} teklifini düşük bularak reddetti.`);
+        pushInboxMsg('Transfer', bid.sellerName, `Teklif Reddedildi: ${bid.playerName}`, `${bid.sellerName}, ${bid.playerName} için yaptığın ${fmtMoney(bid.offerFee)} teklifini düşük bularak reddetti.`);
         note = `📩 ${bid.sellerName}, ${bid.playerName} teklifini reddetti.`;
       }
     }
@@ -7346,6 +7350,7 @@ document.getElementById('htResultText').innerHTML = `${leadMsg}<div style="margi
 }
 }));
 }
+window._v153OpenHalftimeModal = openHalftimeModal;
 document.getElementById('htStartSecondHalfBtn').addEventListener('click', () => {
 document.getElementById('halftimeModal').classList.add('hidden');
 if (liveState && !liveState.finished) { liveState.paused = false; document.getElementById('livePauseBtn').textContent = 'Duraklat'; }
@@ -8215,10 +8220,32 @@ document.getElementById('youthFinishStartSeasonBtn').addEventListener('click', c
 
 
 function switchUserToClub(targetClub, oldClub, isDirectOffer) {
-const oldLid = game.activeLeagueId || (oldClub && oldClub.leagueId) || 'super_lig';
+const prevClub = oldClub || (game.myClubId && !game.isUnemployed ? getClub(game.myClubId) : null);
+if (prevClub && prevClub.id !== targetClub.id) {
+  const prevSt = getManagedStatsForCurrentClub();
+  if (prevSt.p > 0) {
+    const seasonStr = `${game.seasonYear}-${String(game.seasonYear + 1).slice(2)}`;
+    const prevPpg = Number(((prevSt.w * 3 + prevSt.d) / prevSt.p).toFixed(2));
+    if (!Array.isArray(prevClub.managerHistory)) prevClub.managerHistory = [];
+    prevClub.managerHistory.unshift({
+      name: game.managerName || 'Teknik Direktör',
+      p: prevSt.p, w: prevSt.w, d: prevSt.d, l: prevSt.l,
+      ppg: prevPpg.toFixed(2),
+      season: seasonStr,
+      exitReason: isDirectOffer ? 'Başka Kulübe Geçti' : 'Görevden Ayrıldı'
+    });
+    if (!Array.isArray(game.careerHistory)) game.careerHistory = [];
+    game.careerHistory.unshift({
+      season: seasonStr,
+      clubId: prevClub.id, clubName: prevClub.name, clubShort: prevClub.short, clubBg: prevClub.bg, clubFg: prevClub.fg,
+      rank: 0, p: prevSt.p, w: prevSt.w, d: prevSt.d, l: prevSt.l, gf: prevSt.gf, ga: prevSt.ga, pts: prevSt.pts, ppg: prevPpg,
+      wonLeague: false, objMet: false
+    });
+  }
+}
+const oldLid = game.activeLeagueId || (prevClub && prevClub.leagueId) || 'super_lig';
 const newLid = targetClub.leagueId || 'super_lig';
 if (!game.otherLeagueProgress) game.otherLeagueProgress = {};
-// Preserve old league's exact progress so it continues seamlessly
 game.otherLeagueProgress[oldLid] = game.week;
 game.myClubId = targetClub.id;
 game.activeLeagueId = newLid;
@@ -8238,6 +8265,8 @@ game.otherLeagueProgress[newLid] = targetPlayed;
 game.managerMeta.seasonRecorded = (game.week >= newTotal);
 }
 setBaselineForClub(targetClub);
+if (typeof window.ensureCupsForUserClub === 'function') window.ensureCupsForUserClub(targetClub);
+game.fmDaySlotKey = null;
 game.objectives = buildSeasonObjectives(targetClub);
 game.managerMeta.lowTrustStreak = 0;
 game.managerMeta.meetingPending = false;
@@ -8414,15 +8443,40 @@ else openAiManagerModal(btn.dataset.openMgr);
 }));
 }
 
+window.canClubOfferUserJob = function(targetClub) {
+  if (!game || !targetClub) return false;
+  const totals = getManagerTotals();
+  const played = totals.p || 0;
+  const ppg = Number(totals.ppg || 0);
+  const trophies = (game.trophies || []).length;
+  let earnedRep = 66 + Math.round((ppg - 1.25) * 9) + Math.min(12, trophies * 3) + (played >= 25 ? 2 : 0);
+  if (played < 10) earnedRep = Math.min(earnedRep, 72);
+  earnedRep = Math.max(60, Math.min(88, earnedRep));
+  const cOvr = getClubEffectiveOvr(targetClub);
+  if (cOvr >= 82 && (played < 18 || (ppg < 1.85 && trophies < 1))) return false;
+  if (cOvr >= 78 && (played < 10 || ppg < 1.50)) return false;
+  return cOvr <= earnedRep + 3 && cOvr >= earnedRep - 10;
+};
+
 function hireReplacementManagerForClub(club, excludeMgrId) {
 if (!game.managers) return null;
+if (excludeMgrId) {
+  const ex = game.managers.find(m => m.id === excludeMgrId);
+  if (ex) {
+    if (!Array.isArray(ex.bannedClubIds)) ex.bannedClubIds = [];
+    if (!ex.bannedClubIds.includes(club.id)) ex.bannedClubIds.push(club.id);
+    ex.lastClubId = club.id;
+  }
+}
 const cNat = getCountryForLeague(club.leagueId);
-const frees = game.managers.filter(m => !m.clubId && m.id !== excludeMgrId);
+const isBannedAt = (m, cid) => (m.id === excludeMgrId) || (m.lastClubId === cid) || (Array.isArray(m.bannedClubIds) && m.bannedClubIds.includes(cid));
+let frees = game.managers.filter(m => !m.clubId && !isBannedAt(m, club.id));
+if (!frees.length) frees = game.managers.filter(m => !m.clubId && m.id !== excludeMgrId);
 // Prefer free agent near club OVR (or poach from smaller club 30% of the time!)
 let chosen = null;
 const poach = Math.random() < 0.30;
 if (poach) {
-const poachCands = game.managers.filter(m => m.clubId && m.clubId !== game.myClubId && m.clubId !== club.id && Math.abs(m.rep - (club.ovr || 74)) <= 6);
+const poachCands = game.managers.filter(m => m.clubId && m.clubId !== game.myClubId && m.clubId !== club.id && !isBannedAt(m, club.id) && Math.abs(m.rep - (club.ovr || 74)) <= 6);
 if (poachCands.length) {
 chosen = pick(poachCands);
 const oldC = getClub(chosen.clubId);
@@ -8486,7 +8540,7 @@ victimClub.managerId = null;
 const totals = getManagerTotals();
 const userRep = 72 + Math.round((totals.ppg - 1.2) * 8) + (game.trophies || []).length * 4;
 const alreadyOffered = (game.inbox || []).some(m => m.offerClubId === victimClub.id && !m.offerResolved);
-if (game.isUnemployed && !alreadyOffered && Math.abs((victimClub.ovr || 74) - userRep) <= 10 && Math.random() < 0.65) {
+if (game.isUnemployed && !alreadyOffered && window.canClubOfferUserJob(victimClub) && Math.random() < 0.65) {
 const lName = getLeagueMeta(victimClub.leagueId).name;
 const st = getSortedStandings(victimClub.leagueId);
 const r = st.findIndex(x => x.id === victimClub.id) + 1;
@@ -9336,7 +9390,7 @@ victimClub.managerId = null;
 const totals = getManagerTotals();
 const userRep = 72 + Math.round((totals.ppg - 1.2) * 8) + (game.trophies || []).length * 4;
 const alreadyOffered = (game.inbox || []).some(m => m.offerClubId === victimClub.id && !m.offerResolved);
-if (game.isUnemployed && !alreadyOffered && Math.abs((victimClub.ovr || 74) - userRep) <= 10 && Math.random() < 0.65) {
+if (game.isUnemployed && !alreadyOffered && window.canClubOfferUserJob(victimClub) && Math.random() < 0.65) {
 const lName = getLeagueMeta(victimClub.leagueId).name;
 const st = getSortedStandings(victimClub.leagueId);
 const r = st.findIndex(x => x.id === victimClub.id) + 1;
@@ -9633,28 +9687,62 @@ getPendingUserCupMatch = function() {
 if (!game || !game.cups || game.isUnemployed || !game.myClubId) return null;
 for (const cup of Object.values(game.cups)) {
 if (cup.format === 'league36_2leg') {
-for (let md = 0; md < cup.lpWeeks.length; md++) {
-if (game.week === cup.lpWeeks[md] && cup.matchdays[md]) {
+for (let md = 0; md < (cup.lpWeeks || []).length; md++) {
+if (game.week >= cup.lpWeeks[md] && cup.matchdays && cup.matchdays[md]) {
 const mIdx = cup.matchdays[md].findIndex(m => !m.played && (m.home === game.myClubId || m.away === game.myClubId));
 if (mIdx !== -1) return { cup, isEuroLP: true, roundIdx: md, matchIdx: mIdx, match: cup.matchdays[md][mIdx], roundLabel: `Lig Aşaması · ${md + 1}. Maç` };
 }
 }
-for (let r = 0; r < cup.weeks.length; r++) {
-if (game.week === cup.weeks[r] && cup.rounds[r]) {
+for (let r = 0; r < (cup.weeks || []).length; r++) {
+if (game.week >= cup.weeks[r] && cup.rounds && cup.rounds[r]) {
 const mIdx = cup.rounds[r].findIndex(m => !m.played && (m.home === game.myClubId || m.away === game.myClubId));
 if (mIdx !== -1) return { cup, isEuroLP: false, isFirstLeg: (r < 8 && r % 2 === 0), roundIdx: r, matchIdx: mIdx, match: cup.rounds[r][mIdx], roundLabel: EURO_2LEG_NAMES[r] };
 }
 }
 } else {
-for (let r = 0; r < cup.weeks.length; r++) {
-if (game.week === cup.weeks[r] && cup.rounds[r]) {
+for (let r = 0; r < (cup.weeks || []).length; r++) {
+if (game.week >= cup.weeks[r] && cup.rounds && cup.rounds[r]) {
 const mIdx = cup.rounds[r].findIndex(m => !m.played && (m.home === game.myClubId || m.away === game.myClubId));
-if (mIdx !== -1) return { cup, isEuroLP: false, isFirstLeg: false, roundIdx: r, matchIdx: mIdx, match: cup.rounds[r][mIdx], roundLabel: CUP_ROUND_NAMES[r] };
+if (mIdx !== -1) return { cup, isEuroLP: false, roundIdx: r, matchIdx: mIdx, match: cup.rounds[r][mIdx] };
 }
 }
 }
 }
 return null;
+};
+
+window.ensureCupsForUserClub = function(targetClub) {
+  if (!game || !targetClub || !game.cups) return;
+  const lid = targetClub.leagueId || 'super_lig';
+  const dom = game.cups.domestic;
+  const inDom = dom && Array.isArray(dom.rounds) && dom.rounds.some(rd => Array.isArray(rd) && rd.some(m => m.home === targetClub.id || m.away === targetClub.id));
+  if (!inDom) {
+    const domNames = {
+      super_lig: 'Ziraat Türkiye Kupası',
+      premier_league: 'FA Cup',
+      la_liga: 'Copa del Rey',
+      serie_a: 'Coppa Italia',
+      bundesliga: 'DFB-Pokal',
+      ligue_1: 'Coupe de France',
+      eredivisie: 'KNVB Beker'
+    };
+    const lClubs = getLeagueClubs(lid).slice();
+    const shuffled = lClubs.slice().sort(() => Math.random() - 0.5);
+    const participants = [targetClub, ...shuffled.filter(c => c.id !== targetClub.id)].slice(0, 16);
+    const r0 = [];
+    for (let i = 0; i + 1 < participants.length; i += 2) {
+      r0.push({ home: participants[i].id, away: participants[i + 1].id, played: false, hg: 0, ag: 0, winner: null, penTxt: '' });
+    }
+    const baseW = Math.min(24, Math.max(game.week + 1, 6));
+    game.cups.domestic = {
+      id: 'domestic',
+      name: domNames[lid] || 'Ulusal Kupa',
+      color: '#f59e0b',
+      weeks: [baseW, Math.min(28, baseW + 4), Math.min(31, baseW + 7), Math.min(33, baseW + 9)],
+      rounds: [r0, [], [], []],
+      champion: null
+    };
+  }
 };
 
 // Update startLiveCupMatch to allow draws in Leg 1 of two-legged Euro knockouts too!
@@ -11486,7 +11574,7 @@ processAiManagerCarousel = function() {
     const totals = getManagerTotals();
     const userRep = 72 + Math.round((totals.ppg - 1.2) * 8) + (game.trophies || []).length * 4;
     const alreadyOffered = (game.inbox || []).some(m => m.offerClubId === victimClub.id && !m.offerResolved);
-    if (game.isUnemployed && !alreadyOffered && Math.abs((victimClub.ovr || 74) - userRep) <= 11 && Math.random() < 0.70) {
+    if (game.isUnemployed && !alreadyOffered && window.canClubOfferUserJob(victimClub) && Math.random() < 0.70) {
       const lName = getLeagueMeta(victimClub.leagueId).name;
       const st = getSortedStandings(victimClub.leagueId);
       const r = st.findIndex(x => x.id === victimClub.id) + 1;
@@ -12419,7 +12507,7 @@ processAiManagerCarousel = function() {
     // Send direct Inbox Job Offer if user is unemployed!
     const userRep = 72 + Math.round((totals.ppg - 1.2) * 8) + (game.trophies || []).length * 4;
     const alreadyOffered = (game.inbox || []).some(m => m.offerClubId === victimClub.id && !m.offerResolved);
-    if (game.isUnemployed && !alreadyOffered && Math.abs((victimClub.ovr || 74) - userRep) <= 11 && Math.random() < 0.72) {
+    if (game.isUnemployed && !alreadyOffered && window.canClubOfferUserJob(victimClub) && Math.random() < 0.72) {
       const lName = getLeagueMeta(victimClub.leagueId).name;
       const st = getSortedStandings(victimClub.leagueId);
       const r = st.findIndex(x => x.id === victimClub.id) + 1;
@@ -12938,7 +13026,16 @@ openClubModal = function(clubId) {
   const curMgr = getManagerForClub(c.id);
   const rows = [];
   if (curMgr) {
-    const st = curMgr.isUser ? getManagedStatsForCurrentClub() : (curMgr.currentStint || { p:0, w:0, d:0, l:0, pts:0 });
+    let st;
+    if (curMgr.isUser) {
+      const curSt = getManagedStatsForCurrentClub();
+      const pastAtClub = (game.careerHistory || []).filter(h => h.clubId === c.id);
+      st = pastAtClub.reduce((acc, h) => ({
+        p: acc.p + (h.p || 0), w: acc.w + (h.w || 0), d: acc.d + (h.d || 0), l: acc.l + (h.l || 0), pts: acc.pts + (h.pts || 0)
+      }), { p: curSt.p, w: curSt.w, d: curSt.d, l: curSt.l, pts: curSt.pts });
+    } else {
+      st = curMgr.currentStint || { p:0, w:0, d:0, l:0, pts:0 };
+    }
     const ppg = st.p > 0 ? ((st.w * 3 + st.d) / st.p).toFixed(2) : '0.00';
     rows.push(`<div class="mgr-stint-card" style="border-left:4px solid var(--accent);">
       <div style="min-width:0;flex:1;">
@@ -16234,6 +16331,165 @@ enterCareer = function(careerObj) {
       center._v111ShowFullTime();
     };
   }
+})();
+
+// =========================================================================
+// v161 FINAL OVERRIDE LOCK (Runs AFTER all legacy v28-v115 patches!)
+// =========================================================================
+(function() {
+  // 1. Lock 5-step / 5-choice FM Halftime Talk
+  if (typeof window._v153OpenHalftimeModal === 'function') {
+    openHalftimeModal = window._v153OpenHalftimeModal;
+  }
+
+  // 2. Lock accurate user-only match stats (never credit AI's old games at a new club)
+  getManagedStatsForCurrentClub = function() {
+    ensureManagerCareerData(game);
+    const club = myClub();
+    if (!club) return { p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
+    const s = club.stats || { p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
+    const b = game.managerMeta.clubBaseline;
+    if (!b || b.clubId !== club.id) {
+      game.managerMeta.clubBaseline = { clubId: club.id, p: s.p||0, w: s.w||0, d: s.d||0, l: s.l||0, gf: s.gf||0, ga: s.ga||0, pts: s.pts||0 };
+      return { p:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
+    }
+    return {
+      p: Math.max(0, (s.p||0) - (b.p || 0)),
+      w: Math.max(0, (s.w||0) - (b.w || 0)),
+      d: Math.max(0, (s.d||0) - (b.d || 0)),
+      l: Math.max(0, (s.l||0) - (b.l || 0)),
+      gf: Math.max(0, (s.gf||0) - (b.gf || 0)),
+      ga: Math.max(0, (s.ga||0) - (b.ga || 0)),
+      pts: Math.max(0, (s.pts||0) - (b.pts || 0))
+    };
+  };
+
+  // 3. Lock switchUserToClub so baseline resets to 0, old stint archives cleanly, and new league cups activate
+  const _v161PrevSwitch = switchUserToClub;
+  switchUserToClub = function(targetClub, oldClub, isDirectOffer) {
+    const prevClub = oldClub || (game && game.myClubId && !game.isUnemployed ? getClub(game.myClubId) : null);
+    let prevSt = null;
+    if (prevClub && targetClub && prevClub.id !== targetClub.id) {
+      prevSt = getManagedStatsForCurrentClub();
+    }
+    const res = _v161PrevSwitch.apply(this, arguments);
+    if (prevClub && targetClub && prevClub.id !== targetClub.id && prevSt && prevSt.p > 0) {
+      const seasonStr = `${game.seasonYear}-${String(game.seasonYear + 1).slice(2)}`;
+      const prevPpg = Number(((prevSt.w * 3 + prevSt.d) / prevSt.p).toFixed(2));
+      if (!Array.isArray(prevClub.managerHistory)) prevClub.managerHistory = [];
+      const dup = prevClub.managerHistory[0] && prevClub.managerHistory[0].name === (game.managerName || 'Teknik Direktör') && prevClub.managerHistory[0].p === prevSt.p && prevClub.managerHistory[0].season === seasonStr;
+      if (!dup) {
+        prevClub.managerHistory.unshift({
+          name: game.managerName || 'Teknik Direktör',
+          p: prevSt.p, w: prevSt.w, d: prevSt.d, l: prevSt.l,
+          ppg: prevPpg.toFixed(2),
+          season: seasonStr,
+          exitReason: isDirectOffer ? 'Başka Kulübe Geçti' : 'Görevden Ayrıldı'
+        });
+      }
+    }
+    if (targetClub) {
+      setBaselineForClub(targetClub);
+      if (typeof window.ensureCupsForUserClub === 'function') window.ensureCupsForUserClub(targetClub);
+      game.fmDaySlotKey = null;
+      game.v158Scout = null;
+    }
+    return res;
+  };
+
+  // 4. Lock sacked-manager club ban so fired managers NEVER return to their old club
+  const _v161PrevHire = hireReplacementManagerForClub;
+  hireReplacementManagerForClub = function(club, excludeMgrId) {
+    if (game && game.managers && club && excludeMgrId) {
+      const ex = game.managers.find(m => m.id === excludeMgrId);
+      if (ex) {
+        if (!Array.isArray(ex.bannedClubIds)) ex.bannedClubIds = [];
+        if (!ex.bannedClubIds.includes(club.id)) ex.bannedClubIds.push(club.id);
+        ex.lastClubId = club.id;
+      }
+    }
+    const chosen = _v161PrevHire.apply(this, arguments);
+    if (chosen && club && ((Array.isArray(chosen.bannedClubIds) && chosen.bannedClubIds.includes(club.id)) || chosen.lastClubId === club.id)) {
+      const alt = (game.managers || []).find(m => !m.clubId && m.id !== excludeMgrId && m.id !== chosen.id && m.lastClubId !== club.id && !(Array.isArray(m.bannedClubIds) && m.bannedClubIds.includes(club.id)));
+      if (alt) {
+        chosen.clubId = null;
+        if (Array.isArray(chosen.history) && chosen.history[0] && chosen.history[0].clubName === club.name) chosen.history.shift();
+        alt.clubId = club.id;
+        club.managerId = alt.id;
+        if (Array.isArray(alt.history)) alt.history.unshift({ clubName: club.name, season: `${game.seasonYear}-${String(game.seasonYear + 1).slice(2)}`, active: true });
+        return alt;
+      }
+    }
+    return chosen;
+  };
+
+  // 5. Lock multi-day transfer negotiations (2-3 days evaluation via Inbox)
+  const _v161PrevOffer = handleClubOffer;
+  handleClubOffer = function() {
+    if (!negState || negState.stage !== 1) return _v161PrevOffer.apply(this, arguments);
+    const club = myClub(), offer = Number(document.getElementById('negFeeRange').value);
+    if (offer > club.budget) { showToast('Transfer bütçen bu teklife yetmiyor!'); return; }
+    if (offer >= negState.minFee * 0.78) {
+      if (!Array.isArray(game.pendingTransferBids)) game.pendingTransferBids = [];
+      const waitDays = 2 + Math.floor(Math.random() * 2);
+      const sellerName = negState.sellerClub ? negState.sellerClub.name : 'Menajer / Dış Pazar';
+      game.pendingTransferBids.push({
+        id: uid(),
+        type: 'outgoing',
+        playerId: negState.player.id,
+        playerName: negState.player.name,
+        playerPos: negState.player.pos,
+        playerOvr: negState.player.ovr,
+        sourceClubId: negState.sourceClubId,
+        sellerName,
+        offerFee: offer,
+        askFee: negState.askFee,
+        minFee: negState.minFee,
+        daysLeft: waitDays
+      });
+      pushInboxMsg('Transfer', sellerName, `Teklif Değerlendirmeye Alındı: ${negState.player.name}`, `${sellerName}, ${negState.player.name} için yaptığın ${fmtMoney(offer)} tutarındaki teklifi değerlendirmeye aldı. ${waitDays} gün içinde Gelen Kutusu üzerinden yanıt verecekler.`);
+      saveActiveCareer();
+      document.getElementById('negotiationModal').classList.add('hidden');
+      showToast(`Teklif gönderildi! ${waitDays} gün içinde Gelen Kutusu'ndan yanıt gelecek.`);
+      renderHome();
+      return;
+    }
+    return _v161PrevOffer.apply(this, arguments);
+  };
+
+  // 6. Lock Inbox transfer action buttons (Sat / Pazarlık / Öde & İmzala / Reddet)
+  const _v161PrevInbox = renderInboxModal;
+  renderInboxModal = function() {
+    const res = _v161PrevInbox.apply(this, arguments);
+    const active = game && Array.isArray(game.inbox) ? (game.inbox.find(x => x.id === activeInboxId) || game.inbox[0]) : null;
+    const trWrap = document.getElementById('inboxTransferActionWrap');
+    if (trWrap) {
+      const showTr = !!(active && active.transferPayload && !active.transferResolved);
+      trWrap.classList.toggle('hidden', !showTr);
+      if (showTr && typeof window.renderInboxTransferActions === 'function') {
+        window.renderInboxTransferActions(trWrap, active);
+      }
+    }
+    return res;
+  };
+
+  // 7. Lock renderHome & renderTactics so split cards, FM calendar strip, styles & scout card always stay synced
+  const _v161PrevHome = renderHome;
+  renderHome = function() {
+    const res = _v161PrevHome.apply(this, arguments);
+    if (typeof refreshFmCalendarStrip === 'function') refreshFmCalendarStrip();
+    return res;
+  };
+  const _v161PrevTactics = renderTactics;
+  renderTactics = function() {
+    const res = _v161PrevTactics.apply(this, arguments);
+    const c = myClub();
+    if (c) {
+      if (typeof renderTacticalStylePicker === 'function') renderTacticalStylePicker(c);
+      if (typeof renderTrainingExtras === 'function') renderTrainingExtras(c);
+    }
+    return res;
+  };
 })();
 })();
 </script>
