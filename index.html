@@ -792,6 +792,106 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 #live2dStage { position: relative; width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: 105 / 68; max-height: 49dvh; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.45); background: #14532d; }
 #live2dCanvas { display: block; width: 100%; height: 100%; }
 #live2dHudTag { position: absolute; top: 6px; left: 8px; padding: 2px 7px; border-radius: 999px; background: rgba(2,6,23,0.62); color: #e2e8f0; font-size: 9.5px; font-weight: 800; pointer-events: none; letter-spacing: 0.03em; }
+
+/* v158: Split Team-Colored Match Cards, Modern Transfer & Player Profile */
+.v158-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.v158-team-box {
+  border-radius: 12px;
+  padding: 10px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,0.16);
+}
+.v158-short-code {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.v158-mgr-name {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.88;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v158-ovr-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(2,6,23,0.45);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #f8fafc;
+}
+.v158-form-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+.v158-fdot {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.v158-fdot.W { background: #10b981; }
+.v158-fdot.D { background: #64748b; }
+.v158-fdot.L { background: #ef4444; }
+.v158-fdot.N { background: rgba(148,163,184,0.28); color: #cbd5e1; }
+
+.v158-transfer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(27,34,48,0.92), rgba(19,24,34,0.95));
+  border: 1px solid var(--border);
+  border-left: 3.5px solid #38bdf8;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.v158-transfer-row.pos-accent-KL { border-left-color: #f59e0b; }
+.v158-transfer-row.pos-accent-DF { border-left-color: #3b82f6; }
+.v158-transfer-row.pos-accent-OS { border-left-color: #10b981; }
+.v158-transfer-row.pos-accent-FV { border-left-color: #f43f5e; }
+.v158-ovr-chip {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(16,185,129,0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(16,185,129,0.32);
+}
+.v158-val-chip {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+#playerModal .modal-box {
+  background: linear-gradient(180deg, #171f2e 0%, #111621 100%);
+  border: 1px solid rgba(148,163,184,0.2);
+}
 </style>
 </head>
 <body data-theme="dark" data-accent="emerald" data-pitch="striped">
@@ -1107,29 +1207,30 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   </div>
   <div id="fmStripDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;"></div>
 </div>
-<div id="nextMatchCard" class="surface match-hero">
-<div class="hero-muted" style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;">
-<span style="display:inline-flex;align-items:center;gap:6px;"><span id="nextMatchWeekLabel">Sıradaki Maç · Hafta 1</span><span id="nextMatchDerbyBadge" class="derby-badge hidden">🔥 DERBİ</span></span>
-<span id="nextMatchDateLabel">14 Ağu 2026</span>
-</div>
-<div class="match-versus">
-<div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-<div id="nextHomeCrest" class="club-crest" style="width:46px;height:46px;font-size:13px;"></div>
-<div id="nextHomeName" class="wrap-text" style="font-size:13px;font-weight:800;color:#ffffff;"></div>
-<div id="nextHomeOvr" class="hero-muted" style="font-size:11px;"></div>
-<div id="nextHomeMetaPill" class="info-chip-pill chip-emerald" style="margin-top:2px;background:rgba(15,23,42,0.55);color:#f8fafc;border-color:rgba(255,255,255,0.16);font-size:10px;padding:2px 8px 2px 3px;"><span class="chip-ico-circle" style="width:16px;height:16px;font-size:9px;">⚡</span><span id="nextHomeFormMini">-</span></div>
-</div>
-<div class="hero-muted" style="font-size:13px;font-weight:800;">VS</div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-<div id="nextAwayCrest" class="club-crest" style="width:46px;height:46px;font-size:13px;"></div>
-<div id="nextAwayName" class="wrap-text" style="font-size:13px;font-weight:800;color:#ffffff;"></div>
-<div id="nextAwayOvr" class="hero-muted" style="font-size:11px;"></div>
-<div id="nextAwayMetaPill" class="info-chip-pill chip-rose" style="margin-top:2px;background:rgba(15,23,42,0.55);color:#f8fafc;border-color:rgba(255,255,255,0.16);font-size:10px;padding:2px 8px 2px 3px;"><span class="chip-ico-circle" style="width:16px;height:16px;font-size:9px;">🛡️</span><span id="nextAwayFormMini">-</span></div>
-</div>
-</div>
-<div id="nextMatchActions" style="display:flex;justify-content:center;padding-top:4px;">
-<button id="goToMatchCenterBtn" type="button" class="btn btn-primary" style="width:100%;max-width:300px;padding:10px 16px;font-size:13px;">Maça Git →</button>
-</div>
+<div id="nextMatchCard" class="surface stack-sm" style="padding:11px 12px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);">
+    <span style="display:inline-flex;align-items:center;gap:6px;"><span id="nextMatchWeekLabel">Sıradaki Maç · Hafta 1</span><span id="nextMatchDerbyBadge" class="derby-badge hidden">🔥 DERBİ</span></span>
+    <span id="nextMatchDateLabel">14 Ağu 2026</span>
+  </div>
+  <div class="v158-split-grid">
+    <div id="nextHomeBox" class="v158-team-box">
+      <div id="nextHomeCrest" class="club-crest" style="width:40px;height:40px;font-size:12px;"></div>
+      <div id="nextHomeName" class="v158-short-code">GS</div>
+      <div id="nextHomeMgr" class="v158-mgr-name">Teknik Direktör</div>
+      <div id="nextHomeOvr" class="v158-ovr-pill">GÜÇ 84</div>
+      <div id="nextHomeFormMini" class="v158-form-row"></div>
+    </div>
+    <div id="nextAwayBox" class="v158-team-box">
+      <div id="nextAwayCrest" class="club-crest" style="width:40px;height:40px;font-size:12px;"></div>
+      <div id="nextAwayName" class="v158-short-code">FB</div>
+      <div id="nextAwayMgr" class="v158-mgr-name">Teknik Direktör</div>
+      <div id="nextAwayOvr" class="v158-ovr-pill">GÜÇ 83</div>
+      <div id="nextAwayFormMini" class="v158-form-row"></div>
+    </div>
+  </div>
+  <div id="nextMatchActions" style="padding-top:4px;border-top:1px solid var(--border);">
+    <button id="goToMatchCenterBtn" type="button" class="btn btn-primary" style="width:100%;padding:10px 14px;font-size:13px;font-weight:800;">Maça İlerle →</button>
+  </div>
 </div>
 <div id="seasonEndCard" class="surface hidden" style="padding:22px;text-align:center;">
 <div style="font-size:12px;color:var(--accent-text);font-weight:700;margin-bottom:4px;">SEZON TAMAMLANDI</div>
@@ -1314,6 +1415,17 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 
 <!-- PANE 3: ANTRENMAN -->
 <div id="v152TacPane_train" class="hidden stack-sm">
+  <div id="v158ScoutTrainCard" class="surface stack-sm" style="padding:12px;border-color:rgba(56,189,248,0.32);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <span style="font-size:12px;font-weight:800;color:#7dd3fc;">📊 Rakip Analiz &amp; Özel Önlem</span>
+      <span id="v158ScoutOppBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;">Hazırlanıyor</span>
+    </div>
+    <div id="v158ScoutSummary" style="font-size:11.5px;line-height:1.48;color:#cbd5e1;background:rgba(15,23,42,0.65);border:1px solid var(--border);border-radius:9px;padding:8px 10px;">
+      Sıradaki rakip analiz ediliyor...
+    </div>
+    <div style="font-size:11px;font-weight:700;color:#e2e8f0;">Rakibe Özel Karşı Plan Seç (Maç Motoruna Etki Eder · Riskli/Ödüllü)</div>
+    <div id="v158CounterGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;"></div>
+  </div>
   <div class="surface stack-sm" style="padding:12px;">
     <div style="display:flex;align-items:center;justify-content:space-between;">
       <span style="font-size:12px;font-weight:800;">Haftalık Ana Odak</span>
@@ -2164,19 +2276,20 @@ Kalecin kırmızı kart gördü! Devam etmek için sahadan bir oyuncuyu seçip y
 <span id="preMatchWeekLabel">Maç Merkezi · Hafta 1</span>
 <span id="preMatchDateLabel">14 Ağu 2026</span>
 </div>
-<div class="match-versus">
-<div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
-<div id="preHomeCrest" class="club-crest" style="width:44px;height:44px;font-size:13px;"></div>
-<div id="preHomeName" class="wrap-text" style="font-size:13px;font-weight:800;"></div>
-<div id="preHomeMeta" style="font-size:11px;color:var(--muted);"></div>
-<div id="preHomeForm" style="display:flex;gap:3px;"></div>
+<div class="v158-split-grid">
+<div id="preHomeBox" class="v158-team-box">
+  <div id="preHomeCrest" class="club-crest" style="width:38px;height:38px;font-size:12px;"></div>
+  <div id="preHomeName" class="v158-short-code"></div>
+  <div id="preHomeMgr" class="v158-mgr-name"></div>
+  <div id="preHomeMeta" class="v158-ovr-pill"></div>
+  <div id="preHomeForm" class="v158-form-row"></div>
 </div>
-<div style="font-size:13px;font-weight:800;color:var(--muted);">VS</div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
-<div id="preAwayCrest" class="club-crest" style="width:44px;height:44px;font-size:13px;"></div>
-<div id="preAwayName" class="wrap-text" style="font-size:13px;font-weight:800;"></div>
-<div id="preAwayMeta" style="font-size:11px;color:var(--muted);"></div>
-<div id="preAwayForm" style="display:flex;gap:3px;"></div>
+<div id="preAwayBox" class="v158-team-box">
+  <div id="preAwayCrest" class="club-crest" style="width:38px;height:38px;font-size:12px;"></div>
+  <div id="preAwayName" class="v158-short-code"></div>
+  <div id="preAwayMgr" class="v158-mgr-name"></div>
+  <div id="preAwayMeta" class="v158-ovr-pill"></div>
+  <div id="preAwayForm" class="v158-form-row"></div>
 </div>
 </div>
 </div>
@@ -2272,6 +2385,7 @@ Kalecin kırmızı kart gördü! Devam etmek için sahadan bir oyuncuyu seçip y
 <div id="inboxDetBody" style="font-size:12px;line-height:1.5;padding-top:6px;border-top:1px solid var(--border);"></div>
 <div id="inboxDetActionWrap" class="hidden" style="padding-top:6px;"><button id="inboxJoinMeetingBtn" type="button" class="btn btn-danger" style="width:100%;">Yönetim Toplantısına Katıl</button></div>
 <div id="inboxOfferActionWrap" class="hidden" style="padding-top:6px;display:flex;gap:8px;"><button id="inboxAcceptOfferBtn" type="button" class="btn btn-primary" style="flex:1;">Teklifi Kabul Et ✓</button><button id="inboxDeclineOfferBtn" type="button" class="btn btn-ghost">Reddet</button></div>
+<div id="inboxTransferActionWrap" class="hidden" style="padding-top:6px;display:flex;flex-wrap:wrap;gap:6px;"></div>
 <div id="inboxInteractiveWrap" class="hidden" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
 </div>
 <div id="inboxListBox" class="stack-sm" style="flex:1;min-height:0;max-height:38vh;overflow-y:auto;"></div>
@@ -3412,6 +3526,14 @@ document.getElementById('inboxAcceptOfferBtn').onclick = () => acceptInboxJobOff
 document.getElementById('inboxDeclineOfferBtn').onclick = () => { active.offerResolved = true; saveActiveCareer(); renderInboxModal(); renderHome(); showToast('Teklif reddedildi.'); };
 }
 }
+const trWrap = document.getElementById('inboxTransferActionWrap');
+if (trWrap) {
+  const showTr = !!(active.transferPayload && !active.transferResolved);
+  trWrap.classList.toggle('hidden', !showTr);
+  if (showTr && typeof window.renderInboxTransferActions === 'function') {
+    window.renderInboxTransferActions(trWrap, active);
+  }
+}
 }
 }
 }
@@ -4399,6 +4521,31 @@ function handleClubOffer() {
 if (!negState || negState.stage !== 1) return;
 const club = myClub(), offer = Number(document.getElementById('negFeeRange').value);
 if (offer > club.budget) { showToast('Transfer bütçen bu teklife yetmiyor!'); return; }
+if (offer >= negState.minFee * 0.78) {
+  if (!Array.isArray(game.pendingTransferBids)) game.pendingTransferBids = [];
+  const waitDays = 2 + Math.floor(Math.random() * 2);
+  const sellerName = negState.sellerClub ? negState.sellerClub.name : 'Menajer / Dış Pazar';
+  game.pendingTransferBids.push({
+    id: uid(),
+    type: 'outgoing',
+    playerId: negState.player.id,
+    playerName: negState.player.name,
+    playerPos: negState.player.pos,
+    playerOvr: negState.player.ovr,
+    sourceClubId: negState.sourceClubId,
+    sellerName,
+    offerFee: offer,
+    askFee: negState.askFee,
+    minFee: negState.minFee,
+    daysLeft: waitDays
+  });
+  pushInboxMessage('Transfer', sellerName, `Teklif Değerlendirmeye Alındı: ${negState.player.name}`, `${sellerName}, ${negState.player.name} için yaptığın ${fmtMoney(offer)} tutarındaki teklifi değerlendirmeye aldı. ${waitDays} gün içinde Gelen Kutusu üzerinden yanıt verecekler.`);
+  saveActiveCareer();
+  document.getElementById('negotiationModal').classList.add('hidden');
+  showToast(`Teklif gönderildi! ${waitDays} gün içinde Gelen Kutusu'ndan yanıt gelecek.`);
+  renderHome();
+  return;
+}
 if (offer >= negState.minFee) {
 negState.agreedFee = offer; negState.stage = 2;
 document.getElementById('negStageBadge').textContent = 'AŞAMA 2 / 2 · MAAŞ & SÖZLEŞME';
@@ -4478,18 +4625,12 @@ const hRank = standings.findIndex(c => c.id === home.id) + 1;
 const aRank = standings.findIndex(c => c.id === away.id) + 1;
 document.getElementById('preMatchWeekLabel').textContent = `Maç Merkezi · Hafta ${game.week + 1}`;
 document.getElementById('preMatchDateLabel').textContent = game.weekDates[game.week];
-const hc = document.getElementById('preHomeCrest'); hc.textContent = home.short; hc.style.background = home.bg; hc.style.color = home.fg;
-document.getElementById('preHomeName').textContent = home.name;
-document.getElementById('preHomeMeta').textContent = `${hRank}. Sıra · Güç ${getClubEffectiveOvr(home)} · ${home.formation}`;
-document.getElementById('preHomeForm').innerHTML = home.form.length
-? home.form.map(f => `<span class="form-pill form-${f}">${f === 'W' ? 'G' : (f === 'D' ? 'B' : 'M')}</span>`).join('')
-: '<span style="font-size:10px;color:var(--muted);">İlk maç</span>';
-const ac = document.getElementById('preAwayCrest'); ac.textContent = away.short; ac.style.background = away.bg; ac.style.color = away.fg;
-document.getElementById('preAwayName').textContent = away.name;
-document.getElementById('preAwayMeta').textContent = `${aRank}. Sıra · Güç ${getClubEffectiveOvr(away)} · ${away.formation}`;
-document.getElementById('preAwayForm').innerHTML = away.form.length
-? away.form.map(f => `<span class="form-pill form-${f}">${f === 'W' ? 'G' : (f === 'D' ? 'B' : 'M')}</span>`).join('')
-: '<span style="font-size:10px;color:var(--muted);">İlk maç</span>';
+if (typeof window.renderSplitClubBox === 'function') {
+  window.renderSplitClubBox('preHomeBox', 'preHomeCrest', 'preHomeName', 'preHomeMgr', 'preHomeMeta', 'preHomeForm', home);
+  window.renderSplitClubBox('preAwayBox', 'preAwayCrest', 'preAwayName', 'preAwayMgr', 'preAwayMeta', 'preAwayForm', away);
+  document.getElementById('preHomeMeta').textContent = `${hRank}. Sıra · GÜÇ ${getClubEffectiveOvr(home)}`;
+  document.getElementById('preAwayMeta').textContent = `${aRank}. Sıra · GÜÇ ${getClubEffectiveOvr(away)}`;
+}
 const hBtn = document.getElementById('preTabHomeBtn');
 const aBtn = document.getElementById('preTabAwayBtn');
 hBtn.textContent = `${home.short} (${home.formation})`;
@@ -5206,12 +5347,36 @@ document.getElementById('nextMatchWeekLabel').textContent = activeCup
   ? `🏆 ${activeCup.cup.name} · ${activeCup.roundLabel || CUP_ROUND_NAMES[activeCup.roundIdx] || 'Tur'}`
   : `Sıradaki Maç · Hafta ${game.week + 1}`;
 document.getElementById('nextMatchDateLabel').textContent = activeCup ? 'Hafta İçi Kupa / Avrupa' : game.weekDates[game.week];
-const hc = document.getElementById('nextHomeCrest'); hc.textContent = home.short; hc.style.background = home.bg; hc.style.color = home.fg;
-document.getElementById('nextHomeName').textContent = home.name;
-document.getElementById('nextHomeOvr').textContent = `Güç: ${getClubEffectiveOvr(home)}`;
-const ac = document.getElementById('nextAwayCrest'); ac.textContent = away.short; ac.style.background = away.bg; ac.style.color = away.fg;
-document.getElementById('nextAwayName').textContent = away.name;
-document.getElementById('nextAwayOvr').textContent = `Güç: ${getClubEffectiveOvr(away)}`;
+const renderSplitClubBox = (boxId, crestId, nameId, mgrId, ovrId, formId, cl) => {
+  const box = document.getElementById(boxId);
+  const bg = cl.bg || '#1e293b';
+  if (box) {
+    box.style.background = `linear-gradient(155deg, ${bg}d9 0%, #0f172a 115%)`;
+    box.style.borderColor = bg;
+    box.style.color = '#f8fafc';
+  }
+  const cr = document.getElementById(crestId);
+  if (cr) { cr.textContent = cl.short; cr.style.background = bg; cr.style.color = cl.fg || '#ffffff'; cr.style.border = '1.5px solid rgba(255,255,255,0.28)'; }
+  const nm = document.getElementById(nameId);
+  if (nm) nm.textContent = cl.short;
+  const mg = document.getElementById(mgrId);
+  if (mg) {
+    const mObj = typeof getManagerForClub === 'function' ? getManagerForClub(cl.id) : null;
+    mg.textContent = cl.id === game.myClubId ? (game.managerName || 'Sen') : (mObj ? mObj.name : 'Teknik Direktör');
+  }
+  const ov = document.getElementById(ovrId);
+  if (ov) ov.textContent = `GÜÇ ${getClubEffectiveOvr(cl)}`;
+  const fm = document.getElementById(formId);
+  if (fm) {
+    const arr = (cl.form || []).slice(-5);
+    while (arr.length < 5) arr.unshift('N');
+    const lblMap = { W: 'G', D: 'B', L: 'M', N: '-' };
+    fm.innerHTML = arr.map(r => `<span class="v158-fdot ${r}">${lblMap[r] || '-'}</span>`).join('');
+  }
+};
+window.renderSplitClubBox = renderSplitClubBox;
+renderSplitClubBox('nextHomeBox', 'nextHomeCrest', 'nextHomeName', 'nextHomeMgr', 'nextHomeOvr', 'nextHomeFormMini', home);
+renderSplitClubBox('nextAwayBox', 'nextAwayCrest', 'nextAwayName', 'nextAwayMgr', 'nextAwayOvr', 'nextAwayFormMini', away);
 const goBtn = document.getElementById('goToMatchCenterBtn');
 if (goBtn) {
 goBtn.disabled = false;
@@ -5761,7 +5926,8 @@ const visible = items.slice(0, transferDisplayLimit);
 const list = document.getElementById('transferMarketList');
 list.innerHTML = visible.length ? visible.map(entry => {
 const p = entry.player;
-return `<div class="player-list-row"><button type="button" data-market-profile="${p.id}" data-source-id="${entry.sourceId}" style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;"><span class="pos-pill pos-${p.pos}">${p.pos}</span><div style="min-width:0;"><div class="wrap-text" style="font-size:12px;font-weight:700;">${p.name}</div><div class="truncate" style="font-size:11px;color:var(--muted);"><span style="display:inline-block;padding:0 5px;border-radius:4px;font-size:9.5px;font-weight:700;background:${entry.clubBg};color:${entry.clubFg};margin-right:4px;">${entry.clubShort}</span>${entry.clubName} · Güç ${p.ovr} · Yaş ${p.age} · ${fmtMoney(p.value)}</div></div></button><button type="button" data-negotiate-id="${p.id}" data-source-id="${entry.sourceId}" class="btn btn-primary" style="padding:6px 11px;">Görüşme Yap</button></div>`;
+const pGroup = p.pos === 'KL' ? 'KL' : (['STP','SLB','SGB','DF'].includes(p.pos) ? 'DF' : (['SNT','SLK','SGK','FV'].includes(p.pos) ? 'FV' : 'OS'));
+return `<div class="v158-transfer-row pos-accent-${pGroup}"><button type="button" data-market-profile="${p.id}" data-source-id="${entry.sourceId}" style="flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;"><span class="pos-pill pos-${p.pos}">${p.pos}</span><div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;"><span class="wrap-text" style="font-size:12.5px;font-weight:800;color:#f8fafc;">${p.name}</span><span class="v158-ovr-chip">${p.ovr}</span></div><div class="truncate" style="font-size:11px;color:var(--muted);margin-top:3px;"><span style="display:inline-block;padding:1px 6px;border-radius:5px;font-size:9.5px;font-weight:800;background:${entry.clubBg};color:${entry.clubFg};margin-right:5px;">${entry.clubShort}</span>Yaş ${p.age} · <span class="v158-val-chip">${fmtMoney(p.value)}</span></div></div></button><button type="button" data-negotiate-id="${p.id}" data-source-id="${entry.sourceId}" class="btn btn-primary" style="padding:7px 11px;font-size:11.5px;border-radius:9px;">Teklif Ver</button></div>`;
 }).join('') : '<div style="text-align:center;font-size:12px;color:var(--muted);padding:16px;">Filtrene uyan oyuncu bulunamadı.</div>';
 const moreBtn = document.getElementById('transferLoadMoreBtn');
 if (items.length > visible.length) {
@@ -6372,7 +6538,12 @@ function advanceOneFmDay(skipEvents) {
   }
 
   const logIdx = Math.min(FM_DAILY_LOGS.length - 1, Math.max(0, game.fmDayOffset + 6));
-  updateFmCalModalUi(FM_DAILY_LOGS[logIdx]);
+  let dayNote = FM_DAILY_LOGS[logIdx];
+  if (typeof window.processDailyTransfers === 'function') {
+    const tNote = window.processDailyTransfers();
+    if (tNote) dayNote = tNote;
+  }
+  updateFmCalModalUi(dayNote);
 
   if (!skipEvents && !game.fmWeekEventDone && (game.fmDayOffset === -3 || game.fmDayOffset === -2) && (game.fmDayOffset === -2 ? Math.random() < 0.72 : Math.random() < 0.48)) {
     game.fmWeekEventDone = true;
@@ -6544,6 +6715,304 @@ if (typeof startLiveCupMatch === 'function') {
     return _origStartLiveCupMatch.apply(this, arguments);
   };
 }
+
+// =========================================================================
+// v158: OPPONENT SCOUTING REPORT, COUNTER-TACTICS (POS/NEUTRAL/NEG), MULTI-DAY & INCOMING TRANSFERS
+// =========================================================================
+const V158_COUNTERS = {
+  none: { name: 'Standart Hazırlık', short: 'Özel risk alma, kendi oyununu oyna', goodVs: [], badVs: [] },
+  mark_star: { name: 'Yıldızı Kilitle', short: 'Rakibin en iyi oyuncusuna sıkı markaj', goodVs: ['tiki_taka', 'vertical_tiki', 'total_football', 'control_poss'], badVs: ['wing_play', 'route_one'] },
+  exploit_wings: { name: 'Kanat Arkasına Sark', short: 'Rakip beklerin arkasına hızlı koşular', goodVs: ['tiki_taka', 'gegenpress', 'total_football', 'custom'], badVs: ['catenaccio', 'park_bus'] },
+  compact_mid: { name: 'Merkezi Kapat', short: 'Ara pas kanallarını ve 10 numara bölgesini tıka', goodVs: ['tiki_taka', 'vertical_tiki', 'control_poss'], badVs: ['wing_play', 'route_one'] },
+  high_press_trap: { name: 'Önde Şok Baskı', short: 'Geriden oyun kurarken hataya zorla', goodVs: ['control_poss', 'catenaccio', 'park_bus', 'tiki_taka'], badVs: ['direct_counter', 'fluid_counter', 'route_one'] },
+  counter_trap: { name: 'Kontra Tuzak', short: 'Rakibi üzerine çekip arkada boşluk yakala', goodVs: ['gegenpress', 'total_football', 'wing_play'], badVs: ['catenaccio', 'park_bus', 'control_poss'] }
+};
+
+function getUpcomingOpponentClub() {
+  if (!game || game.isUnemployed || game.week >= getTotalWeeks()) return null;
+  const club = myClub();
+  if (!club) return null;
+  const pc = typeof getPendingUserCupMatch === 'function' ? getPendingUserCupMatch() : null;
+  const m = pc ? pc.match : (game.schedule[game.week] && game.schedule[game.week].find(x => x.home === club.id || x.away === club.id));
+  if (!m) return null;
+  return getClub(m.home === club.id ? m.away : m.home);
+}
+
+function ensureOpponentScoutReport() {
+  if (!game || game.isUnemployed || game.week >= getTotalWeeks()) return null;
+  const slotKey = typeof getFmSlotKey === 'function' ? getFmSlotKey() : `league_${game.week}`;
+  const opp = getUpcomingOpponentClub();
+  if (!opp) return null;
+  if (game.v158Scout && game.v158Scout.slotKey === slotKey && game.v158Scout.oppId === opp.id) {
+    return game.v158Scout;
+  }
+
+  const starters = getLineupPlayers(opp);
+  const starP = starters.slice().sort((a,b) => b.ovr - a.ovr)[0] || opp.squad[0];
+  const weakP = starters.slice().sort((a,b) => a.ovr - b.ovr)[0] || opp.squad[0];
+  const oppMgr = typeof getManagerForClub === 'function' ? getManagerForClub(opp.id) : null;
+  const mgrName = oppMgr ? oppMgr.name : `${opp.name} Teknik Direktörü`;
+  const styleKeys = Object.keys(window.TACTICAL_STYLES || {}).filter(k => k !== 'custom');
+  if (!opp.tacticalStyle || opp.tacticalStyle === 'custom') {
+    opp.tacticalStyle = styleKeys[Math.floor(Math.random() * styleKeys.length)] || 'tiki_taka';
+  }
+  const stObj = (window.TACTICAL_STYLES && window.TACTICAL_STYLES[opp.tacticalStyle]) || { name: 'Dengeli', short: 'Dengeli oyun' };
+  const oppOvr = getClubEffectiveOvr(opp);
+  const formArr = (opp.form || []).slice(-5);
+  const formStr = formArr.length ? formArr.map(r => r === 'W' ? 'G' : (r === 'D' ? 'B' : 'M')).join('-') : 'Yeni başlangıç';
+
+  const counterIds = Object.keys(V158_COUNTERS).filter(k => k !== 'none');
+  const aiCounter = counterIds[Math.floor(Math.random() * counterIds.length)];
+
+  const report = {
+    slotKey,
+    oppId: opp.id,
+    oppName: opp.name,
+    oppShort: opp.short,
+    oppOvr,
+    mgrName,
+    formation: opp.formation || '4-2-3-1',
+    styleKey: opp.tacticalStyle,
+    styleName: stObj.name,
+    styleShort: stObj.short,
+    starName: starP ? `${starP.name} (${starP.pos} · ${starP.ovr})` : '-',
+    weakName: weakP ? `${weakP.name} (${weakP.pos} · ${weakP.ovr})` : '-',
+    formStr,
+    userCounter: 'none',
+    aiCounter
+  };
+  game.v158Scout = report;
+
+  const body = `Sıradaki rakibimiz ${opp.name} (${opp.short}) hakkında teknik analiz raporu hazır:\n\n• Teknik Direktör: ${mgrName}\n• Diziliş & Stil: ${report.formation} · ${report.styleName} (${report.styleShort})\n• Takım Gücü: ${oppOvr} OVR · Son 5 Maç: ${formStr}\n• En Tehlikeli İsim: ${report.starName}\n• Zayıf Halka: ${report.weakName}\n\nTaktik > Antrenman ekranından bu maça özel karşı önlem seçebilirsin. Unutma: ${mgrName} de bize karşı özel bir plan hazırlıyor!`;
+  pushInboxMessage('Analiz', 'Baş Analist', `Rakip Analiz Kılavuzu: ${opp.name}`, body);
+  saveActiveCareer();
+  return report;
+}
+
+function renderScoutTrainingCard() {
+  const rep = ensureOpponentScoutReport();
+  const badge = document.getElementById('v158ScoutOppBadge');
+  const sum = document.getElementById('v158ScoutSummary');
+  const grid = document.getElementById('v158CounterGrid');
+  if (!rep || !grid) return;
+  if (badge) badge.textContent = `${rep.oppShort} · ${rep.oppOvr} OVR`;
+  if (sum) {
+    sum.innerHTML = `<strong style="color:#f8fafc;">${rep.oppName}</strong> (${rep.formation} · <span style="color:#7dd3fc;">${rep.styleName}</span>) · Hoca: ${rep.mgrName}<br>⚡ Tehlike: <strong style="color:#fca5a5;">${rep.starName}</strong> · 🎯 Zayıf Nokta: <strong style="color:#6ee7b7;">${rep.weakName}</strong>`;
+  }
+  grid.innerHTML = Object.entries(V158_COUNTERS).map(([k, c]) => {
+    const on = rep.userCounter === k;
+    return `<button type="button" data-v158-counter="${k}" style="text-align:left;padding:7px 8px;border-radius:8px;cursor:pointer;border:1px solid ${on ? 'rgba(56,189,248,0.6)' : 'var(--border)'};background:${on ? 'rgba(56,189,248,0.18)' : 'rgba(15,23,42,0.55)'};color:${on ? '#e0f2fe' : '#e2e8f0'};">
+      <div style="font-size:11px;font-weight:800;">${c.name}</div>
+      <div style="font-size:9.5px;color:${on ? '#bae6fd' : '#94a3b8'};margin-top:2px;">${c.short}</div>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('[data-v158-counter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      rep.userCounter = btn.getAttribute('data-v158-counter');
+      saveActiveCareer();
+      renderScoutTrainingCard();
+      showToast(`Rakip önlemi: ${V158_COUNTERS[rep.userCounter].name}`);
+    });
+  });
+}
+
+window.initMatchTacticalBattle = function(ls) {
+  const rep = game && game.v158Scout;
+  const club = myClub();
+  if (!rep || !club) return { myAtt: 0, myDef: 0, myMom: 0, feedMsg: '', announced: true };
+  const myPlan = V158_COUNTERS[rep.userCounter] || V158_COUNTERS.none;
+  const aiPlan = V158_COUNTERS[rep.aiCounter] || V158_COUNTERS.none;
+  const oppStyle = rep.styleKey || 'custom';
+  const myStyle = club.tacticalStyle || 'custom';
+
+  let myScore = 0;
+  if (rep.userCounter !== 'none') {
+    if (myPlan.goodVs.includes(oppStyle)) myScore += (Math.random() < 0.72 ? 1 : 0);
+    else if (myPlan.badVs.includes(oppStyle)) myScore += (Math.random() < 0.72 ? -1 : 0);
+    else {
+      const r = Math.random();
+      myScore += r < 0.42 ? 1 : (r < 0.74 ? 0 : -1);
+    }
+  }
+  let aiScore = 0;
+  if (rep.aiCounter && rep.aiCounter !== 'none') {
+    if (aiPlan.goodVs.includes(myStyle)) aiScore += (Math.random() < 0.65 ? 1 : 0);
+    else if (aiPlan.badVs.includes(myStyle)) aiScore += (Math.random() < 0.65 ? -1 : 0);
+    else aiScore += Math.random() < 0.35 ? 1 : (Math.random() < 0.7 ? 0 : -1);
+  }
+
+  const net = myScore - aiScore;
+  let myAtt = 0, myDef = 0, myMom = 0, feedMsg = '';
+  if (net >= 1) {
+    myAtt = 0.55 * net; myDef = 0.45 * net; myMom = 5 * net;
+    feedMsg = `🧠 Taktik Savaşı: "${myPlan.name}" planın sahada harika işliyor! Rakibin (${aiPlan.name}) önlemi boşa düştü.`;
+  } else if (net <= -1) {
+    myAtt = 0.45 * net; myDef = 0.55 * net; myMom = 5 * net;
+    feedMsg = `⚠️ Taktik Savaşı: ${rep.mgrName}'ın "${aiPlan.name}" hamlesi oyunumuzu bozdu; ${rep.userCounter !== 'none' ? '"' + myPlan.name + '" planımız arkada açık veriyor!' : 'ekstra önlem almamak pahalıya patlıyor.'}`;
+  } else {
+    feedMsg = `⚖️ Taktik Savaşı: İki hocanın önlemleri (${myPlan.name} vs ${aiPlan.name}) birbirini dengeledi, saha ortada kilitlendi.`;
+  }
+  return { myAtt, myDef, myMom, feedMsg, announced: false };
+};
+
+window.processDailyTransfers = function() {
+  if (!game || game.isUnemployed) return null;
+  const club = myClub();
+  if (!club) return null;
+  let note = null;
+
+  if (Array.isArray(game.pendingTransferBids) && game.pendingTransferBids.length) {
+    const remaining = [];
+    for (const bid of game.pendingTransferBids) {
+      bid.daysLeft = (bid.daysLeft || 1) - 1;
+      if (bid.daysLeft > 0) {
+        remaining.push(bid);
+        continue;
+      }
+      if (bid.offerFee >= bid.minFee) {
+        game.inbox.unshift({
+          id: uid(), week: game.week + 1, date: formatTrDateShort(getCurrentFmDate().cur),
+          category: 'Transfer', sender: bid.sellerName,
+          title: `Teklif Kabul Edildi: ${bid.playerName}`,
+          body: `${bid.sellerName}, ${bid.playerName} (${bid.playerPos} · ${bid.playerOvr}) için yaptığın ${fmtMoney(bid.offerFee)} teklifini kabul etti! Transferi tamamlamak için aşağıdan onayla.`,
+          read: false,
+          transferPayload: { dir: 'buy_accepted', playerId: bid.playerId, sourceClubId: bid.sourceClubId, fee: bid.offerFee, sellerName: bid.sellerName, playerName: bid.playerName }
+        });
+        note = `📩 ${bid.sellerName}, ${bid.playerName} teklifini KABUL ETTİ! (Gelen Kutusu'na bak)`;
+      } else if (bid.offerFee >= bid.minFee * 0.82) {
+        const counterFee = Number(((bid.askFee + bid.offerFee) * 0.52).toFixed(1));
+        game.inbox.unshift({
+          id: uid(), week: game.week + 1, date: formatTrDateShort(getCurrentFmDate().cur),
+          category: 'Transfer', sender: bid.sellerName,
+          title: `Karşı Teklif: ${bid.playerName} (${fmtMoney(counterFee)})`,
+          body: `${bid.sellerName}, ${fmtMoney(bid.offerFee)} teklifini yetersiz buldu ama görüşmeye açık: "${bid.playerName} için ${fmtMoney(counterFee)} öderseniz masadan anlaşarak kalkalım."`,
+          read: false,
+          transferPayload: { dir: 'buy_counter', playerId: bid.playerId, sourceClubId: bid.sourceClubId, fee: counterFee, sellerName: bid.sellerName, playerName: bid.playerName }
+        });
+        note = `📩 ${bid.sellerName}, ${bid.playerName} için karşı teklif gönderdi!`;
+      } else {
+        pushInboxMessage('Transfer', bid.sellerName, `Teklif Reddedildi: ${bid.playerName}`, `${bid.sellerName}, ${bid.playerName} için yaptığın ${fmtMoney(bid.offerFee)} teklifini düşük bularak reddetti.`);
+        note = `📩 ${bid.sellerName}, ${bid.playerName} teklifini reddetti.`;
+      }
+    }
+    game.pendingTransferBids = remaining;
+  }
+
+  if (club.squad.length > 15 && (!game.lastIncomingBidWeek || game.lastIncomingBidWeek !== game.week)) {
+    const isWindow = (game.week <= 5 || (game.week >= 16 && game.week <= 22));
+    const bidChance = isWindow ? 0.24 : 0.08;
+    if (Math.random() < bidChance) {
+      game.lastIncomingBidWeek = game.week;
+      const otherClubs = game.clubs.filter(c => c.id !== club.id && c.budget >= 3);
+      const buyer = otherClubs[Math.floor(Math.random() * otherClubs.length)];
+      const candidates = club.squad.filter(p => p.ovr >= 72);
+      const targetP = candidates[Math.floor(Math.random() * candidates.length)];
+      if (buyer && targetP) {
+        const offerVal = Number((targetP.value * (0.95 + Math.random() * 0.30)).toFixed(1));
+        game.inbox.unshift({
+          id: uid(), week: game.week + 1, date: formatTrDateShort(getCurrentFmDate().cur),
+          category: 'Gelen Teklif', sender: buyer.name,
+          title: `Resmi Teklif: ${targetP.name} (${fmtMoney(offerVal)})`,
+          body: `${buyer.name} kulübü, oyuncun ${targetP.name} (${targetP.pos} · ${targetP.ovr} OVR · Değer ${fmtMoney(targetP.value)}) için ${fmtMoney(offerVal)} bonservis teklif etti. Gelen Kutusu'ndan kabul edebilir, +%15 pazarlık isteyebilir veya reddedebilirsin.`,
+          read: false,
+          transferPayload: { dir: 'sell_incoming', playerId: targetP.id, buyerClubId: buyer.id, buyerName: buyer.name, fee: offerVal, playerName: targetP.name, negotiated: false }
+        });
+        if (!note) note = `💰 ${buyer.name}, ${targetP.name} için ${fmtMoney(offerVal)} teklif etti! (Gelen Kutusu)`;
+      }
+    }
+  }
+  return note;
+};
+
+window.renderInboxTransferActions = function(wrap, msg) {
+  const tp = msg.transferPayload;
+  const club = myClub();
+  if (!tp || !club) return;
+
+  if (tp.dir === 'buy_accepted' || tp.dir === 'buy_counter') {
+    wrap.innerHTML = `<button type="button" id="v158TrSignBtn" class="btn btn-primary" style="flex:1;font-size:11.5px;">${fmtMoney(tp.fee)} Öde &amp; İmzala ✓</button><button type="button" id="v158TrRejectBtn" class="btn btn-ghost" style="font-size:11.5px;">Vazgeç</button>`;
+    document.getElementById('v158TrSignBtn').onclick = () => {
+      if (club.budget < tp.fee) { showToast('Transfer bütçen yetersiz!'); return; }
+      let p = null, sc = null;
+      if (tp.sourceClubId === 'market') {
+        const i = game.market.findIndex(x => x.id === tp.playerId);
+        if (i >= 0) p = game.market.splice(i, 1)[0];
+      } else {
+        sc = getClub(tp.sourceClubId);
+        if (sc) {
+          const i = sc.squad.findIndex(x => x.id === tp.playerId);
+          if (i >= 0) p = sc.squad.splice(i, 1)[0];
+        }
+      }
+      if (!p) { msg.transferResolved = true; showToast('Oyuncu artık kulübünde değil.'); renderInboxModal(); return; }
+      club.budget = Number((club.budget - tp.fee).toFixed(2));
+      if (sc) { sc.budget = Number((sc.budget + tp.fee).toFixed(2)); sc.lineup = autoAssignLineup(sc.squad, sc.formation); }
+      p.morale = 84;
+      club.squad.push(p);
+      msg.transferResolved = true;
+      if (Array.isArray(game.transferNews)) game.transferNews.unshift({ week: game.week + 1, text: `${club.name}, ${p.name} transferini ${fmtMoney(tp.fee)} karşılığında bitirdi!` });
+      saveActiveCareer();
+      showToast(`${p.name} kadrona katıldı!`);
+      renderInboxModal(); renderHome(); renderTactics();
+    };
+    document.getElementById('v158TrRejectBtn').onclick = () => {
+      msg.transferResolved = true; saveActiveCareer(); showToast('Görüşmeden çekildin.'); renderInboxModal();
+    };
+  } else if (tp.dir === 'sell_incoming') {
+    const counterAmt = Number((tp.fee * 1.15).toFixed(1));
+    wrap.innerHTML = `<button type="button" id="v158SellAccBtn" class="btn btn-primary" style="flex:1;font-size:11.5px;">Sat (${fmtMoney(tp.fee)})</button>` +
+      (!tp.negotiated ? `<button type="button" id="v158SellNegBtn" class="btn btn-soft" style="font-size:11.5px;">${fmtMoney(counterAmt)} İste</button>` : '') +
+      `<button type="button" id="v158SellDecBtn" class="btn btn-ghost" style="font-size:11.5px;">Reddet</button>`;
+    document.getElementById('v158SellAccBtn').onclick = () => {
+      if (club.squad.length <= 14) { showToast('Kadroda en az 14 oyuncu kalmalı!'); return; }
+      const idx = club.squad.findIndex(x => x.id === tp.playerId);
+      if (idx < 0) { msg.transferResolved = true; showToast('Oyuncu kadroda bulunamadı.'); renderInboxModal(); return; }
+      const soldP = club.squad.splice(idx, 1)[0];
+      club.lineup = club.lineup.filter(id => id !== soldP.id);
+      if (club.lineup.length < 11) club.lineup = autoAssignLineup(club.squad, club.formation);
+      club.budget = Number((club.budget + tp.fee).toFixed(2));
+      const buyer = getClub(tp.buyerClubId);
+      if (buyer) { buyer.squad.push(soldP); buyer.budget = Math.max(0, Number((buyer.budget - tp.fee).toFixed(2))); }
+      msg.transferResolved = true;
+      if (Array.isArray(game.transferNews)) game.transferNews.unshift({ week: game.week + 1, text: `${tp.buyerName}, ${soldP.name} için ${club.name}'a ${fmtMoney(tp.fee)} ödedi.` });
+      saveActiveCareer();
+      showToast(`${soldP.name}, ${fmtMoney(tp.fee)} bedelle ${tp.buyerName}'a satıldı!`);
+      renderInboxModal(); renderHome(); renderTactics();
+    };
+    const negBtn = document.getElementById('v158SellNegBtn');
+    if (negBtn) {
+      negBtn.onclick = () => {
+        tp.negotiated = true;
+        if (Math.random() < 0.62) {
+          tp.fee = counterAmt;
+          msg.title = `Yeni Teklif: ${tp.playerName} (${fmtMoney(counterAmt)})`;
+          msg.body = `${tp.buyerName} şartını kabul etti ve teklifini ${fmtMoney(counterAmt)} seviyesine çıkardı! Şimdi satabilir veya reddedebilirsin.`;
+          showToast(`${tp.buyerName} teklifi ${fmtMoney(counterAmt)} yaptı!`);
+        } else {
+          msg.transferResolved = true;
+          msg.body += `\n\n[${tp.buyerName} ${fmtMoney(counterAmt)} talebini yüksek bularak masadan kalktı.]`;
+          showToast(`${tp.buyerName} pazarlıktan çekildi.`);
+        }
+        saveActiveCareer();
+        renderInboxModal();
+      };
+    }
+    document.getElementById('v158SellDecBtn').onclick = () => {
+      msg.transferResolved = true; saveActiveCareer(); showToast('Teklif reddedildi.'); renderInboxModal();
+    };
+  }
+};
+
+const _origRenderTrainingExtras = renderTrainingExtras;
+renderTrainingExtras = function(club) {
+  _origRenderTrainingExtras(club);
+  renderScoutTrainingCard();
+};
+const _origRefreshFmStrip = refreshFmCalendarStrip;
+refreshFmCalendarStrip = function() {
+  _origRefreshFmStrip();
+  ensureOpponentScoutReport();
+};
 
 document.getElementById('goToMatchCenterBtn').addEventListener('click', openFmCalendarOrMatch);
 document.getElementById('closePreMatchBtn').addEventListener('click', () => { document.getElementById('preMatchOverlay').classList.add('hidden'); document.body.classList.remove('lock-scroll'); });
@@ -13555,6 +14024,16 @@ enterCareer = function(careerObj) {
       const stylesMap = window.TACTICAL_STYLES || {};
       const hStyle = stylesMap[ls.home && ls.home.tacticalStyle] || stylesMap.custom || { possBias: 0, passMult: 1, attMod: 0, defMod: 0, momBias: 0, shotProbMod: 0, cornerMult: 1 };
       const aStyle = stylesMap[ls.away && ls.away.tacticalStyle] || stylesMap.custom || { possBias: 0, passMult: 1, attMod: 0, defMod: 0, momBias: 0, shotProbMod: 0, cornerMult: 1 };
+      if (ls.v158Battle) {
+        const myIsH = ls.home.id === this.clubId;
+        const b = ls.v158Battle;
+        if (myIsH) { hAttBonus += b.myAtt; hDefBonus += b.myDef; momShift += b.myMom; }
+        else { aAttBonus += b.myAtt; aDefBonus += b.myDef; momShift -= b.myMom; }
+        if (min === 5 && b.feedMsg && !b.announced) {
+          b.announced = true;
+          safeFeed(5, b.feedMsg, { type: 'neutral' });
+        }
+      }
       hAttBonus += (hStyle.attMod || 0);
       hDefBonus += (hStyle.defMod || 0);
       aAttBonus += (aStyle.attMod || 0);
@@ -13562,6 +14041,9 @@ enterCareer = function(careerObj) {
       momShift += ((hStyle.momBias || 0) - (aStyle.momBias || 0));
 
       if (min === 1) {
+        if (typeof window.initMatchTacticalBattle === 'function') {
+          ls.v158Battle = window.initMatchTacticalBattle(ls);
+        }
         const myClubObj = ls.home.id === this.clubId ? ls.home : (ls.away.id === this.clubId ? ls.away : null);
         if (myClubObj && myClubObj.tacticalStyle && myClubObj.tacticalStyle !== 'custom' && stylesMap[myClubObj.tacticalStyle]) {
           safeFeed(1, `📋 Oyun Stili: ${stylesMap[myClubObj.tacticalStyle].name} (${stylesMap[myClubObj.tacticalStyle].short})`, { type: 'neutral' });
