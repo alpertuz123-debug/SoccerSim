@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v168 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v169 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -155,123 +155,194 @@ background: rgba(14, 72, 43, 0.88);
 body[data-theme="glass"] .player-name-tag {
 background: rgba(6, 12, 19, 0.82);
 }
-/* v168 AMOLED THEME — True OLED Black + Breathable Deep-Charcoal Elevation */
+/* v169 AMOLED THEME — Full-App Flagship OLED Design (True Black + Crisp Elevation) */
 body[data-theme="amoled"] {
 --bg: #000000;
---surface: #0a0d12;
---elevated: #121720;
+--surface: #090b0f;
+--elevated: #11151d;
 --border: rgba(255, 255, 255, 0.085);
 --border-strong: rgba(255, 255, 255, 0.16);
---text: #f3f6fb;
---muted: #8b99ae;
+--text: #f4f7fb;
+--muted: #8a98ad;
 --danger: #f87171;
 --warn: #fbbf24;
 --info: #38bdf8;
-background: #000000;
+background: #000000 !important;
 color: var(--text);
 }
+body[data-theme="amoled"] .app-shell,
+body[data-theme="amoled"] main,
+body[data-theme="amoled"] .tab-panel {
+background: #000000;
+}
 body[data-theme="amoled"] .app-header {
-background: rgba(0, 0, 0, 0.94);
+background: rgba(0, 0, 0, 0.96);
 border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-backdrop-filter: blur(14px);
--webkit-backdrop-filter: blur(14px);
+box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 body[data-theme="amoled"] .bottom-nav {
-background: rgba(0, 0, 0, 0.95);
+background: rgba(0, 0, 0, 0.97);
 border-top: 1px solid rgba(255, 255, 255, 0.09);
-backdrop-filter: blur(14px);
--webkit-backdrop-filter: blur(14px);
+box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.9);
+}
+body[data-theme="amoled"] .nav-btn {
+color: #7c8aa0;
+}
+body[data-theme="amoled"] .nav-btn.active {
+color: var(--accent-text);
+background: rgba(16, 185, 129, 0.10);
+border-radius: 12px;
+box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.22);
 }
 body[data-theme="amoled"] .surface,
 body[data-theme="amoled"] .kpi-card,
-body[data-theme="amoled"] .modal-sheet {
-background: #0a0d12;
+body[data-theme="amoled"] .modal-sheet,
+body[data-theme="amoled"] .tactics-stat-box,
+body[data-theme="amoled"] .v158-team-card {
+background: #090b0f;
 border-color: rgba(255, 255, 255, 0.09);
-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+backdrop-filter: none !important;
+-webkit-backdrop-filter: none !important;
 }
 body[data-theme="amoled"] .modal-backdrop {
-background: rgba(0, 0, 0, 0.82);
+background: rgba(0, 0, 0, 0.86);
+}
+body[data-theme="amoled"] .modal-sheet {
+border: 1px solid rgba(255, 255, 255, 0.13);
+box-shadow: 0 16px 48px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 body[data-theme="amoled"] input,
 body[data-theme="amoled"] select,
 body[data-theme="amoled"] textarea {
-background: #0e131b;
+background: #0d1118;
 border-color: rgba(255, 255, 255, 0.13);
 color: var(--text);
 }
+body[data-theme="amoled"] input:focus,
+body[data-theme="amoled"] select:focus,
+body[data-theme="amoled"] textarea:focus {
+border-color: var(--accent);
+outline: none;
+box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+}
 body[data-theme="amoled"] .btn-ghost {
-background: #0e131b;
+background: #0d1118;
 border-color: rgba(255, 255, 255, 0.12);
 color: var(--text);
 }
 body[data-theme="amoled"] .btn-soft {
-background: rgba(16, 185, 129, 0.14);
+background: rgba(16, 185, 129, 0.13);
 border-color: rgba(16, 185, 129, 0.30);
+color: var(--accent-text);
+}
+body[data-theme="amoled"] .btn-primary {
+box-shadow: 0 4px 16px rgba(16, 185, 129, 0.24);
 }
 body[data-theme="amoled"] .theme-card-btn,
 body[data-theme="amoled"] .club-pick-card,
 body[data-theme="amoled"] .bench-chip {
-background: #0d1118;
+background: #0a0d13;
 border-color: rgba(255, 255, 255, 0.10);
 }
+body[data-theme="amoled"] .theme-card-btn.active,
+body[data-theme="amoled"] .club-pick-card.selected {
+background: rgba(16, 185, 129, 0.12);
+border-color: var(--accent);
+}
+/* Lightweight flat OLED player rows — zero scroll lag */
 body[data-theme="amoled"] .player-list-row,
 body[data-theme="amoled"] .v158-transfer-row {
-background: linear-gradient(180deg, #0d1118 0%, #080b10 100%) !important;
-border-color: rgba(255, 255, 255, 0.09) !important;
-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+background: #090b0f;
+border-color: rgba(255, 255, 255, 0.085);
 }
 body[data-theme="amoled"] .player-list-row.selected,
 body[data-theme="amoled"] .bench-chip.selected {
 border-color: var(--accent) !important;
-background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, #0a0f12 100%) !important;
+background: rgba(16, 185, 129, 0.13) !important;
 }
-body[data-theme="amoled"] .match-hero {
-background: linear-gradient(160deg, #0d121a 0%, #05070a 65%, #000000 100%);
-border-color: rgba(255, 255, 255, 0.12);
-}
-body[data-theme="amoled"] .match-overlay {
-background: rgba(0, 0, 0, 0.94);
-}
-body[data-theme="amoled"] .pitch-2d {
-border-color: rgba(255, 255, 255, 0.16);
-box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
-}
-body[data-theme="amoled"] .player-name-tag {
-background: rgba(0, 0, 0, 0.86);
+body[data-theme="amoled"] .v158-ovr-chip,
+body[data-theme="amoled"] .v158-ovr-pill {
+background: #121822;
 border: 1px solid rgba(255, 255, 255, 0.10);
 }
-body[data-theme="amoled"] .theme-room-banner {
-border-color: rgba(255, 255, 255, 0.12);
+body[data-theme="amoled"] .match-hero {
+background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, #090b0f 52%, #000000 100%);
+border: 1px solid rgba(255, 255, 255, 0.12);
 box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-body[data-theme="amoled"] .tactics-room-bg {
-background: linear-gradient(135deg, #040d0a 0%, #0a1418 58%, #041b16 100%);
+body[data-theme="amoled"] .match-overlay,
+body[data-theme="amoled"] #matchOverlay {
+background: #000000 !important;
 }
-body[data-theme="amoled"] .press-room-bg { background: linear-gradient(135deg, #05070b 0%, #0c1320 55%, #061d2e 100%); }
-body[data-theme="amoled"] .board-room-bg { background: linear-gradient(135deg, #080706 0%, #14110f 55%, #231105 100%); }
-body[data-theme="amoled"] .locker-room-bg { background: linear-gradient(135deg, #031912 0%, #070b12 60%, #0c131d 100%); }
-body[data-theme="amoled"] .social-room-bg { background: linear-gradient(135deg, #05070c 0%, #0e0d24 60%, #0a142d 100%); }
-body[data-theme="amoled"] .transfer-room-bg { background: linear-gradient(135deg, #04070d 0%, #0a1322 55%, #061e2e 100%); }
+body[data-theme="amoled"] .pitch-2d {
+background: repeating-linear-gradient(180deg, #072c1b 0px, #072c1b 36px, #052215 36px, #052215 72px);
+border: 1.5px solid rgba(52, 211, 153, 0.24);
+box-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
+}
+body[data-theme="amoled"][data-pitch="minimal"] .pitch-2d {
+background: #062517;
+}
+body[data-theme="amoled"] .player-name-tag {
+background: rgba(0, 0, 0, 0.90);
+border: 1px solid rgba(255, 255, 255, 0.12);
+}
+body[data-theme="amoled"] .theme-room-banner {
+border: 1px solid rgba(255, 255, 255, 0.11);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+body[data-theme="amoled"] .tactics-room-bg { background: linear-gradient(135deg, #020806 0%, #070e10 56%, #031712 100%); }
+body[data-theme="amoled"] .press-room-bg   { background: linear-gradient(135deg, #020408 0%, #080d16 56%, #041522 100%); }
+body[data-theme="amoled"] .board-room-bg   { background: linear-gradient(135deg, #060504 0%, #100d0b 56%, #1c0e04 100%); }
+body[data-theme="amoled"] .locker-room-bg  { background: linear-gradient(135deg, #02110c 0%, #06090e 58%, #090e15 100%); }
+body[data-theme="amoled"] .social-room-bg  { background: linear-gradient(135deg, #030408 0%, #0b0a1c 58%, #070f24 100%); }
+body[data-theme="amoled"] .transfer-room-bg{ background: linear-gradient(135deg, #02050a 0%, #070e19 56%, #041724 100%); }
 body[data-theme="amoled"] .v152-tac-bar {
-background: #0a0d12 !important;
+background: #090b0f !important;
 border-color: rgba(255, 255, 255, 0.10) !important;
 }
 body[data-theme="amoled"] #v154StyleEffectBox {
-background: #0d121a !important;
+background: #0d1118 !important;
 border-color: rgba(255, 255, 255, 0.10) !important;
 color: #cbd5e1 !important;
 }
 body[data-theme="amoled"] table thead th {
-background: #0d121a;
-border-bottom-color: rgba(255, 255, 255, 0.10);
+background: #0b0e14;
+border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+color: #94a3b8;
 }
 body[data-theme="amoled"] table tbody tr {
-border-bottom-color: rgba(255, 255, 255, 0.06);
+border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+body[data-theme="amoled"] table tbody tr.my-club-row,
+body[data-theme="amoled"] table tbody tr.highlight {
+background: rgba(16, 185, 129, 0.11) !important;
 }
 body[data-theme="amoled"] .toast {
-background: #121720;
-border: 1px solid rgba(255, 255, 255, 0.14);
+background: #10141c;
+border: 1px solid rgba(255, 255, 255, 0.15);
 color: #f8fafc;
+box-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
+}
+/* Convert all inline dark-slate panels/cards across Inbox, Scout, Match Center, Training, Social, Cups to true OLED surfaces */
+body[data-theme="amoled"] [style*="background:rgba(15,23,42"],
+body[data-theme="amoled"] [style*="background: rgba(15,23,42"],
+body[data-theme="amoled"] [style*="background:#0f172a"],
+body[data-theme="amoled"] [style*="background: #0f172a"],
+body[data-theme="amoled"] [style*="background:#111827"],
+body[data-theme="amoled"] [style*="background: #111827"],
+body[data-theme="amoled"] [style*="background:#0b1220"],
+body[data-theme="amoled"] [style*="background:#0d1526"] {
+background: #090b0f !important;
+}
+body[data-theme="amoled"] [style*="background:rgba(30,41,59"],
+body[data-theme="amoled"] [style*="background: rgba(30,41,59"],
+body[data-theme="amoled"] [style*="background:#1e293b"],
+body[data-theme="amoled"] [style*="background: #1e293b"] {
+background: #10141c !important;
+}
+body[data-theme="amoled"] [style*="rgba(2,6,23"] {
+background: rgba(0, 0, 0, 0.94) !important;
 }
 /* ACCENT OVERRIDES */
 body[data-accent="emerald"] { --accent: #10b981; --accent-fg: #052e16; --accent-soft: rgba(16, 185, 129, 0.15); --accent-text: #34d399; }
@@ -586,13 +657,14 @@ font-weight: 800; letter-spacing: 0.02em; margin-left: 4px; vertical-align: 1px;
 background: var(--surface); color: var(--text); border: 1px solid var(--border);
 border-left: 3.5px solid var(--blue); border-radius: 12px;
 padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 9px;
-backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-transition: border-color 140ms ease, background-color 140ms ease;
+contain: layout style paint;
+content-visibility: auto;
+contain-intrinsic-size: auto 60px;
 }
-.player-list-row.pos-accent-KL, .player-list-row:has(.pos-KL) { border-left-color: #f59e0b; }
-.player-list-row.pos-accent-DF, .player-list-row:has(.pos-STP), .player-list-row:has(.pos-SĞB), .player-list-row:has(.pos-SLB) { border-left-color: #3b82f6; }
-.player-list-row.pos-accent-OS, .player-list-row:has(.pos-DOS), .player-list-row:has(.pos-OS), .player-list-row:has(.pos-OOS) { border-left-color: #10b981; }
-.player-list-row.pos-accent-FV, .player-list-row:has(.pos-SĞK), .player-list-row:has(.pos-SLK), .player-list-row:has(.pos-SNT) { border-left-color: #f43f5e; }
+.player-list-row.pos-accent-KL { border-left-color: #f59e0b; }
+.player-list-row.pos-accent-DF { border-left-color: #3b82f6; }
+.player-list-row.pos-accent-OS { border-left-color: #10b981; }
+.player-list-row.pos-accent-FV { border-left-color: #f43f5e; }
 .player-list-row.selectable { cursor: pointer; }
 .player-list-row.selected { border-color: var(--accent); background: var(--accent-soft); }
 .tactics-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -608,7 +680,7 @@ display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 6px;
 flex: 0 0 auto; width: 112px; scroll-snap-align: start;
 background: var(--surface); border: 1px solid var(--border-strong); border-radius: 11px;
 padding: 7px 8px; display: flex; flex-direction: column; gap: 4px; text-align: left;
-transition: border-color 140ms ease, background-color 140ms ease;
+contain: layout style paint;
 }
 .bench-chip.selected { border-color: var(--accent); background: var(--accent-soft); }
 .pitch-player.sent-off { opacity: 0.38; pointer-events: none; filter: grayscale(0.9); }
@@ -1003,8 +1075,9 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   color: var(--text);
   border: 1px solid var(--border);
   border-left: 3.5px solid var(--blue);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60px;
 }
 .v158-transfer-row.pos-accent-KL { border-left-color: #f59e0b; }
 .v158-transfer-row.pos-accent-DF { border-left-color: #3b82f6; }
@@ -4319,9 +4392,9 @@ return getLineupPlayers(club).map(p => ({ name: p.name, pos: p.pos, ovr: p.ovr }
 function simulateSingleMatch(match) {
 const home = getClub(match.home), away = getClub(match.away);
 const hb = getTacticalBonus(home), ab = getTacticalBonus(away);
-const myEdgeH = home.id === game.myClubId ? 0.75 : 0;
-const myEdgeA = away.id === game.myClubId ? 0.75 : 0;
-const rawDiff = (getClubEffectiveOvr(home) + 1.35 + myEdgeH + hb.att - ab.def) - (getClubEffectiveOvr(away) + myEdgeA + ab.att - hb.def);
+const myEdgeH = 0;
+const myEdgeA = 0;
+const rawDiff = (getClubEffectiveOvr(home) + 1.45 + myEdgeH + hb.att - ab.def) - (getClubEffectiveOvr(away) + myEdgeA + ab.att - hb.def);
 const diff = Math.tanh(rawDiff / 7.8) * 1.50;
 let hg = 0, ag = 0;
 for (let i = 0; i < 6; i++) {
@@ -4660,7 +4733,7 @@ document.getElementById('clubModalForm').innerHTML = club.form.length
 const sortedSquad = club.squad.slice().sort((a, b) => b.ovr - a.ovr);
 const squadEl = document.getElementById('clubModalSquad');
 squadEl.innerHTML = sortedSquad.map(p => `
-<button type="button" data-open-player="${p.id}" data-player-club="${club.id}" class="player-list-row selectable" style="width:100%;text-align:left;">
+<button type="button" data-open-player="${p.id}" data-player-club="${club.id}" class="player-list-row pos-accent-${p.pos === 'KL' ? 'KL' : (['STP','SĞB','SLB'].includes(p.pos) ? 'DF' : (['DOS','OS','OOS'].includes(p.pos) ? 'OS' : 'FV'))} selectable" style="width:100%;text-align:left;">
 <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
 <span class="pos-pill pos-${p.pos}">${p.pos}</span>
 <div style="min-width:0;flex:1;">
@@ -5866,7 +5939,7 @@ return `<div class="bench-chip ${selectedSwapPlayerId === p.id ? 'selected' : ''
 railEl.querySelectorAll('[data-profile-id]').forEach(btn => btn.addEventListener('click', () => openPlayerModal(btn.dataset.profileId, club.id)));
 const benchEl = document.getElementById('benchList');
 benchEl.innerHTML = bench.map(p => `
-<div class="player-list-row ${selectedSwapPlayerId === p.id ? 'selected' : ''}">
+<div class="player-list-row pos-accent-${p.pos === 'KL' ? 'KL' : (['STP','SĞB','SLB'].includes(p.pos) ? 'DF' : (['DOS','OS','OOS'].includes(p.pos) ? 'OS' : 'FV'))} ${selectedSwapPlayerId === p.id ? 'selected' : ''}">
 <button type="button" data-swap-id="${p.id}" style="flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;">
 <span class="pos-pill pos-${p.pos}">${p.pos}</span>
 <div style="min-width:0;flex:1;">
@@ -6124,7 +6197,7 @@ allPlayers.sort((a, b) => b.goals - a.goals || b.assists - a.assists);
 const list = document.getElementById('scorersList');
 list.innerHTML = allPlayers.length === 0
 ? '<div style="text-align:center;font-size:12px;color:var(--muted);padding:16px;">Henüz gol atılmadı.</div>'
-: allPlayers.slice(0, 15).map((p, i) => `<button type="button" data-scorer-id="${p.id}" data-scorer-club="${p.clubId}" class="player-list-row selectable" style="width:100%;text-align:left;"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="width:20px;font-weight:700;color:var(--muted);">${i + 1}.</span><div style="min-width:0;"><div class="wrap-text" style="font-size:12px;font-weight:700;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.club} · ${p.pos} · ${p.assists} Asist</div></div></div><span style="font-size:14px;font-weight:800;color:var(--accent-text);">${p.goals} Gol</span></button>`).join('');
+: allPlayers.slice(0, 15).map((p, i) => `<button type="button" data-scorer-id="${p.id}" data-scorer-club="${p.clubId}" class="player-list-row pos-accent-${p.pos === 'KL' ? 'KL' : (['STP','SĞB','SLB'].includes(p.pos) ? 'DF' : (['DOS','OS','OOS'].includes(p.pos) ? 'OS' : 'FV'))} selectable" style="width:100%;text-align:left;"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="width:20px;font-weight:700;color:var(--muted);">${i + 1}.</span><div style="min-width:0;"><div class="wrap-text" style="font-size:12px;font-weight:700;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.club} · ${p.pos} · ${p.assists} Asist</div></div></div><span style="font-size:14px;font-weight:800;color:var(--accent-text);">${p.goals} Gol</span></button>`).join('');
 list.querySelectorAll('[data-scorer-id]').forEach(btn => btn.addEventListener('click', () => openPlayerModal(btn.dataset.scorerId, btn.dataset.scorerClub)));
 } else if (tableSubTab === 'cups') {
 renderCupsTab();
@@ -6221,7 +6294,7 @@ if (p) startNegotiation(p, src);
 const starterSet = new Set(club.lineup), list = document.getElementById('transferSellList');
 list.innerHTML = club.squad.map(p => {
 const isStarter = starterSet.has(p.id), canSell = club.squad.length > 14 && !isStarter;
-return `<div class="player-list-row"><button type="button" data-my-profile="${p.id}" style="flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;"><span class="pos-pill pos-${p.pos}">${p.pos}</span><div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;"><span class="wrap-text" style="font-size:12.5px;font-weight:800;color:var(--text);">${p.name}</span><span class="v158-ovr-chip">${p.ovr}</span></div><div class="truncate" style="font-size:11px;color:var(--muted);margin-top:3px;">Yaş ${p.age} · ${isStarter ? 'İlk 11' : 'Yedek'} · <span class="v158-val-chip">${fmtMoney(p.value)}</span></div></div></button><button type="button" data-sell-id="${p.id}" class="btn btn-ghost" ${!canSell ? 'disabled' : ''} style="padding:7px 11px;font-size:11.5px;border-radius:9px;">Sat</button></div>`;
+const _pg = p.pos === 'KL' ? 'KL' : (['STP','SĞB','SLB'].includes(p.pos) ? 'DF' : (['DOS','OS','OOS'].includes(p.pos) ? 'OS' : 'FV')); return `<div class="player-list-row pos-accent-${_pg}"><button type="button" data-my-profile="${p.id}" style="flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;"><span class="pos-pill pos-${p.pos}">${p.pos}</span><div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;"><span class="wrap-text" style="font-size:12.5px;font-weight:800;color:var(--text);">${p.name}</span><span class="v158-ovr-chip">${p.ovr}</span></div><div class="truncate" style="font-size:11px;color:var(--muted);margin-top:3px;">Yaş ${p.age} · ${isStarter ? 'İlk 11' : 'Yedek'} · <span class="v158-val-chip">${fmtMoney(p.value)}</span></div></div></button><button type="button" data-sell-id="${p.id}" class="btn btn-ghost" ${!canSell ? 'disabled' : ''} style="padding:7px 11px;font-size:11.5px;border-radius:9px;">Sat</button></div>`;
 }).join('');
 list.querySelectorAll('[data-my-profile]').forEach(btn => btn.addEventListener('click', () => openPlayerModal(btn.dataset.myProfile, club.id)));
 list.querySelectorAll('[data-sell-id]').forEach(btn => btn.addEventListener('click', () => {
@@ -7107,16 +7180,16 @@ window.initMatchTacticalBattle = function(ls) {
 
   let myScore = 0;
   if (rep.userCounter !== 'none') {
-    if (myPlan.goodVs.includes(oppStyle)) myScore += (Math.random() < 0.72 ? 1 : 0);
-    else if (myPlan.badVs.includes(oppStyle)) myScore += (Math.random() < 0.62 ? -1 : 0);
+    if (myPlan.goodVs.includes(oppStyle)) myScore += (Math.random() < 0.68 ? 1 : 0);
+    else if (myPlan.badVs.includes(oppStyle)) myScore += (Math.random() < 0.70 ? -1 : 0);
     else {
       const r = Math.random();
-      myScore += r < 0.42 ? 1 : (r < 0.76 ? 0 : -1);
+      myScore += r < 0.38 ? 1 : (r < 0.72 ? 0 : -1);
     }
   }
   let aiScore = 0;
   if (rep.aiCounter && rep.aiCounter !== 'none') {
-    if (aiPlan.goodVs.includes(myStyle)) aiScore += (Math.random() < 0.64 ? 1 : 0);
+    if (aiPlan.goodVs.includes(myStyle)) aiScore += (Math.random() < 0.72 ? 1 : 0);
     else if (aiPlan.badVs.includes(myStyle)) aiScore += (Math.random() < 0.68 ? -1 : 0);
     else aiScore += Math.random() < 0.28 ? 1 : (Math.random() < 0.72 ? 0 : -1);
   }
@@ -10352,9 +10425,9 @@ const isMine = !game.isUnemployed && (m.home === game.myClubId || m.away === gam
 if (isMine && !includeUser) return;
 const h = getClub(m.home), a = getClub(m.away);
 if (!h || !a) return;
-const myEdgeH = h.id === game.myClubId ? 0.75 : 0;
-const myEdgeA = a.id === game.myClubId ? 0.75 : 0;
-const diff = ((getClubEffectiveOvr(h) + 1.4 + myEdgeH) - (getClubEffectiveOvr(a) + myEdgeA)) / 5.4;
+const myEdgeH = 0;
+const myEdgeA = 0;
+const diff = ((getClubEffectiveOvr(h) + 1.45 + myEdgeH) - (getClubEffectiveOvr(a) + myEdgeA)) / 5.5;
 let hg = 0, ag = 0;
 for (let c = 0; c < 6; c++) {
 if (Math.random() < Math.max(0.02, Math.min(0.56, 0.21 + diff * 0.15))) hg++;
@@ -14370,9 +14443,9 @@ enterCareer = function(careerObj) {
         }
       }
 
-      // Calculate team power + home advantage + v168 competitive balanced user edge
-      const hPow = this.getClubPower(ls.home) + 1.25 + (ls.home.id === this.clubId ? 0.65 : 0);
-      const aPow = this.getClubPower(ls.away) + (ls.away.id === this.clubId ? 0.65 : 0);
+      // Calculate team power + realistic home advantage (v169 pure fair challenge)
+      const hPow = this.getClubPower(ls.home) + 1.45;
+      const aPow = this.getClubPower(ls.away);
       let hAttBonus = 0, aAttBonus = 0, hDefBonus = 0, aDefBonus = 0, momShift = 0;
       if (min > 45 && (ls.htAttMod || ls.htDefMod)) {
         const myIsH = ls.home.id === this.clubId;
@@ -15222,8 +15295,8 @@ enterCareer = function(careerObj) {
       let goalChance = isPointBlank
         ? clamp(0.55 + (xg - 0.40) * 0.48 + powDiff * 0.008 + attBoost * 0.042, 0.46, 0.71)
         : clamp(xg * 0.73 + powDiff * 0.0085 + attBoost * 0.042, 0.025, 0.36);
-      if (isUserAtt) goalChance = clamp(goalChance + 0.008, 0.03, 0.72);
-      else if (isUserDef) goalChance = clamp(goalChance * 0.96, 0.025, 0.68);
+      if (isUserAtt) goalChance = clamp(goalChance * 0.96, 0.025, 0.70);
+      else if (isUserDef) goalChance = clamp(goalChance * 1.06, 0.03, 0.72);
       const postChance = isPointBlank ? 0.05 : 0.055;
       const saveChance = isPointBlank
         ? 0.76
