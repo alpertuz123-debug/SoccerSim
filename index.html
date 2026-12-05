@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v170 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v171 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -218,7 +218,7 @@ box-shadow: 0 12px 36px rgba(0, 0, 0, 0.92);
 body[data-theme="amoled"] input,
 body[data-theme="amoled"] select,
 body[data-theme="amoled"] textarea {
-background: #0b0e14;
+background-color: #0b0e14;
 border-color: rgba(203, 213, 225, 0.12);
 color: #e2e8f0;
 color-scheme: dark;
@@ -249,11 +249,22 @@ box-shadow: none;
 filter: brightness(0.92);
 }
 body[data-theme="amoled"] .theme-card-btn,
-body[data-theme="amoled"] .club-pick-card,
-body[data-theme="amoled"] .bench-chip {
+body[data-theme="amoled"] .club-pick-card {
 background: #0b0e14;
 border-color: rgba(203, 213, 225, 0.10);
 color: #dce4ef;
+}
+body[data-theme="amoled"] .bench-chip {
+background: #0f141e;
+border: 1px solid rgba(203, 213, 225, 0.18);
+color: #f1f5f9;
+}
+body[data-theme="amoled"] .bench-chip .stamina-mini {
+background: rgba(255, 255, 255, 0.14);
+}
+body[data-theme="amoled"] .bench-chip [data-profile-id] {
+color: #9fb0c7 !important;
+border-top-color: rgba(203, 213, 225, 0.11) !important;
 }
 body[data-theme="amoled"] .theme-card-btn.active,
 body[data-theme="amoled"] .club-pick-card.selected {
@@ -355,6 +366,105 @@ background: #0e1219 !important;
 body[data-theme="amoled"] [style*="rgba(2,6,23"] {
 background: rgba(0, 0, 0, 0.94) !important;
 }
+
+/* v171 Modern Minimalist Standings Tables (All League, World & Euro Tables) */
+table.standings-table, #standingsCard table, #wsTableWrap table, #cupDetailBox table {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+font-variant-numeric: tabular-nums;
+}
+table.standings-table thead th, #standingsCard table thead th, #wsTableWrap table thead th, #cupDetailBox table thead th {
+font-size: 10px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--muted);
+padding: 8px 5px;
+border-bottom: 1px solid var(--border-strong);
+background: transparent;
+}
+table.standings-table tbody td, #standingsCard table tbody td, #wsTableWrap table tbody td, #cupDetailBox table tbody td {
+padding: 8.5px 5px;
+font-size: 12px;
+border-bottom: 1px solid var(--border);
+vertical-align: middle;
+}
+table.standings-table tbody tr:last-child td, #standingsCard table tbody tr:last-child td, #wsTableWrap table tbody tr:last-child td {
+border-bottom: none;
+}
+table.standings-table tbody tr.my-row td, #standingsCard table tbody tr.my-row td, #wsTableWrap table tbody tr.my-row td, #cupDetailBox table tbody tr.my-row td {
+background: var(--accent-soft);
+}
+table.standings-table tbody tr.my-row td:first-child, #standingsCard table tbody tr.my-row td:first-child, #wsTableWrap table tbody tr.my-row td:first-child {
+box-shadow: inset 3px 0 0 var(--accent);
+border-top-left-radius: 8px;
+border-bottom-left-radius: 8px;
+}
+table.standings-table tbody tr.my-row td:last-child, #standingsCard table tbody tr.my-row td:last-child, #wsTableWrap table tbody tr.my-row td:last-child {
+border-top-right-radius: 8px;
+border-bottom-right-radius: 8px;
+}
+.rank-dot {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 22px;
+height: 22px;
+padding: 0 4px;
+border-radius: 7px;
+font-size: 11px;
+font-weight: 800;
+}
+.st-club-cell {
+display: inline-flex;
+align-items: center;
+gap: 7px;
+min-width: 0;
+max-width: 100%;
+text-align: left;
+}
+.st-crest-mini {
+width: 18px;
+height: 18px;
+border-radius: 5px;
+font-size: 7.5px;
+font-weight: 900;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+letter-spacing: -0.02em;
+}
+.st-pts-pill {
+display: inline-block;
+min-width: 26px;
+text-align: center;
+padding: 2px 6px;
+border-radius: 7px;
+background: var(--elevated);
+border: 1px solid var(--border);
+font-weight: 800;
+font-size: 11.5px;
+color: var(--accent-text);
+}
+.st-av-pos { color: #34d399; font-weight: 600; }
+.st-av-neg { color: #f87171; font-weight: 600; }
+.st-av-zero { color: var(--muted); }
+body[data-theme="light"] .st-av-pos { color: #15803d; }
+body[data-theme="light"] .st-av-neg { color: #b91c1c; }
+body[data-theme="amoled"] .st-pts-pill {
+background: #0e131b;
+border-color: rgba(203, 213, 225, 0.11);
+}
+body[data-theme="amoled"] table.standings-table thead th,
+body[data-theme="amoled"] #standingsCard table thead th,
+body[data-theme="amoled"] #wsTableWrap table thead th,
+body[data-theme="amoled"] #cupDetailBox table thead th {
+background: transparent;
+border-bottom-color: rgba(203, 213, 225, 0.10);
+}
+
 /* ACCENT OVERRIDES */
 body[data-accent="emerald"] { --accent: #10b981; --accent-fg: #052e16; --accent-soft: rgba(16, 185, 129, 0.15); --accent-text: #34d399; }
 body[data-accent="blue"]    { --accent: #3b82f6; --accent-fg: #ffffff; --accent-soft: rgba(59, 130, 246, 0.16); --accent-text: #60a5fa; }
@@ -379,9 +489,22 @@ transition: background-color 180ms ease, color 180ms ease;
 button, input, select { font-family: inherit; color: inherit; }
 button { border: none; background: transparent; cursor: pointer; padding: 0; }
 input[type="text"], input[type="number"], select {
-background: var(--elevated); border: 1px solid var(--border);
+background-color: var(--elevated); border: 1px solid var(--border);
 color: var(--text); border-radius: 10px;
 padding: 8px 10px; font-size: 12px; width: 100%;
+}
+select {
+appearance: none;
+-webkit-appearance: none;
+-moz-appearance: none;
+padding-right: 28px !important;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: right 10px center;
+background-size: 12px 12px;
+}
+body[data-theme="light"] select {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
 input[type="text"]:focus, input[type="number"]:focus, select:focus { outline: none; border-color: var(--accent); }
 input[type="range"] { width: 100%; accent-color: var(--accent); }
@@ -1013,11 +1136,11 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 }
 .v158-team-box {
   border-radius: 14px;
-  padding: 12px 10px;
+  padding: 11px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -1028,19 +1151,17 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   -webkit-backdrop-filter: blur(12px);
 }
 .v158-short-code {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  line-height: 1.22;
+  line-height: 1.25;
   color: var(--text);
   max-width: 100%;
-  min-height: 2.44em;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  width: 100%;
+  margin-top: 2px;
+  white-space: nowrap;
   overflow: hidden;
-  word-break: break-word;
-  text-wrap: balance;
+  text-overflow: ellipsis;
 }
 .v158-mgr-name {
   font-size: 10.5px;
@@ -5686,7 +5807,7 @@ socBadge.textContent = game.unreadSocial || 0; socBadge.classList.toggle('hidden
 document.getElementById('homeSocialPreview').textContent = `${game.socialFeed.length} Gönderi` + (game.unreadSocial > 0 ? ` · ${game.unreadSocial} Yeni` : '');
 document.getElementById('homeFormRow').innerHTML = '<span style="font-size:11px;color:var(--muted);">Boşta olduğun için aktif kulüp formu yok</span>';
 const st = getSortedStandings(game.activeLeagueId);
-document.getElementById('miniStandingsBox').innerHTML = st.slice(0, 5).map((c, i) => `<button type="button" data-open-club="${c.id}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:7px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--elevated);font-weight:600;"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="width:16px;text-align:center;color:var(--muted);font-weight:800;">${i + 1}</span><span class="club-crest" style="width:22px;height:22px;font-size:8.5px;border-radius:6px;background:${c.bg};color:${c.fg};">${c.short}</span><span class="wrap-text" style="color:var(--text);">${c.name}</span></div><span style="font-weight:800;color:var(--accent-text);">${c.stats.pts} P</span></button>`).join('');
+document.getElementById('miniStandingsBox').innerHTML = st.slice(0, 5).map((c, i) => `<button type="button" data-open-club="${c.id}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:7px 9px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums;"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="width:18px;text-align:center;color:var(--muted);font-weight:800;font-size:11px;">${i + 1}</span><span class="st-crest-mini" style="width:20px;height:20px;font-size:8px;background:${c.bg};color:${c.fg};">${c.short}</span><span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</span></div><span class="st-pts-pill">${c.stats.pts} P</span></button>`).join('');
 document.getElementById('miniStandingsBox').querySelectorAll('[data-open-club]').forEach(b => b.addEventListener('click', () => openClubModal(b.dataset.openClub)));
 return;
 }
@@ -6209,7 +6330,8 @@ const av = c.stats.gf - c.stats.ga;
 const prevR = (curLid === game.activeLeagueId && game.prevRanks && game.prevRanks[c.id]) || rank;
 const delta = prevR - rank;
 const deltaHtml = delta > 0 ? `<span class="rank-delta delta-up">▲${delta}</span>` : (delta < 0 ? `<span class="rank-delta delta-dn">▼${Math.abs(delta)}</span>` : '');
-return `<tr class="${c.id === game.myClubId ? 'my-row' : ''}"><td class="num" style="white-space:nowrap;"><span class="rank-dot ${rCls}">${rank}</span>${deltaHtml}</td><td><button type="button" data-open-club="${c.id}" class="club-link-btn">${c.name}</button></td><td class="num">${c.stats.p}</td><td class="num">${c.stats.w}</td><td class="num">${c.stats.d}</td><td class="num">${c.stats.l}</td><td class="num">${av > 0 ? '+' + av : av}</td><td class="num" style="font-weight:800;color:var(--accent-text);">${c.stats.pts}</td></tr>`;
+const avCls = av > 0 ? 'st-av-pos' : (av < 0 ? 'st-av-neg' : 'st-av-zero');
+return `<tr class="${c.id === game.myClubId ? 'my-row' : ''}"><td class="num" style="white-space:nowrap;"><span class="rank-dot ${rCls}">${rank}</span>${deltaHtml}</td><td><button type="button" data-open-club="${c.id}" class="club-link-btn st-club-cell"><span class="st-crest-mini" style="background:${c.bg};color:${c.fg};">${c.short}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.name}</span></button></td><td class="num">${c.stats.p}</td><td class="num">${c.stats.w}</td><td class="num">${c.stats.d}</td><td class="num">${c.stats.l}</td><td class="num ${avCls}">${av > 0 ? '+' + av : av}</td><td class="num"><span class="st-pts-pill">${c.stats.pts}</span></td></tr>`;
 }).join('');
 body.querySelectorAll('[data-open-club]').forEach(btn => btn.addEventListener('click', () => openClubModal(btn.dataset.openClub)));
 const leg = document.getElementById('standingsLegend');
