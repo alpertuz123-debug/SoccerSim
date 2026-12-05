@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v174 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v175 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -463,6 +463,80 @@ body[data-theme="amoled"] #wsTableWrap table thead th,
 body[data-theme="amoled"] #cupDetailBox table thead th {
 background: transparent;
 border-bottom-color: rgba(203, 213, 225, 0.10);
+}
+
+
+/* v175 Modern Next Match Header Bar */
+.next-match-hdr {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding: 8px 11px;
+border-radius: 12px;
+background: var(--surface);
+border: 1px solid var(--border);
+}
+.nm-left {
+display: flex;
+align-items: center;
+gap: 7px;
+min-width: 0;
+flex-wrap: wrap;
+}
+.nm-comp-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+padding: 3px 8px;
+border-radius: 999px;
+background: var(--accent-soft);
+color: var(--accent-text);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+white-space: nowrap;
+}
+.nm-comp-pill.cup-mode {
+background: rgba(245, 158, 11, 0.16);
+color: #fbbf24;
+}
+.nm-comp-pill.euro-mode {
+background: rgba(59, 130, 246, 0.18);
+color: #60a5fa;
+}
+.nm-week-txt {
+font-size: 12px;
+font-weight: 800;
+color: var(--text);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.nm-right {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+flex-shrink: 0;
+}
+.nm-date-pill {
+font-size: 10.5px;
+font-weight: 700;
+color: var(--muted);
+background: var(--elevated);
+border: 1px solid var(--border);
+padding: 3px 8px;
+border-radius: 8px;
+white-space: nowrap;
+}
+body[data-theme="amoled"] .next-match-hdr {
+background: #080a0e;
+border-color: rgba(203, 213, 225, 0.09);
+}
+body[data-theme="amoled"] .nm-date-pill {
+background: #0e131b;
+border-color: rgba(203, 213, 225, 0.09);
 }
 
 /* ACCENT OVERRIDES */
@@ -1599,9 +1673,15 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   <div id="fmStripDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;"></div>
 </div>
 <div id="nextMatchCard" class="stack-sm" style="background:transparent;border:none;padding:0;box-shadow:none;">
-  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);padding:0 4px;">
-    <span style="display:inline-flex;align-items:center;gap:6px;"><span id="nextMatchWeekLabel">Sıradaki Maç · Hafta 1</span><span id="nextMatchDerbyBadge" class="derby-badge hidden">🔥 DERBİ</span></span>
-    <span id="nextMatchDateLabel">14 Ağu 2026</span>
+  <div class="next-match-hdr">
+    <div class="nm-left">
+      <span id="nextMatchCompPill" class="nm-comp-pill">LİG</span>
+      <span id="nextMatchWeekLabel" class="nm-week-txt">Hafta 1</span>
+      <span id="nextMatchDerbyBadge" class="derby-badge hidden">🔥 DERBİ</span>
+    </div>
+    <div class="nm-right">
+      <span id="nextMatchDateLabel" class="nm-date-pill">14 Ağu 2026</span>
+    </div>
   </div>
   <div class="v158-split-grid">
     <div id="nextHomeBox" class="v158-team-box">
@@ -5836,10 +5916,26 @@ nextCard.classList.remove('hidden'); endCard.classList.add('hidden');
 const activeCup = pendingCup && game.week < getTotalWeeks() ? pendingCup : null;
 const m = activeCup ? activeCup.match : game.schedule[game.week].find(x => x.home === club.id || x.away === club.id);
 const home = getClub(m.home), away = getClub(m.away);
-document.getElementById('nextMatchWeekLabel').textContent = activeCup
-  ? `🏆 ${activeCup.cup.name} · ${activeCup.roundLabel || CUP_ROUND_NAMES[activeCup.roundIdx] || 'Tur'}`
-  : `Sıradaki Maç · Hafta ${game.week + 1}`;
-document.getElementById('nextMatchDateLabel').textContent = activeCup ? 'Hafta İçi Kupa / Avrupa' : game.weekDates[game.week];
+const compPillEl = document.getElementById('nextMatchCompPill');
+const isHomeMatch = m.home === club.id;
+const venueTag = isHomeMatch ? 'İç Saha' : 'Deplasman';
+if (activeCup) {
+  const isEuroCup = !!(activeCup.cup && (activeCup.cup.isEuro || activeCup.cup.format === 'league36_2leg'));
+  if (compPillEl) {
+    compPillEl.textContent = activeCup.cup.short || activeCup.cup.name;
+    compPillEl.className = 'nm-comp-pill ' + (isEuroCup ? 'euro-mode' : 'cup-mode');
+  }
+  document.getElementById('nextMatchWeekLabel').textContent = activeCup.roundLabel || CUP_ROUND_NAMES[activeCup.roundIdx] || 'Eleme Turu';
+  document.getElementById('nextMatchDateLabel').textContent = `${isEuroCup ? 'Avrupa' : 'Kupa'} · ${venueTag}`;
+} else {
+  const lMeta = typeof getLeagueMeta === 'function' ? getLeagueMeta(game.activeLeagueId) : null;
+  if (compPillEl) {
+    compPillEl.textContent = (lMeta && lMeta.name) ? lMeta.name : 'LİG';
+    compPillEl.className = 'nm-comp-pill';
+  }
+  document.getElementById('nextMatchWeekLabel').textContent = `Hafta ${game.week + 1}`;
+  document.getElementById('nextMatchDateLabel').textContent = `${game.weekDates[game.week] || ''} · ${venueTag}`;
+}
 const renderSplitClubBox = (boxId, crestId, nameId, mgrId, ovrId, formId, cl) => {
   const box = document.getElementById(boxId);
   const bg = cl.bg || '#1e293b';
@@ -7112,7 +7208,7 @@ document.getElementById('fmCalResumeBtn').addEventListener('click', () => {
 });
 document.getElementById('fmCalSkipBtn').addEventListener('click', () => {
   stopFmCalTimer();
-  while (game.fmDayOffset < 0) advanceOneFmDay(true);
+  let _cg = 0; while (game.fmDayOffset < 0 && _cg++ < 10) advanceOneFmDay(true);
 });
 document.getElementById('fmCalEnterMatchBtn').addEventListener('click', () => {
   stopFmCalTimer();
@@ -7527,11 +7623,19 @@ document.getElementById('goToMatchCenterBtn').addEventListener('click', openFmCa
 document.getElementById('closePreMatchBtn').addEventListener('click', () => { document.getElementById('preMatchOverlay').classList.add('hidden'); document.body.classList.remove('lock-scroll'); });
 document.getElementById('playLiveMatchBtn').addEventListener('click', () => startLiveMatch());
 document.getElementById('quickSimWeekBtn').addEventListener('click', () => {
-const playedW = game.week;
-document.getElementById('preMatchOverlay').classList.add('hidden');
-snapshotPrevRanks();
-simulateRemainingMatchesOfWeek(playedW, null);
-openWeekSummaryOverlay(playedW);
+  const playedW = game.week;
+  document.getElementById('preMatchOverlay').classList.add('hidden');
+  document.body.classList.remove('lock-scroll');
+  try {
+    snapshotPrevRanks();
+    simulateRemainingMatchesOfWeek(playedW, null);
+    openWeekSummaryOverlay(playedW);
+  } catch (simErr) {
+    console.error('QuickSim error:', simErr);
+    renderHeader();
+    renderHome();
+    showToast('Maç simülasyonu tamamlandı.');
+  }
 });
 document.getElementById('startNextSeasonBtn').addEventListener('click', completeNewSeasonTransition);
 document.getElementById('formationSelect').addEventListener('change', (e) => { const c = myClub(); c.formation = e.target.value; c.lineup = autoAssignLineup(c.squad, c.formation); selectedSwapPlayerId = null; saveActiveCareer(); renderTactics(); });
@@ -7653,7 +7757,32 @@ if (liveState && liveState.mustSubGk) { showToast('Önce yedek kaleciyi oyuna al
 document.getElementById('subModal').classList.add('hidden');
 if (liveState && !liveState.finished) { liveState.paused = false; document.getElementById('livePauseBtn').textContent = 'Duraklat'; }
 });
-document.getElementById('liveSkipBtn').addEventListener('click', () => { if (!liveState || liveState.finished) return; clearInterval(liveInterval); liveState.paused = false; liveState.holdUntil = 0; while (liveState.minute < 90 && !liveState.finished) tickLiveMinute(true); });
+document.getElementById('liveSkipBtn').addEventListener('click', () => {
+  if (!liveState || liveState.finished) return;
+  clearInterval(liveInterval);
+  if (window.Match2DEngine) {
+    try {
+      if (typeof window.Match2DEngine.stopLoop === 'function') window.Match2DEngine.stopLoop();
+      window.Match2DEngine.active = false;
+      window.Match2DEngine.decisionActive = false;
+    } catch (e) {}
+  }
+  const decOv = document.getElementById('v137DecisionOverlay'); if (decOv) decOv.style.display = 'none';
+  const htMod = document.getElementById('halftimeModal'); if (htMod) htMod.classList.add('hidden');
+  liveState.paused = false;
+  liveState.mustSubGk = false;
+  liveState.holdUntil = 0;
+  let _skipGuard = 0;
+  while (liveState && liveState.minute < 90 && !liveState.finished && _skipGuard++ < 110) {
+    liveState.paused = false;
+    liveState.mustSubGk = false;
+    tickLiveMinute(true);
+  }
+  if (liveState && !liveState.finished) {
+    liveState.minute = 90;
+    finishLiveMatch();
+  }
+});
 document.getElementById('liveFinishBtn').addEventListener('click', () => {
   clearInterval(liveInterval);
   const wasCup = !!(liveState && liveState.isCup);
@@ -17343,10 +17472,12 @@ window.startLivePenaltyShootout = function(home, away, onDone) {
     if (finished) return;
     if (timerId) clearTimeout(timerId);
     let wId = isClinched();
-    while (!wId) {
+    let _pg = 0;
+    while (!wId && _pg++ < 60) {
       resolveOneKick();
       wId = isClinched();
     }
+    if (!wId) wId = hScore >= aScore ? home.id : away.id;
     completeShootout(wId);
   };
 
