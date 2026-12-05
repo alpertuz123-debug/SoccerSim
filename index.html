@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v175 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v176 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -4487,12 +4487,14 @@ document.getElementById('loadCareerModal').classList.remove('hidden');
 function getClub(id) { return game.clubs.find(c => c.id === id); }
 function myClub() { return (game && game.myClubId) ? getClub(game.myClubId) : null; }
 function getLineupPlayers(club) {
+if (!club || !Array.isArray(club.squad)) return [];
 const byId = new Map(club.squad.map(p => [p.id, p]));
-return club.lineup.map(id => byId.get(id)).filter(Boolean);
+return (club.lineup || []).map(id => byId.get(id)).filter(Boolean);
 }
 function getClubEffectiveOvr(club) {
+if (!club) return 75;
 const starters = getLineupPlayers(club), slots = getFormationSlots(club.formation);
-if (starters.length === 0) return club.ovr;
+if (starters.length === 0) return club.ovr || 75;
 return Math.round(starters.reduce((acc, p, i) => acc + getPositionEffectiveOvr(p, slots[i] ? slots[i].pos : p.pos), 0) / starters.length);
 }
 function getTacticalBonus(club) {
@@ -8581,17 +8583,33 @@ for (let g = 0; g < ag; g++) { const s = pickScorer(a); if (s) s.goals = (s.goal
 
 // --- CUP ENGINE (7 DOMESTIC + 3 EUROPEAN) ---
 function buildBracket16(cupMeta, entrants, isEuro) {
-const list = entrants.slice(0, 16);
-const r0 = [];
-for (let i = 0; i < 16; i += 2) {
-r0.push({ home: list[i], away: list[i + 1], played: false, hg: 0, ag: 0, winnerId: null, penTxt: '' });
+const valid = (entrants || []).filter(Boolean);
+if (valid.length >= 16) {
+  const list = valid.slice(0, 16);
+  const r0 = [];
+  for (let i = 0; i < 16; i += 2) {
+    r0.push({ home: list[i], away: list[i + 1], played: false, hg: 0, ag: 0, winnerId: null, penTxt: '' });
+  }
+  return {
+    id: cupMeta.id, name: cupMeta.name, short: cupMeta.short || cupMeta.name,
+    isEuro: !!isEuro, country: cupMeta.country || 'EU', color: cupMeta.color || '#3b82f6',
+    weeks: cupMeta.weeks.slice(),
+    rounds: [r0, [], [], []],
+    championId: null
+  };
+}
+// For 12/14-team leagues (Scotland, Austria, Switzerland, Greece): clean 8-team bracket starting at QF (rounds[1])
+const list8 = valid.slice(0, Math.floor(valid.length / 2) * 2).slice(0, 8);
+const qf = [];
+for (let i = 0; i + 1 < list8.length; i += 2) {
+  qf.push({ home: list8[i], away: list8[i + 1], played: false, hg: 0, ag: 0, winnerId: null, penTxt: '' });
 }
 return {
-id: cupMeta.id, name: cupMeta.name, short: cupMeta.short || cupMeta.name,
-isEuro: !!isEuro, country: cupMeta.country || 'EU', color: cupMeta.color || '#3b82f6',
-weeks: cupMeta.weeks.slice(),
-rounds: [r0, [], [], []],
-championId: null
+  id: cupMeta.id, name: cupMeta.name, short: cupMeta.short || cupMeta.name,
+  isEuro: !!isEuro, country: cupMeta.country || 'EU', color: cupMeta.color || '#3b82f6',
+  weeks: cupMeta.weeks.slice(),
+  rounds: [[], qf, [], []],
+  championId: null
 };
 }
 
@@ -8693,6 +8711,14 @@ function simulateSingleCupMatch(cup, roundIdx, matchIdx) {
 const m = cup.rounds[roundIdx][matchIdx];
 if (!m || m.played) return;
 const h = getClub(m.home), a = getClub(m.away);
+if (!h || !a) {
+  m.played = true;
+  m.hg = h ? 3 : 0; m.ag = a ? 3 : 0;
+  m.winnerId = (h && h.id) || (a && a.id) || null;
+  m.penTxt = '';
+  if (typeof advanceCupRoundIfComplete === 'function') advanceCupRoundIfComplete(cup, roundIdx);
+  return;
+}
 const diff = ((getClubEffectiveOvr(h) + 1.5) - getClubEffectiveOvr(a)) / 10;
 let hg = 0, ag = 0;
 for (let c = 0; c < 6; c++) {
@@ -8714,6 +8740,7 @@ function simulateCupRoundAI(cup, roundIdx, includeUser) {
 if (!cup || !cup.rounds[roundIdx]) return;
 cup.rounds[roundIdx].forEach((m, idx) => {
 if (m.played) return;
+if (!m.home || !m.away) { m.played = true; m.winnerId = m.home || m.away || null; return; }
 const isMine = m.home === game.myClubId || m.away === game.myClubId;
 if (isMine && !includeUser) return;
 simulateSingleCupMatch(cup, roundIdx, idx);
