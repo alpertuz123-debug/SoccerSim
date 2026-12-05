@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v171 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v172 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -191,9 +191,8 @@ color: #718096;
 }
 body[data-theme="amoled"] .nav-btn.active {
 color: var(--accent-text);
-background: rgba(203, 213, 225, 0.06);
-border-radius: 11px;
-box-shadow: none;
+background: var(--accent-soft);
+border-radius: 10px;
 }
 body[data-theme="amoled"] .surface,
 body[data-theme="amoled"] .kpi-card,
@@ -299,12 +298,8 @@ body[data-theme="amoled"] #matchOverlay {
 background: #000000 !important;
 }
 body[data-theme="amoled"] .pitch-2d {
-background: repeating-linear-gradient(180deg, #072617 0px, #072617 36px, #051e12 36px, #051e12 72px);
-border: 1px solid rgba(203, 213, 225, 0.12);
+border-color: rgba(16, 185, 129, 0.30);
 box-shadow: none;
-}
-body[data-theme="amoled"][data-pitch="minimal"] .pitch-2d {
-background: #062114;
 }
 body[data-theme="amoled"] .player-name-tag {
 background: rgba(0, 0, 0, 0.88);
@@ -394,16 +389,19 @@ table.standings-table tbody tr:last-child td, #standingsCard table tbody tr:last
 border-bottom: none;
 }
 table.standings-table tbody tr.my-row td, #standingsCard table tbody tr.my-row td, #wsTableWrap table tbody tr.my-row td, #cupDetailBox table tbody tr.my-row td {
-background: var(--accent-soft);
+background: rgba(255, 255, 255, 0.045);
 }
-table.standings-table tbody tr.my-row td:first-child, #standingsCard table tbody tr.my-row td:first-child, #wsTableWrap table tbody tr.my-row td:first-child {
-box-shadow: inset 3px 0 0 var(--accent);
-border-top-left-radius: 8px;
-border-bottom-left-radius: 8px;
+body[data-theme="light"] table.standings-table tbody tr.my-row td,
+body[data-theme="light"] #standingsCard table tbody tr.my-row td,
+body[data-theme="light"] #wsTableWrap table tbody tr.my-row td,
+body[data-theme="light"] #cupDetailBox table tbody tr.my-row td {
+background: rgba(15, 23, 42, 0.055);
 }
-table.standings-table tbody tr.my-row td:last-child, #standingsCard table tbody tr.my-row td:last-child, #wsTableWrap table tbody tr.my-row td:last-child {
-border-top-right-radius: 8px;
-border-bottom-right-radius: 8px;
+table.standings-table tbody tr.my-row .club-link-btn,
+#standingsCard table tbody tr.my-row .club-link-btn,
+#wsTableWrap table tbody tr.my-row .club-link-btn {
+font-weight: 800;
+color: var(--accent-text);
 }
 .rank-dot {
 display: inline-flex;
