@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v173 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v174 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -171,9 +171,7 @@ color-scheme: dark;
 background: #000000 !important;
 color: var(--text);
 }
-body[data-theme="amoled"] .app-shell,
-body[data-theme="amoled"] main,
-body[data-theme="amoled"] .tab-panel {
+body[data-theme="amoled"] main {
 background: #000000;
 }
 body[data-theme="amoled"] .app-header {
@@ -181,7 +179,7 @@ background: rgba(0, 0, 0, 0.96);
 border-bottom: 1px solid rgba(203, 213, 225, 0.08);
 box-shadow: none;
 }
-body[data-theme="amoled"] .bottom-nav {
+body[data-theme="amoled"] .mobile-nav {
 background: rgba(0, 0, 0, 0.97);
 border-top: 1px solid rgba(203, 213, 225, 0.08);
 box-shadow: none;
@@ -197,19 +195,18 @@ border-radius: 10px;
 body[data-theme="amoled"] .surface,
 body[data-theme="amoled"] .kpi-card,
 body[data-theme="amoled"] .modal-sheet,
+body[data-theme="amoled"] .modal-box,
 body[data-theme="amoled"] .tactics-stat-box,
-body[data-theme="amoled"] .v158-team-card,
 body[data-theme="amoled"] .v158-team-box {
 background: #080a0e;
 border-color: rgba(203, 213, 225, 0.085);
 box-shadow: none;
-backdrop-filter: none !important;
--webkit-backdrop-filter: none !important;
 }
 body[data-theme="amoled"] .modal-backdrop {
 background: rgba(0, 0, 0, 0.86);
 }
-body[data-theme="amoled"] .modal-sheet {
+body[data-theme="amoled"] .modal-sheet,
+body[data-theme="amoled"] .modal-box {
 border: 1px solid rgba(203, 213, 225, 0.12);
 box-shadow: 0 12px 36px rgba(0, 0, 0, 0.92);
 }
@@ -278,7 +275,12 @@ border-top-color: rgba(203, 213, 225, 0.08);
 border-right-color: rgba(203, 213, 225, 0.08);
 border-bottom-color: rgba(203, 213, 225, 0.08);
 }
-body[data-theme="amoled"] .player-list-row.selected,
+body[data-theme="amoled"] .player-list-row.selected {
+border-top-color: rgba(52, 211, 153, 0.55) !important;
+border-right-color: rgba(52, 211, 153, 0.55) !important;
+border-bottom-color: rgba(52, 211, 153, 0.55) !important;
+background: rgba(16, 185, 129, 0.09) !important;
+}
 body[data-theme="amoled"] .bench-chip.selected {
 border-color: rgba(52, 211, 153, 0.55) !important;
 background: rgba(16, 185, 129, 0.09) !important;
@@ -899,7 +901,7 @@ text-align: left; font-size: 11px; font-weight: 600; color: var(--muted);
 padding: 10px 8px; border-bottom: 1px solid var(--border);
 }
 td { padding: 9px 8px; border-bottom: 1px solid var(--border); }
-tr.my-row { background: var(--accent-soft); font-weight: 600; }
+tr.my-row { background: transparent; font-weight: 600; }
 .club-link-btn {
 font-weight: 600; text-align: left; color: var(--text);
 display: inline-flex; align-items: center; gap: 6px;
@@ -1145,8 +1147,6 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   background: var(--surface);
   color: var(--text);
   border: 1.5px solid var(--border-strong);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .v158-short-code {
   font-size: 13px;
@@ -5257,9 +5257,9 @@ setTimeout(() => openHalftimeModal(), 300);
 const tm = liveState.tempoMod || 1;
 const roll = Math.random();
 if (roll < 0.086 * tm) {
-const myPrepH = liveState.home.id === game.myClubId ? 2.6 : 0;
-const myPrepA = liveState.away.id === game.myClubId ? 2.6 : 0;
-const homeAttProb = Math.max(0.16, Math.min(0.84, 0.50 + ((hPow + myPrepH) - (aPow + myPrepA)) * 0.0235));
+const myPrepH = 0;
+const myPrepA = 0;
+const homeAttProb = Math.max(0.16, Math.min(0.84, 0.50 + ((hPow + myPrepH) - (aPow + myPrepA)) * 0.022));
 const homeAttack = Math.random() < homeAttProb;
 const attClub = homeAttack ? liveState.home : liveState.away, defClub = homeAttack ? liveState.away : liveState.home;
 const scorer = pickScorer(attClub);
@@ -5473,7 +5473,7 @@ clearInterval(liveInterval);
 if (!liveState || liveState.finished) return;
 liveState.finished = true;
 window.liveState = liveState;
-if (window.Match2DEngine && window.Match2DEngine._v111ShowFullTime) window.Match2DEngine._v111ShowFullTime();
+// v174: FullTime overlay is triggered after checking penalty shootout
 addFeedItem(90, `Maç sona erdi! ${liveState.home.name} ${liveState.hg} - ${liveState.ag} ${liveState.away.name} (xG: ${liveState.hXg.toFixed(2)} - ${liveState.aXg.toFixed(2)})`, false);
 let bestP = null, bestC = null, bestR = 0;
 [liveState.home, liveState.away].forEach(cl => {
@@ -5537,17 +5537,25 @@ const finalizeCupAfterMatch = (wId, pTxt) => {
 };
 
 if (needsPens && typeof window.startLivePenaltyShootout === 'function') {
+  liveState._inPenaltyShootout = true;
   document.getElementById('liveSkipBtn').classList.add('hidden');
   document.getElementById('livePauseBtn').classList.add('hidden');
   document.getElementById('liveFinishBtn').classList.add('hidden');
   document.getElementById('liveTacticsBtn').disabled = true;
   addFeedItem(90, `⚖️ Normal süre eşitlikle bitti — SERİ PENALTI ATIŞLARI BAŞLIYOR!`, { type: 'goal' });
-  window.startLivePenaltyShootout(liveState.home, liveState.away, finalizeCupAfterMatch);
+  window.startLivePenaltyShootout(liveState.home, liveState.away, (wId, pTxt) => {
+    if (liveState) liveState._inPenaltyShootout = false;
+    finalizeCupAfterMatch(wId, pTxt);
+  });
   return;
 }
-resolveCupMatch(liveState.cupId, liveState.cupRoundIdx, liveState.cupMatchIdx, liveState.hg, liveState.ag, winnerId, '', !!liveState.isEuroLP, liveState.match.report);
-processAllCupsForWeek(game.week, false);
-saveActiveCareer();
+try {
+  resolveCupMatch(liveState.cupId, liveState.cupRoundIdx, liveState.cupMatchIdx, liveState.hg, liveState.ag, winnerId, '', !!liveState.isEuroLP, liveState.match.report);
+  processAllCupsForWeek(game.week, false);
+  saveActiveCareer();
+} catch (cupErr) {
+  console.error('Cup/Euro finish error:', cupErr);
+}
 } else {
 applyMatchResult(liveState.match, liveState.hg, liveState.ag);
 simulateRemainingMatchesOfWeek(game.week, liveState.match);
@@ -7070,6 +7078,9 @@ function startFmCalendarTicker() {
 }
 
 function launchCurrentNextMatch() {
+  if (typeof stopFmCalTimer === 'function') stopFmCalTimer();
+  const calMod = document.getElementById('fmCalendarModal');
+  if (calMod) calMod.classList.add('hidden');
   const pc = typeof getPendingUserCupMatch === 'function' ? getPendingUserCupMatch() : null;
   if (pc && game && game.week < getTotalWeeks()) {
     startLiveCupMatch(pc);
@@ -7643,7 +7654,26 @@ document.getElementById('subModal').classList.add('hidden');
 if (liveState && !liveState.finished) { liveState.paused = false; document.getElementById('livePauseBtn').textContent = 'Duraklat'; }
 });
 document.getElementById('liveSkipBtn').addEventListener('click', () => { if (!liveState || liveState.finished) return; clearInterval(liveInterval); liveState.paused = false; liveState.holdUntil = 0; while (liveState.minute < 90 && !liveState.finished) tickLiveMinute(true); });
-document.getElementById('liveFinishBtn').addEventListener('click', () => { clearInterval(liveInterval); const wasCup = liveState && liveState.isCup; document.getElementById('liveMatchOverlay').classList.add('hidden'); document.body.classList.remove('lock-scroll'); refreshAiClubsLineups(game); saveActiveCareer(); if (wasCup) { renderHeader(); renderHome(); } else { openWeekSummaryOverlay(Math.max(0, game.week - 1)); if (game.week >= getTotalWeeks()) openSeasonEndModal(); } });
+document.getElementById('liveFinishBtn').addEventListener('click', () => {
+  clearInterval(liveInterval);
+  const wasCup = !!(liveState && liveState.isCup);
+  document.getElementById('liveMatchOverlay').classList.add('hidden');
+  const calMod = document.getElementById('fmCalendarModal'); if (calMod) calMod.classList.add('hidden');
+  const ftOv = document.getElementById('v137FullTimeOverlay'); if (ftOv) ftOv.style.display = 'none';
+  const penOv = document.getElementById('v166PenShootoutOverlay'); if (penOv) penOv.remove();
+  document.body.classList.remove('lock-scroll');
+  liveState = null; window.liveState = null;
+  try { refreshAiClubsLineups(game); } catch (e) {}
+  saveActiveCareer();
+  if (wasCup) {
+    renderHeader();
+    renderHome();
+    if (typeof refreshFmCalendarStrip === 'function') refreshFmCalendarStrip();
+  } else {
+    openWeekSummaryOverlay(Math.max(0, game.week - 1));
+    if (game.week >= getTotalWeeks()) openSeasonEndModal();
+  }
+});
 // Top bar "Ana Menü" button saves and returns cleanly to Main Menu
 document.getElementById('newCareerTopBtn').addEventListener('click', () => {
 saveActiveCareer();
@@ -10825,9 +10855,9 @@ const isMine = !game.isUnemployed && (m.home === game.myClubId || m.away === gam
 if (isMine && !includeUser) return;
 const h = getClub(m.home), a = getClub(m.away);
 if (!h || !a) return;
-const myEdgeH = h.id === game.myClubId ? 2.2 : 0;
-const myEdgeA = a.id === game.myClubId ? 2.2 : 0;
-const diff = ((getClubEffectiveOvr(h) + 1.6 + myEdgeH) - (getClubEffectiveOvr(a) + myEdgeA)) / 5.2;
+const myEdgeH = 0;
+const myEdgeA = 0;
+const diff = ((getClubEffectiveOvr(h) + 1.45 + myEdgeH) - (getClubEffectiveOvr(a) + myEdgeA)) / 5.5;
 let hg = 0, ag = 0;
 for (let c = 0; c < 6; c++) {
 if (Math.random() < Math.max(0.02, Math.min(0.56, 0.21 + diff * 0.15))) hg++;
@@ -15672,14 +15702,14 @@ enterCareer = function(careerObj) {
       const isUserAtt = attClub && attClub.id === this.clubId;
       const isUserDef = defClub && defClub.id === this.clubId;
       let goalChance = isPointBlank
-        ? clamp(0.55 + (xg - 0.40) * 0.48 + powDiff * 0.008 + attBoost * 0.042, 0.46, 0.71)
-        : clamp(xg * 0.73 + powDiff * 0.0085 + attBoost * 0.042, 0.025, 0.36);
-      if (isUserAtt) goalChance = clamp(goalChance * 0.96, 0.025, 0.70);
-      else if (isUserDef) goalChance = clamp(goalChance * 1.06, 0.03, 0.72);
-      const postChance = isPointBlank ? 0.05 : 0.055;
+        ? clamp(0.42 + (xg - 0.40) * 0.40 + powDiff * 0.007 + attBoost * 0.035, 0.34, 0.56)
+        : clamp(xg * 0.58 + powDiff * 0.007 + attBoost * 0.035, 0.02, 0.28);
+      if (isUserAtt) goalChance = clamp(goalChance * 0.96, 0.02, 0.55);
+      else if (isUserDef) goalChance = clamp(goalChance * 1.05, 0.025, 0.58);
+      const postChance = isPointBlank ? 0.055 : 0.055;
       const saveChance = isPointBlank
-        ? 0.76
-        : clamp(0.38 + (inBox ? 0.12 : -0.06), 0.24, 0.54);
+        ? 0.80
+        : clamp(0.44 + (inBox ? 0.12 : -0.04), 0.30, 0.60);
 
       const r = Math.random();
       let outcome = 'miss';
@@ -17011,7 +17041,9 @@ enterCareer = function(careerObj) {
     const _origFinish = finishLiveMatch;
     finishLiveMatch = function() {
       _origFinish();
-      center._v111ShowFullTime();
+      if (!(typeof liveState !== 'undefined' && liveState && liveState._inPenaltyShootout)) {
+        center._v111ShowFullTime();
+      }
     };
   }
 })();
@@ -17020,10 +17052,7 @@ enterCareer = function(careerObj) {
 // v167 FINAL OVERRIDE LOCK (Runs AFTER all legacy v28-v115 patches!)
 // =========================================================================
 (function() {
-  // 1. Lock 5-step / 5-choice FM Halftime Talk
-  if (typeof window._v153OpenHalftimeModal === 'function') {
-    openHalftimeModal = window._v153OpenHalftimeModal;
-  }
+  // 1. v174: Dynamic context-aware Halftime Talk stays active (removed stale v153 lock)
 
   // 2. Lock accurate user-only match stats (never credit AI's old games at a new club)
   getManagedStatsForCurrentClub = function() {
