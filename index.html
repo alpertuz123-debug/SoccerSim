@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v178 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v180 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -1931,6 +1931,13 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
       </div>
     </div>
   </div>
+  <div class="surface stack-sm" style="padding:12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="font-size:11.5px;font-weight:800;color:var(--text);">İlk 11 Oyuncu Rolleri</div>
+      <span style="font-size:10px;color:var(--muted);font-weight:600;">Dokunup düzenle</span>
+    </div>
+    <div id="v180XiRolesList" class="stack-sm"></div>
+  </div>
 </div>
 
 <!-- PANE 3: ANTRENMAN -->
@@ -2564,6 +2571,15 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
       </div>
     </div>
     <div id="pmOvr" class="v159-pm-ovr-box">88</div>
+  </div>
+
+  <div id="pmRoleRow" class="elevated" style="padding:7px 10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <div style="min-width:0;">
+      <div style="font-size:9.5px;color:var(--muted);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;">Oyuncu Rolü</div>
+      <div id="pmRoleBadge" style="font-size:12px;font-weight:800;color:var(--accent-text);margin-top:1px;">Komple Forvet</div>
+      <div id="pmRoleDesc" style="font-size:10px;color:var(--muted);margin-top:1px;"></div>
+    </div>
+    <select id="pmRoleSelect" class="hidden" style="width:auto;min-width:148px;max-width:175px;font-size:11px;font-weight:700;padding:6px 8px;flex-shrink:0;"></select>
   </div>
 
   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;">
@@ -5038,6 +5054,30 @@ document.getElementById('pmAttrs').innerHTML = Object.entries(attrs).map(([k, v]
 <div class="attr-bar-track"><div class="attr-bar-fill" style="width:${v}%;"></div></div>
 </div>
 `).join('');
+const _rObj = getPlayerRoleObj(player);
+const _rBadge = document.getElementById('pmRoleBadge');
+const _rDesc = document.getElementById('pmRoleDesc');
+const _rSel = document.getElementById('pmRoleSelect');
+if (_rBadge) _rBadge.textContent = _rObj.name;
+if (_rDesc) _rDesc.textContent = _rObj.desc;
+if (_rSel) {
+  const _isMine = clubId === game.myClubId && !game.isUnemployed;
+  _rSel.classList.toggle('hidden', !_isMine);
+  if (_isMine) {
+    _rSel.innerHTML = getRolesForPos(player.pos).map(r => `<option value="${r.id}" ${r.id === _rObj.id ? 'selected' : ''}>${r.name}</option>`).join('');
+    _rSel.onchange = (e) => {
+      player.role = e.target.value;
+      const nr = getPlayerRoleObj(player);
+      if (_rBadge) _rBadge.textContent = nr.name;
+      if (_rDesc) _rDesc.textContent = nr.desc;
+      saveActiveCareer();
+      if (typeof renderXiRolesCard === 'function') renderXiRolesCard();
+      showToast(`Rol güncellendi: ${nr.name}`);
+    };
+  } else {
+    _rSel.onchange = null;
+  }
+}
 document.getElementById('pmOfferBtn').classList.toggle('hidden', clubId === game.myClubId);
 document.getElementById('playerModal').classList.remove('hidden');
 }
@@ -5229,7 +5269,7 @@ document.getElementById('liveAwayName').textContent = away.name;
 const hc = document.getElementById('liveHomeCrest'); hc.textContent = home.short; hc.style.background = home.bg; hc.style.color = home.fg;
 const ac = document.getElementById('liveAwayCrest'); ac.textContent = away.short; ac.style.background = away.bg; ac.style.color = away.fg;
 const _hb = document.getElementById('v102HomeBox'); if (_hb) { _hb.style.borderColor = home.bg; }
-const _ab = document.getElementById('v102AwayBox'); if (_ab) { _ab.style.borderColor = away.fg || away.bg; }
+const _ab = document.getElementById('v102AwayBox'); if (_ab) { _ab.style.borderColor = away.bg; }
 document.getElementById('liveMentalitySelect').value = myClub().mentality;
 document.getElementById('liveMatchFeed').innerHTML = '';
 document.getElementById('liveFinishBtn').classList.add('hidden');
@@ -6019,85 +6059,201 @@ mini.innerHTML = standings.slice(0, 5).map((c, i) => `
 `).join('');
 mini.querySelectorAll('[data-open-club]').forEach(b => b.addEventListener('click', () => openClubModal(b.dataset.openClub)));
 }
+
+// =========================================================================
+// v180: REALISTIC PLAYER ROLES SYSTEM (Per-Position Roles + Profile & Tactics Editing)
+// =========================================================================
+const PLAYER_ROLES_BY_POS = {
+  KL: [
+    { id: 'classic_gk', name: 'Klasik Kaleci', desc: 'Çizgide güvenilir, refleks odaklı', att: 0, def: 0.14, poss: -0.2 },
+    { id: 'sweeper_gk', name: 'Libero Kaleci', desc: 'Geriden pasla oyun kurar, öne çıkar', att: 0.04, def: 0.06, poss: 0.45 }
+  ],
+  STP: [
+    { id: 'ball_playing_cb', name: 'Pasör Stoper', desc: 'Geriden sakin pasla oyun kurar', att: 0.06, def: 0.04, poss: 0.45 },
+    { id: 'no_nonsense_cb', name: 'Çakılı Stoper', desc: 'Risk almaz, ceza sahasını temizler', att: -0.04, def: 0.18, poss: -0.25 },
+    { id: 'stopper_cb', name: 'Kesici Stoper', desc: 'Öne çıkıp rakip forveti boğar', att: 0.04, def: 0.12, poss: 0.0 }
+  ],
+  SĞB: [
+    { id: 'fullback', name: 'İki Yönlü Bek', desc: 'Hücum ve savunmayı dengeli oynar', att: 0.06, def: 0.08, poss: 0.15 },
+    { id: 'wingback', name: 'Hücumcu Kanat Bek', desc: 'Çizgiye inip orta ve genişlik katar', att: 0.16, def: -0.08, poss: 0.25 },
+    { id: 'inverted_fb', name: 'İçe Kat Eden Bek', desc: 'Merkeze girip orta sahayı kalabalıklaştırır', att: 0.05, def: 0.04, poss: 0.50 },
+    { id: 'defensive_fb', name: 'Defansif Bek', desc: 'Arka çizgiyi kapatır, kademe verir', att: -0.06, def: 0.18, poss: -0.15 }
+  ],
+  SLB: [
+    { id: 'fullback', name: 'İki Yönlü Bek', desc: 'Hücum ve savunmayı dengeli oynar', att: 0.06, def: 0.08, poss: 0.15 },
+    { id: 'wingback', name: 'Hücumcu Kanat Bek', desc: 'Çizgiye inip orta ve genişlik katar', att: 0.16, def: -0.08, poss: 0.25 },
+    { id: 'inverted_fb', name: 'İçe Kat Eden Bek', desc: 'Merkeze girip orta sahayı kalabalıklaştırır', att: 0.05, def: 0.04, poss: 0.50 },
+    { id: 'defensive_fb', name: 'Defansif Bek', desc: 'Arka çizgiyi kapatır, kademe verir', att: -0.06, def: 0.18, poss: -0.15 }
+  ],
+  DOS: [
+    { id: 'anchor', name: 'Çapa (Ön Libero)', desc: 'Savunma önünde kalkan olur, yerini tutar', att: -0.04, def: 0.20, poss: 0.0 },
+    { id: 'deep_playmaker', name: 'Derin Oyun Kurucu', desc: 'Temponun beyni, uzun ve kısa pas dağıtır', att: 0.08, def: 0.04, poss: 0.55 },
+    { id: 'ball_winner', name: 'Savaşçı Orta Saha', desc: 'Sert presle top kapıp oyunu hızlandırır', att: 0.05, def: 0.14, poss: 0.05 }
+  ],
+  OS: [
+    { id: 'box_to_box', name: 'Box-to-Box', desc: 'İki ceza sahası arası bitmeyen enerji', att: 0.10, def: 0.10, poss: 0.15 },
+    { id: 'playmaker', name: 'Merkez Oyun Kurucu', desc: 'Oyunu yönlendirir, kilit pas üretir', att: 0.12, def: -0.02, poss: 0.50 },
+    { id: 'mezzala', name: 'Mezzala', desc: 'Yarım kanallara sızıp hücuma destek verir', att: 0.16, def: -0.06, poss: 0.25 },
+    { id: 'carrilero', name: 'Dinamo', desc: 'Orta saha dengesini ve pas bağlantısını korur', att: 0.02, def: 0.14, poss: 0.25 }
+  ],
+  OOS: [
+    { id: 'classic_10', name: 'Klasik 10 Numara', desc: 'Yaratıcı ara paslar ve şut tehdidi', att: 0.15, def: -0.06, poss: 0.35 },
+    { id: 'shadow_striker', name: 'Gölge Forvet', desc: 'Ceza sahasına ikinci forvet gibi koşar', att: 0.20, def: -0.08, poss: 0.0 },
+    { id: 'adv_playmaker', name: 'İleri Oyun Kurucu', desc: 'Boşluklara girip hücumu organize eder', att: 0.12, def: -0.02, poss: 0.45 }
+  ],
+  SĞK: [
+    { id: 'inside_forward', name: 'İçe Kat Eden Kanat', desc: 'Merkeze kat edip şut ve gol arar', att: 0.18, def: -0.06, poss: 0.10 },
+    { id: 'classic_winger', name: 'Dışa Açılan Kanat', desc: 'Çizgiye inip rakibi geçer, orta keser', att: 0.14, def: -0.02, poss: 0.15 },
+    { id: 'wide_playmaker', name: 'Geniş Oyun Kurucu', desc: 'Kanattan oyun kurup içe kilit pas atar', att: 0.10, def: 0.02, poss: 0.45 }
+  ],
+  SLK: [
+    { id: 'inside_forward', name: 'İçe Kat Eden Kanat', desc: 'Merkeze kat edip şut ve gol arar', att: 0.18, def: -0.06, poss: 0.10 },
+    { id: 'classic_winger', name: 'Dışa Açılan Kanat', desc: 'Çizgiye inip rakibi geçer, orta keser', att: 0.14, def: -0.02, poss: 0.15 },
+    { id: 'wide_playmaker', name: 'Geniş Oyun Kurucu', desc: 'Kanattan oyun kurup içe kilit pas atar', att: 0.10, def: 0.02, poss: 0.45 }
+  ],
+  SNT: [
+    { id: 'complete_fwd', name: 'Komple Forvet', desc: 'Hem bitirir hem servis yapar, her yönlü', att: 0.16, def: 0.02, poss: 0.20 },
+    { id: 'poacher', name: 'Fırsatçı Golcü', desc: 'Ceza sahasında tek dokunuşla gol kovalar', att: 0.20, def: -0.06, poss: -0.10 },
+    { id: 'target_man', name: 'Hedef Santrafor', desc: 'Sırtı dönük top tutar, hava toplarında etkili', att: 0.14, def: 0.04, poss: 0.10 },
+    { id: 'false_nine', name: 'Sahte 9', desc: 'Derine gelip savunmayı çeker, pas bağlantısı kurar', att: 0.10, def: 0.02, poss: 0.50 }
+  ]
+};
+
+function getRolesForPos(pos) {
+  return PLAYER_ROLES_BY_POS[pos] || PLAYER_ROLES_BY_POS.OS;
+}
+
+function getPlayerRoleObj(player) {
+  if (!player) return PLAYER_ROLES_BY_POS.OS[0];
+  const list = getRolesForPos(player.pos);
+  if (player.role) {
+    const found = list.find(r => r.id === player.role);
+    if (found) return found;
+  }
+  let hash = 0;
+  const key = String(player.name || player.id || 'p');
+  for (let i = 0; i < key.length; i++) hash = ((hash * 31) + key.charCodeAt(i)) & 0x7fffffff;
+  if ((player.ovr || 72) >= 82 && (player.pos === 'SĞK' || player.pos === 'SLK')) {
+    player.role = (hash % 3 === 0) ? list[1].id : list[0].id;
+  } else if ((player.ovr || 72) >= 83 && player.pos === 'SNT') {
+    player.role = (hash % 3 === 0) ? list[1].id : list[0].id;
+  } else {
+    player.role = list[hash % list.length].id;
+  }
+  return list.find(r => r.id === player.role) || list[0];
+}
+
+function renderXiRolesCard() {
+  const box = document.getElementById('v180XiRolesList');
+  if (!box || !game || game.isUnemployed) return;
+  const club = myClub();
+  if (!club) return;
+  const starters = getLineupPlayers(club);
+  box.innerHTML = starters.map(p => {
+    const cur = getPlayerRoleObj(p);
+    const opts = getRolesForPos(p.pos).map(r => `<option value="${r.id}" ${r.id === cur.id ? 'selected' : ''}>${r.name}</option>`).join('');
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:9px;background:var(--elevated);border:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
+        <span class="pos-pill pos-${p.pos}" style="width:28px;font-size:9px;padding:2px 0;flex-shrink:0;">${p.pos}</span>
+        <span style="font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</span>
+      </div>
+      <select data-xi-role-pid="${p.id}" style="width:auto;min-width:136px;max-width:158px;font-size:10.5px;font-weight:700;padding:5px 7px;flex-shrink:0;">${opts}</select>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('[data-xi-role-pid]').forEach(sel => {
+    sel.addEventListener('change', (e) => {
+      const pid = sel.getAttribute('data-xi-role-pid');
+      const pl = club.squad.find(x => x.id === pid);
+      if (pl) {
+        pl.role = e.target.value;
+        saveActiveCareer();
+        const rObj = getPlayerRoleObj(pl);
+        showToast(`${pl.name.split(' ').pop()}: ${rObj.name}`);
+      }
+    });
+  });
+}
+window.renderXiRolesCard = renderXiRolesCard;
+
 const TACTICAL_STYLES = {
   tiki_taka: {
     name: 'Tiki-Taka',
     short: 'Kısa pas · Yüksek topa sahip olma',
-    desc: 'Kısa ve hızlı paslarla rakibi yorar, ceza sahasına ver-kaçlarla girer. Topa sahip olma ve pas sayısı çok yükselir.',
+    desc: 'Kısa ve hızlı paslarla rakibi yorar, ceza sahasına ver-kaçlarla girer. Topa sahip olma çok yükselir, ani geçişlerde dikkat ister.',
     mentality: 'hucum', tempo: 'normal', press: 'orta', passing: 'kisa', attackSide: 'merkez',
-    possBias: 11, passMult: 1.34, attMod: 0.45, defMod: 0.25, momBias: 6, shotProbMod: 0.01,
+    possBias: 9, passMult: 1.32, attMod: 0.35, defMod: -0.15, momBias: 3, shotProbMod: 0.00,
     crossChance: 0.16, giveAndGoChance: 0.68, minPasses: 3, maxPasses: 5, cornerMult: 0.95
   },
   vertical_tiki: {
     name: 'Dikey Tiki-Taka',
     short: 'Merkezden hızlı ara paslar',
-    desc: 'Topu kontrol eder ama yatayda oyalanmadan dikey ara paslarla savunma arkasına sarkar. Net gol pozisyonu üretir.',
+    desc: 'Topu kontrol eder ama yatayda oyalanmadan dikey ara paslarla savunma arkasına sarkar. Net fırsat üretir, top kaybında açık verebilir.',
     mentality: 'hucum', tempo: 'yuksek', press: 'orta', passing: 'kisa', attackSide: 'merkez',
-    possBias: 6, passMult: 1.18, attMod: 0.65, defMod: 0.05, momBias: 5, shotProbMod: 0.03,
+    possBias: 5, passMult: 1.18, attMod: 0.50, defMod: -0.30, momBias: 3, shotProbMod: 0.02,
     crossChance: 0.18, giveAndGoChance: 0.58, minPasses: 2, maxPasses: 4, cornerMult: 1.0
   },
   gegenpress: {
     name: 'Gegenpress',
-    short: 'Önde şok pres · Yüksek tempo',
-    desc: 'Topu kaybettiği saniye rakibi boğar, 3. bölgede top kapıp anında şuta gider. Hücum gücü çok yüksek, arkada hafif riskli.',
+    short: 'Önde şok pres · Yüksek risk',
+    desc: 'Topu kaybettiği saniye rakibi boğar, 3. bölgede top kapıp anında şuta gider. Hücum gücü çok yüksek ama arkada ciddi boşluk bırakır.',
     mentality: 'asiri_hucum', tempo: 'yuksek', press: 'yuksek', passing: 'karisik', attackSide: 'dengeli',
-    possBias: 4, passMult: 1.08, attMod: 0.95, defMod: -0.35, momBias: 10, shotProbMod: 0.06,
+    possBias: 3, passMult: 1.08, attMod: 0.70, defMod: -0.55, momBias: 5, shotProbMod: 0.03,
     crossChance: 0.34, giveAndGoChance: 0.44, minPasses: 1, maxPasses: 3, cornerMult: 1.25
   },
   control_poss: {
     name: 'Kontrol Oyunu',
     short: 'Sabırlı pas · Az pozisyon ver',
-    desc: 'Topu ayağında tutup maçın ritmini uyutur. Rakibe çok az fırsat verir, pas isabeti ve topa sahip olma yüksektir.',
+    desc: 'Topu ayağında tutup maçın ritmini uyutur. Rakibe çok az fırsat verir ama hücumda da sabırlı ve düşük tempolu kalır.',
     mentality: 'dengeli', tempo: 'dusuk', press: 'orta', passing: 'kisa', attackSide: 'dengeli',
-    possBias: 9, passMult: 1.28, attMod: 0.15, defMod: 0.55, momBias: 4, shotProbMod: -0.02,
+    possBias: 8, passMult: 1.26, attMod: -0.15, defMod: 0.35, momBias: 2, shotProbMod: -0.02,
     crossChance: 0.24, giveAndGoChance: 0.48, minPasses: 3, maxPasses: 5, cornerMult: 0.9
   },
   wing_play: {
     name: 'Kanat Oyunu',
     short: 'Çizgiye in · Orta & kafa golü',
-    desc: 'Bekler ve kanatlarla sürekli çizgiye iner, ceza sahasına bol orta keser. Kafa vuruşları ve korner sayısı ciddi artar.',
+    desc: 'Bekler ve kanatlarla sürekli çizgiye iner, ceza sahasına bol orta keser. Korner ve kafa tehlikesi artar, bek arkası açık kalabilir.',
     mentality: 'hucum', tempo: 'normal', press: 'orta', passing: 'karisik', attackSide: 'kanat',
-    possBias: 2, passMult: 1.02, attMod: 0.55, defMod: 0.05, momBias: 4, shotProbMod: 0.03,
+    possBias: 1, passMult: 1.02, attMod: 0.45, defMod: -0.25, momBias: 2, shotProbMod: 0.02,
     crossChance: 0.70, giveAndGoChance: 0.28, minPasses: 1, maxPasses: 3, cornerMult: 1.45
   },
   fluid_counter: {
     name: 'Akışkan Kontra',
     short: 'Kapan · Hızlı ve akıcı çık',
-    desc: 'Rakibi üzerine çekip kaptığı toplarla 2-3 hızlı pasla kaleye iner. Büyük maçlarda çok dengeli ve tehlikelidir.',
+    desc: 'Rakibi üzerine çekip kaptığı toplarla 2-3 hızlı pasla kaleye iner. Topu rakibe bırakır ama geçişlerde çok tehlikelidir.',
     mentality: 'defansif', tempo: 'yuksek', press: 'orta', passing: 'uzun', attackSide: 'dengeli',
-    possBias: -7, passMult: 0.86, attMod: 0.45, defMod: 0.55, momBias: -2, shotProbMod: 0.01,
+    possBias: -6, passMult: 0.86, attMod: 0.25, defMod: -0.05, momBias: -1, shotProbMod: 0.01,
     crossChance: 0.30, giveAndGoChance: 0.40, minPasses: 1, maxPasses: 3, cornerMult: 1.0
   },
   direct_counter: {
     name: 'Direkt Kontra',
     short: 'Uzun top · Ani geçiş hücumu',
-    desc: 'Topu tamamen rakibe bırakıp savunma arkasına tek uzun pasla kaçar. Az pas yapar ama yakaladığı her atak çok keskindir.',
+    desc: 'Topu tamamen rakibe bırakıp savunma arkasına tek uzun pasla kaçar. Az pozisyon üretir ama yakaladığında çok keskindir.',
     mentality: 'defansif', tempo: 'yuksek', press: 'dusuk', passing: 'uzun', attackSide: 'kanat',
-    possBias: -10, passMult: 0.78, attMod: 0.40, defMod: 0.65, momBias: -5, shotProbMod: 0.0,
+    possBias: -9, passMult: 0.78, attMod: 0.15, defMod: 0.05, momBias: -3, shotProbMod: 0.00,
     crossChance: 0.35, giveAndGoChance: 0.18, minPasses: 0, maxPasses: 2, cornerMult: 0.95
   },
   total_football: {
     name: 'Total Futbol',
-    short: 'Akışkan pozisyon · Tam hücum',
-    desc: 'Tüm takım hücum ve savunmaya birlikte katılır. Bol ver-kaç, yüksek tempo ve bol gollü açık maçlar üretir.',
+    short: 'Akışkan pozisyon · Yüksek risk',
+    desc: 'Tüm takım hücum ve savunmaya birlikte katılır. Bol ver-kaç ve yüksek tempo üretir ama arkada bıraktığı boşluklarla kontraya açıktır.',
     mentality: 'hucum', tempo: 'yuksek', press: 'yuksek', passing: 'kisa', attackSide: 'dengeli',
-    possBias: 7, passMult: 1.24, attMod: 0.85, defMod: -0.20, momBias: 8, shotProbMod: 0.05,
+    possBias: 6, passMult: 1.22, attMod: 0.65, defMod: -0.50, momBias: 4, shotProbMod: 0.03,
     crossChance: 0.32, giveAndGoChance: 0.62, minPasses: 2, maxPasses: 5, cornerMult: 1.15
   },
   route_one: {
     name: 'Uzun Top / Direkt',
     short: 'Sert fiziksel · Doğrudan kaleye',
-    desc: 'Orta sahayı pas geçip forvete uzun toplar gönderir. Çok az pasla doğrudan şut ve duran top kovalar.',
+    desc: 'Orta sahayı pas geçip forvete uzun toplar gönderir. Orta saha kontrolünü bırakıp doğrudan şut ve duran top kovalar.',
     mentality: 'dengeli', tempo: 'yuksek', press: 'orta', passing: 'uzun', attackSide: 'kanat',
-    possBias: -8, passMult: 0.74, attMod: 0.35, defMod: 0.25, momBias: -3, shotProbMod: 0.02,
+    possBias: -8, passMult: 0.74, attMod: 0.30, defMod: -0.10, momBias: -2, shotProbMod: 0.01,
     crossChance: 0.52, giveAndGoChance: 0.12, minPasses: 0, maxPasses: 1, cornerMult: 1.35
   },
   catenaccio: {
     name: 'Catenaccio',
     short: 'İtalyan kilidi · Demir savunma',
-    desc: 'Önce gol yememe üzerine kurulu disiplinli savunma kalesi. Rakibin şut ve xG üretimini ciddi şekilde düşürür.',
+    desc: 'Önce gol yememe üzerine kurulu disiplinli savunma kalesi. Rakibin şut üretimini ciddi düşürür ama hücum gücü sınırlıdır.',
     mentality: 'asiri_defans', tempo: 'dusuk', press: 'dusuk', passing: 'uzun', attackSide: 'dengeli',
-    possBias: -10, passMult: 0.82, attMod: -0.25, defMod: 1.05, momBias: -6, shotProbMod: -0.05,
+    possBias: -9, passMult: 0.82, attMod: -0.45, defMod: 0.65, momBias: -4, shotProbMod: -0.04,
     crossChance: 0.28, giveAndGoChance: 0.16, minPasses: 1, maxPasses: 2, cornerMult: 0.8
   },
   park_bus: {
@@ -6105,7 +6261,7 @@ const TACTICAL_STYLES = {
     short: '11 kişi savunma · Skoru kilitle',
     desc: 'Skoru korumak için kalenin önüne duvar örer. Hücumu neredeyse sıfırlar ama savunma direncini maksimuma çıkarır.',
     mentality: 'asiri_defans', tempo: 'dusuk', press: 'dusuk', passing: 'uzun', attackSide: 'merkez',
-    possBias: -13, passMult: 0.72, attMod: -0.55, defMod: 1.35, momBias: -9, shotProbMod: -0.08,
+    possBias: -12, passMult: 0.72, attMod: -0.75, defMod: 0.90, momBias: -6, shotProbMod: -0.06,
     crossChance: 0.22, giveAndGoChance: 0.10, minPasses: 0, maxPasses: 1, cornerMult: 0.7
   },
   custom: {
@@ -7339,12 +7495,14 @@ if (typeof startLiveCupMatch === 'function') {
 // v158: OPPONENT SCOUTING REPORT, COUNTER-TACTICS (POS/NEUTRAL/NEG), MULTI-DAY & INCOMING TRANSFERS
 // =========================================================================
 const V158_COUNTERS = {
-  none: { name: 'Standart Hazırlık', short: 'Özel risk alma, kendi oyununu oyna', goodVs: [], badVs: [] },
-  mark_star: { name: 'Yıldızı Kilitle', short: 'Rakibin en iyi oyuncusuna sıkı markaj', goodVs: ['tiki_taka', 'vertical_tiki', 'total_football', 'control_poss'], badVs: ['wing_play', 'route_one'] },
-  exploit_wings: { name: 'Kanat Arkasına Sark', short: 'Rakip beklerin arkasına hızlı koşular', goodVs: ['tiki_taka', 'gegenpress', 'total_football', 'custom'], badVs: ['catenaccio', 'park_bus'] },
-  compact_mid: { name: 'Merkezi Kapat', short: 'Ara pas kanallarını ve 10 numara bölgesini tıka', goodVs: ['tiki_taka', 'vertical_tiki', 'control_poss'], badVs: ['wing_play', 'route_one'] },
-  high_press_trap: { name: 'Önde Şok Baskı', short: 'Geriden oyun kurarken hataya zorla', goodVs: ['control_poss', 'catenaccio', 'park_bus', 'tiki_taka'], badVs: ['direct_counter', 'fluid_counter', 'route_one'] },
-  counter_trap: { name: 'Kontra Tuzak', short: 'Rakibi üzerine çekip arkada boşluk yakala', goodVs: ['gegenpress', 'total_football', 'wing_play'], badVs: ['catenaccio', 'park_bus', 'control_poss'] }
+  none: { name: 'Standart Hazırlık', short: 'Kendi oyun düzenine sadık kal', goodVs: [], badVs: [] },
+  mark_star: { name: 'Yıldızı Kilitle', short: 'Kilit oyuncuya yakın markaj', goodVs: ['tiki_taka', 'vertical_tiki', 'total_football', 'control_poss'], badVs: ['wing_play', 'route_one'] },
+  exploit_wings: { name: 'Kanat Arkasına Sark', short: 'Beklerin arkasına hızlı koşular', goodVs: ['tiki_taka', 'gegenpress', 'total_football', 'custom'], badVs: ['catenaccio', 'park_bus'] },
+  compact_mid: { name: 'Merkezi Kapat', short: 'Ara pas ve 10 numara koridorunu tıka', goodVs: ['tiki_taka', 'vertical_tiki', 'control_poss'], badVs: ['wing_play', 'route_one'] },
+  high_press_trap: { name: 'Önde Şok Baskı', short: 'Geriden çıkışta hataya zorla', goodVs: ['control_poss', 'catenaccio', 'park_bus', 'tiki_taka'], badVs: ['direct_counter', 'fluid_counter', 'route_one'] },
+  counter_trap: { name: 'Kontra Tuzak', short: 'Üzerine çekip arkada boşluk avla', goodVs: ['gegenpress', 'total_football', 'wing_play'], badVs: ['catenaccio', 'park_bus', 'control_poss'] },
+  low_block: { name: 'Derin Blok', short: 'Ceza sahasını kilitle, şut alanı verme', goodVs: ['gegenpress', 'vertical_tiki', 'direct_counter', 'route_one'], badVs: ['control_poss', 'tiki_taka'] },
+  set_piece_focus: { name: 'Duran Top & Orta', short: 'Korner ve kenar toplarla kilidi aç', goodVs: ['catenaccio', 'park_bus', 'fluid_counter', 'custom'], badVs: ['gegenpress', 'direct_counter'] }
 };
 
 function getUpcomingOpponentClub() {
@@ -7416,17 +7574,34 @@ function renderScoutTrainingCard() {
   if (!rep || !grid) return;
   if (badge) badge.textContent = `${rep.oppShort} · ${rep.oppOvr} OVR`;
   if (sum) {
+    const _styleHintMap = {
+      tiki_taka: 'Kısa pasla boğuyorlar · Merkez kapatma veya önde baskı etkili olabilir.',
+      vertical_tiki: 'Hızlı ara pas arıyorlar · Merkez disiplini ve derin blok önemli.',
+      gegenpress: 'Önde şok pres yapıyorlar · Arkadaki boşluklara kontra ve kanat koşusu işler.',
+      control_poss: 'Tempoyu düşürüp top tutuyorlar · Önde baskı veya yıldız markajı ritmi bozar.',
+      wing_play: 'Sürekli kanattan orta açıyorlar · Kontra tuzakları ve bek desteği kritik.',
+      fluid_counter: 'Geçiş hücumu bekliyorlar · Duran toplar ve kontrollü sabır etkili olur.',
+      direct_counter: 'Uzun topla arkaya sarkıyorlar · Derin blok savunma avantaj sağlar.',
+      total_football: 'Çok açık ve tempolu oynuyorlar · Kontra tuzakları ve kanat arkası boşluk verir.',
+      route_one: 'Fiziksel uzun top oynuyorlar · Derin blok ve ikinci toplar kritik.',
+      catenaccio: 'Sıkı kapanıyorlar · Duran toplar ve önde baskı kilidi açabilir.',
+      park_bus: 'Tam savunma yapıyorlar · Duran toplar, kanat ortaları ve şok baskı etkili.',
+      custom: 'Dengeli bir yapıları var · Zayıf noktalarına ve kanatlara yüklenebilirsin.'
+    };
+    const _tip = _styleHintMap[rep.styleKey] || _styleHintMap.custom;
     sum.innerHTML = `
       <div class="v159-scout-cell"><div class="v159-scout-k">Diziliş &amp; Stil</div><div class="v159-scout-v">${rep.formation} · ${rep.styleName}</div></div>
-      <div class="v159-scout-cell"><div class="v159-scout-k">Teknik Direktör</div><div class="v159-scout-v">${rep.mgrName}</div></div>
+      <div class="v159-scout-cell"><div class="v159-scout-k">Hoca &amp; Form</div><div class="v159-scout-v">${rep.mgrName} · ${rep.formStr || '-'}</div></div>
       <div class="v159-scout-cell"><div class="v159-scout-k">Kilit Oyuncu</div><div class="v159-scout-v" style="color:#f43f5e;">${rep.starName}</div></div>
       <div class="v159-scout-cell"><div class="v159-scout-k">Zayıf Nokta</div><div class="v159-scout-v" style="color:var(--accent-text);">${rep.weakName}</div></div>
+      <div style="grid-column:1 / -1;font-size:10.5px;color:var(--muted);background:var(--elevated);border:1px solid var(--border);border-radius:8px;padding:6px 8px;line-height:1.35;"><strong style="color:var(--text);">Analist Notu:</strong> ${_tip}</div>
     `;
   }
   grid.innerHTML = Object.entries(V158_COUNTERS).map(([k, c]) => {
     const on = rep.userCounter === k;
     return `<button type="button" data-v158-counter="${k}" style="text-align:left;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid ${on ? 'var(--accent)' : 'var(--border)'};background:${on ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--text);">
-      <div style="font-size:11.5px;font-weight:800;">${c.name}</div>
+      <div style="font-size:11.5px;font-weight:800;color:${on ? 'var(--accent-text)' : 'var(--text)'};">${c.name}</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px;line-height:1.25;">${c.short}</div>
     </button>`;
   }).join('');
   grid.querySelectorAll('[data-v158-counter]').forEach(btn => {
@@ -7631,6 +7806,7 @@ const _origRenderTrainingExtras = renderTrainingExtras;
 renderTrainingExtras = function(club) {
   _origRenderTrainingExtras(club);
   renderScoutTrainingCard();
+  if (typeof renderXiRolesCard === 'function') renderXiRolesCard();
 };
 const _origRefreshFmStrip = refreshFmCalendarStrip;
 refreshFmCalendarStrip = function() {
@@ -11070,6 +11246,17 @@ a.budget = Number((a.budget + drawBonus * mult).toFixed(1));
 const _v29TacticalBonus = getTacticalBonus;
 getTacticalBonus = function(club) {
 const b = _v29TacticalBonus(club);
+if (club && typeof getPlayerRoleObj === 'function') {
+  const xi = getLineupPlayers(club);
+  let rAtt = 0, rDef = 0, rPoss = 0;
+  xi.forEach(p => {
+    const r = getPlayerRoleObj(p);
+    rAtt += (r.att || 0); rDef += (r.def || 0); rPoss += (r.poss || 0);
+  });
+  b.att += Math.max(-0.55, Math.min(0.55, rAtt * 0.45));
+  b.def += Math.max(-0.55, Math.min(0.55, rDef * 0.45));
+  b.poss += Math.max(-2.0, Math.min(2.0, rPoss * 0.55));
+}
 if (game && club && club.id === game.myClubId) {
 if (game.trainingFocus === 'attack') b.att += 1.6;
 else if (game.trainingFocus === 'defense') b.def += 1.6;
@@ -14557,14 +14744,13 @@ enterCareer = function(careerObj) {
 
   function resolveBroadcastColors(homeClub, awayClub) {
     const hCol = (homeClub && (homeClub.bg || homeClub.color)) || '#ef4444';
-    // Away team uses its secondary color (fg / bg2 / awayColor) toned softly for eye comfort
-    const awaySecRaw = awayClub && (awayClub.fg || awayClub.bg2 || awayClub.color2 || awayClub.awayColor);
-    const awayPriRaw = awayClub && (awayClub.bg || awayClub.color);
-    let aCol = awaySecRaw ? softenScoreboardHex(awaySecRaw) : softenScoreboardHex(awayPriRaw || '#3b82f6');
-    if (colorDist(hCol, aCol) < 95) {
-      const priSoft = awayPriRaw ? softenScoreboardHex(awayPriRaw) : null;
-      if (priSoft && colorDist(hCol, priSoft) >= 105) {
-        aCol = priSoft;
+    const awayPriRaw = (awayClub && (awayClub.bg || awayClub.color)) || '#3b82f6';
+    let aCol = awayPriRaw;
+    if (colorDist(hCol, aCol) < 115) {
+      const awaySecRaw = awayClub && (awayClub.fg || awayClub.bg2 || awayClub.color2 || awayClub.awayColor);
+      const secSoft = awaySecRaw ? softenScoreboardHex(awaySecRaw) : null;
+      if (secSoft && colorDist(hCol, secSoft) >= 105) {
+        aCol = secSoft;
       } else {
         aCol = colorDist(hCol, '#38bdf8') >= 120 ? '#5ea8d6' : '#c99738';
       }
