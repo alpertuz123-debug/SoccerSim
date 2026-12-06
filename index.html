@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v177 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v178 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -84,7 +84,7 @@ body[data-theme="stadium"] .app-header {
 background: linear-gradient(180deg, #0b1f15 0%, #0d2419 100%);
 border-bottom-color: rgba(74, 222, 128, 0.22);
 }
-body[data-theme="stadium"] .mobile-nav { background: #0a1c13; border-top-color: rgba(74, 222, 128, 0.22); }
+body[data-theme="stadium"] .mobile-nav { background: rgba(10, 28, 19, 0.95); border-color: rgba(74, 222, 128, 0.22); }
 body[data-theme="stadium"] .kpi-card { background: linear-gradient(180deg, #102a1d 0%, #0d2117 100%); }
 body[data-theme="stadium"] .pitch-2d { border-color: rgba(74, 222, 128, 0.35); }
 /* THEME: GLASS (ŞEFFAF STADYUM - MOBİL KAYDIRMADA SIFIR BOZULMA) */
@@ -186,6 +186,7 @@ box-shadow: none;
 body[data-theme="amoled"] .mobile-nav {
 background: rgba(8, 10, 14, 0.96);
 border: 1px solid rgba(203, 213, 225, 0.14);
+border-radius: 22px;
 box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92);
 }
 body[data-theme="amoled"] .nav-btn {
@@ -194,7 +195,9 @@ color: #718096;
 body[data-theme="amoled"] .nav-btn.active {
 color: var(--accent-text);
 background: var(--accent-soft);
-border-radius: 10px;
+}
+body[data-theme="amoled"] .mobile-nav .nav-btn.active {
+border-radius: 16px;
 }
 body[data-theme="amoled"] .surface,
 body[data-theme="amoled"] .kpi-card,
