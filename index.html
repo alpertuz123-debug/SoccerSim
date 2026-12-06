@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v187 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v194 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -82,6 +82,23 @@ border-right-color: rgba(18, 26, 38, 0.16);
 border-bottom-color: rgba(18, 26, 38, 0.16);
 box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.30);
 color: #141d29;
+}
+body[data-theme="light"] .player-list-row.selected {
+background: rgba(23, 107, 90, 0.24) !important;
+border-top-color: var(--accent) !important;
+border-right-color: var(--accent) !important;
+border-bottom-color: var(--accent) !important;
+box-shadow: inset 0 0 0 1.5px var(--accent) !important;
+}
+body[data-theme="light"] .bench-chip.selected {
+background: rgba(23, 107, 90, 0.24) !important;
+border-color: var(--accent) !important;
+box-shadow: inset 0 0 0 1.5px var(--accent) !important;
+}
+body[data-theme="light"] .xi-role-row {
+background: #bec7d3 !important;
+border-color: rgba(18, 26, 38, 0.17) !important;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
 }
 body[data-theme="light"] .stamina-mini {
 background: rgba(18, 26, 38, 0.18);
@@ -163,8 +180,8 @@ color: #141d29 !important;
 }
 body[data-theme="light"] .tab-scene-banner svg.scene-art,
 body[data-theme="light"] .theme-room-banner svg.room-bg {
-opacity: 0.15 !important;
-filter: grayscale(0.55) contrast(0.85) brightness(0.75);
+opacity: 0.44 !important;
+filter: saturate(0.72) contrast(1.08) brightness(0.84);
 }
 body[data-theme="light"] .scene-stadium-bg  { background: linear-gradient(135deg, #9fb0ae 0%, #aeb8c4 58%, #a1aec0 100%) !important; }
 body[data-theme="light"] .scene-tactics-bg  { background: linear-gradient(135deg, #9db1ab 0%, #adb7c3 58%, #9db0aa 100%) !important; }
@@ -296,6 +313,61 @@ body[data-theme="light"] .st-av-neg { color: #8c262d; }
 body[data-theme="light"] .obj-badge.obj-track { background: rgba(23, 107, 90, 0.16); color: #104e42; }
 body[data-theme="light"] .obj-badge.obj-risk { background: rgba(150, 50, 58, 0.15); color: #752027; }
 body[data-theme="light"] .derby-badge { background: linear-gradient(135deg, #96323a, #945d1a); color: #edf1f6; }
+/* v188 Complete Sis Grisi Cleanup: Manager W/D/L, Bright Inline Colors & Stray White Text */
+body[data-theme="light"] .wdl-card,
+body[data-theme="light"] .award-card {
+background: #a8b2bf;
+border-color: rgba(18, 26, 38, 0.16);
+color: #141d29;
+}
+body[data-theme="light"] .wdl-bar,
+body[data-theme="light"] .trust-bar-wrap {
+background: rgba(18, 26, 38, 0.16);
+}
+body[data-theme="light"] .wdl-seg-w { background: #216855 !important; }
+body[data-theme="light"] .wdl-seg-d { background: #94601e !important; }
+body[data-theme="light"] .wdl-seg-l { background: #94343b !important; }
+body[data-theme="light"] .btn-danger {
+background: rgba(148, 52, 59, 0.16);
+color: #821f27;
+border: 1px solid rgba(148, 52, 59, 0.25);
+}
+body[data-theme="light"] .delta-up,
+body[data-theme="light"] [style*="color:#10b981"],
+body[data-theme="light"] [style*="color: #10b981"] {
+color: #115c4c !important;
+}
+body[data-theme="light"] [style*="color:#f59e0b"],
+body[data-theme="light"] [style*="color: #f59e0b"] {
+color: #7d4a11 !important;
+}
+body[data-theme="light"] .delta-dn,
+body[data-theme="light"] .like-btn.liked,
+body[data-theme="light"] [style*="color:#ef4444"],
+body[data-theme="light"] [style*="color: #ef4444"] {
+color: #8a252c !important;
+}
+body[data-theme="light"] [style*="color:#c084fc"],
+body[data-theme="light"] [style*="color:#a855f7"] {
+color: #4f2f85 !important;
+}
+body[data-theme="light"] .rank-euro { background: rgba(39, 84, 138, 0.16); color: #1b4270; }
+body[data-theme="light"] .rank-euro-po { background: #9c5b24 !important; color: #edf1f6 !important; }
+body[data-theme="light"] .rank-euro-out { background: #94343b !important; color: #edf1f6 !important; }
+/* Eliminate ALL stray white text on Sis Grisi surfaces (preserving crests, pitch, 2D stage, primary buttons & rank pills) */
+body[data-theme="light"] [style*="color:#ffffff"]:not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.btn-primary):not(.rank-dot):not(.toast):not(.derby-badge):not(.v158-fdot):not(.form-pill),
+body[data-theme="light"] [style*="color: #ffffff"]:not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.btn-primary):not(.rank-dot):not(.toast):not(.derby-badge):not(.v158-fdot):not(.form-pill),
+body[data-theme="light"] [style*="color:#fff;"]:not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.btn-primary):not(.rank-dot):not(.toast):not(.derby-badge):not(.v158-fdot):not(.form-pill),
+body[data-theme="light"] [style*="color:#f8fafc"]:not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.btn-primary):not(.rank-dot):not(.toast):not(.derby-badge):not(.v158-fdot):not(.form-pill):not(#v103OvPoss):not(#v101OvShot) {
+color: #141d29 !important;
+}
+/* Keep pitch & 2D broadcast stage HUD legible in white */
+body[data-theme="light"] #live2dStage [style*="color:#fff"],
+body[data-theme="light"] #live2dStage [style*="color:#f8fafc"],
+body[data-theme="light"] #live2dStage [style*="color:#ffffff"],
+body[data-theme="light"] .pitch-2d .player-name-tag {
+color: #edf1f6 !important;
+}
 body[data-theme="light"] [style*="color:#fbbf24"]:not(#v101OvCor),
 body[data-theme="light"] [style*="color:#fcd34d"],
 body[data-theme="light"] [style*="color:#fde68a"] {
@@ -438,9 +510,9 @@ background: #08101a;
 border-color: rgba(255, 255, 255, 0.18);
 }
 body[data-theme="glass"] .mobile-nav {
-background: #0b1623;
-border: 1px solid rgba(255, 255, 255, 0.20);
-box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56);
+background: #0a131c;
+border: 1px solid var(--border);
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
 }
 body[data-theme="glass"] .modal-box {
 background: rgba(10, 18, 28, 0.94);
@@ -1004,10 +1076,221 @@ background: #0a1c13;
 border-color: rgba(74, 222, 128, 0.24);
 }
 body[data-theme="glass"] .live-dock-pill {
-background: #0b1623;
-border-color: rgba(255, 255, 255, 0.20);
+background: #0a131c;
+border: 1px solid var(--border);
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
 }
 body[data-theme="amoled"] .live-dock-pill {
+background: #0b0e14;
+border-color: rgba(203, 213, 225, 0.15);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.94);
+}
+
+
+/* v190 Theme-Adaptive Weekly Calendar Strip */
+.fm-day-cell {
+text-align: center;
+padding: 5px 2px;
+border-radius: 9px;
+background: var(--elevated);
+border: 1px solid var(--border);
+color: var(--text);
+}
+.fm-day-cell.fm-day-past {
+opacity: 0.55;
+color: var(--muted);
+}
+.fm-day-cell.fm-day-today {
+background: var(--accent-soft);
+border-color: var(--accent);
+color: var(--accent-text);
+}
+.fm-day-cell.fm-day-match {
+background: var(--amber-soft);
+border-color: rgba(245, 158, 11, 0.36);
+color: var(--text);
+}
+.fm-day-sub {
+font-size: 8.5px;
+font-weight: 800;
+margin-top: 1px;
+color: var(--muted);
+}
+.fm-day-today .fm-day-sub { color: var(--accent-text); }
+.fm-day-match .fm-day-sub { color: #fbbf24; }
+body[data-theme="light"] .fm-day-cell {
+background: #a8b2bf;
+border-color: rgba(18, 26, 38, 0.14);
+color: #141d29;
+}
+body[data-theme="light"] .fm-day-cell.fm-day-today {
+background: var(--accent-soft);
+border-color: var(--accent);
+color: var(--accent-text);
+}
+body[data-theme="light"] .fm-day-cell.fm-day-match {
+background: rgba(146, 84, 14, 0.17);
+border-color: rgba(146, 84, 14, 0.38);
+color: #141d29;
+}
+body[data-theme="light"] .fm-day-match .fm-day-sub { color: #783f0a; }
+body[data-theme="amoled"] .fm-day-cell {
+background: #0d1118;
+border-color: rgba(203, 213, 225, 0.09);
+}
+body[data-theme="amoled"] .fm-day-cell.fm-day-today {
+background: var(--accent-soft);
+border-color: var(--accent);
+}
+
+
+/* v194 Modern Minimal Team Selection Screen */
+.setup-step-hdr {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 10px;
+}
+.setup-step-tag {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 11px;
+font-weight: 800;
+color: var(--text);
+letter-spacing: 0.01em;
+}
+.setup-step-num {
+width: 20px;
+height: 20px;
+border-radius: 7px;
+background: var(--accent-soft);
+color: var(--accent-text);
+font-size: 10.5px;
+font-weight: 900;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+.setup-league-strip {
+display: flex;
+gap: 6px;
+overflow-x: auto;
+padding: 2px 0 6px;
+-webkit-overflow-scrolling: touch;
+flex-wrap: nowrap !important;
+}
+.setup-league-strip .league-pill-btn {
+flex: 0 0 auto;
+white-space: nowrap;
+border-radius: 999px;
+padding: 6px 12px;
+font-size: 11px;
+font-weight: 700;
+}
+.setup-club-grid-v194 {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 8px;
+}
+@media (min-width: 720px) {
+.setup-club-grid-v194 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.club-pick-card-v194 {
+position: relative;
+display: flex;
+align-items: center;
+gap: 9px;
+padding: 10px 10px;
+border-radius: 13px;
+background: var(--surface);
+border: 1px solid var(--border);
+border-left-width: 3.5px;
+text-align: left;
+color: var(--text);
+transition: transform 120ms ease, border-color 140ms ease, background-color 140ms ease;
+contain: layout style paint;
+}
+.club-pick-card-v194:active { transform: scale(0.985); }
+.club-pick-card-v194.selected {
+background: var(--accent-soft);
+border-top-color: var(--accent);
+border-right-color: var(--accent);
+border-bottom-color: var(--accent);
+box-shadow: inset 0 0 0 1px var(--accent);
+}
+.club-pick-ovr {
+display: inline-block;
+padding: 1px 6px;
+border-radius: 6px;
+background: var(--elevated);
+border: 1px solid var(--border);
+font-size: 10px;
+font-weight: 800;
+color: var(--accent-text);
+font-variant-numeric: tabular-nums;
+}
+.club-pick-check {
+position: absolute;
+top: 6px;
+right: 7px;
+width: 17px;
+height: 17px;
+border-radius: 999px;
+background: var(--accent);
+color: var(--accent-fg);
+font-size: 10px;
+font-weight: 900;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+.setup-start-dock {
+position: fixed;
+bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+left: 50%;
+transform: translateX(-50%);
+width: calc(100% - 24px);
+max-width: 520px;
+z-index: 35;
+background: var(--surface);
+border: 1px solid var(--border-strong);
+border-radius: 20px;
+padding: 9px 11px;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+body[data-theme="light"] .club-pick-card-v194 {
+background: #b6bfcb;
+border-top-color: rgba(18, 26, 38, 0.16);
+border-right-color: rgba(18, 26, 38, 0.16);
+border-bottom-color: rgba(18, 26, 38, 0.16);
+box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+body[data-theme="light"] .club-pick-card-v194.selected {
+background: rgba(23, 107, 90, 0.22);
+border-top-color: var(--accent);
+border-right-color: var(--accent);
+border-bottom-color: var(--accent);
+}
+body[data-theme="light"] .setup-start-dock {
+background: #b6bfcb;
+border-color: rgba(18, 26, 38, 0.22);
+box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+body[data-theme="stadium"] .setup-start-dock { background: #0a1c13; border-color: rgba(74, 222, 128, 0.24); }
+body[data-theme="glass"] .setup-start-dock { background: #0a131c; border-color: var(--border); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52); }
+body[data-theme="amoled"] .club-pick-card-v194 {
+background: #080a0e;
+border-top-color: rgba(203, 213, 225, 0.09);
+border-right-color: rgba(203, 213, 225, 0.09);
+border-bottom-color: rgba(203, 213, 225, 0.09);
+}
+body[data-theme="amoled"] .setup-start-dock {
 background: #0b0e14;
 border-color: rgba(203, 213, 225, 0.15);
 box-shadow: 0 10px 28px rgba(0, 0, 0, 0.94);
@@ -1374,7 +1657,7 @@ background: var(--surface); border: 1px solid var(--border-strong); border-radiu
 padding: 7px 8px; display: flex; flex-direction: column; gap: 4px; text-align: left;
 contain: layout style paint;
 }
-.bench-chip.selected { border-color: var(--accent); background: var(--accent-soft); }
+.bench-chip.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .pitch-player.sent-off { opacity: 0.38; pointer-events: none; filter: grayscale(0.9); }
 .home-hub-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; }
 .home-hub-card {
@@ -1959,90 +2242,107 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 </div>
 </div>
 <!-- SCREEN 1: NEW CAREER + 2D MANAGER CREATOR -->
-<div id="setupScreen" class="hidden" style="padding: 18px 14px 40px;">
+<div id="setupScreen" class="hidden" style="padding: 16px 14px 104px;">
 <div class="setup-wrap stack-lg">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-<button id="setupBackToMenuBtn" type="button" class="btn btn-ghost">← Ana Menü</button>
-<span class="btn-soft" style="padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">YENİ KARİYER</span>
+  <!-- Top Bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+    <button id="setupBackToMenuBtn" type="button" class="btn btn-ghost" style="border-radius:12px;padding:7px 12px;">← Ana Menü</button>
+    <span class="btn-soft" style="padding:4px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:0.04em;">YENİ KARİYER · 17 LİG</span>
+  </div>
+
+  <!-- Step 1: Compact Manager Studio -->
+  <div class="surface" style="padding:14px;">
+    <div class="setup-step-hdr">
+      <div class="setup-step-tag"><span class="setup-step-num">1</span><span>Teknik Direktör</span></div>
+      <span style="font-size:10.5px;color:var(--muted);font-weight:600;">Profil &amp; Görünüm</span>
+    </div>
+    <div class="manager-builder-grid">
+      <div id="setupAvatarPreview" class="avatar-stage"></div>
+      <div class="stack-sm">
+        <div>
+          <label for="managerNameInput" style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Menajer Adı</label>
+          <input id="managerNameInput" type="text" value="Alper Hoca" placeholder="Adını yaz...">
+        </div>
+        <div class="builder-fields">
+          <div>
+            <label for="avSkin">Ten</label>
+            <select id="avSkin">
+              <option value="#f3c6a5">Açık</option>
+              <option value="#dfa67b" selected>Buğday</option>
+              <option value="#b87c52">Esmer</option>
+              <option value="#7c4f31">Koyu</option>
+            </select>
+          </div>
+          <div>
+            <label for="avHairStyle">Saç</label>
+            <select id="avHairStyle">
+              <option value="short" selected>Kısa Klasik</option>
+              <option value="messy">Dağınık</option>
+              <option value="fade">Yanlar Kısa</option>
+              <option value="bald">Kel</option>
+            </select>
+          </div>
+          <div>
+            <label for="avHairColor">Renk</label>
+            <select id="avHairColor">
+              <option value="#171717" selected>Siyah</option>
+              <option value="#4a3121">Kahverengi</option>
+              <option value="#b58938">Sarı</option>
+              <option value="#94a3b8">Kır / Gri</option>
+            </select>
+          </div>
+          <div>
+            <label for="avBeard">Sakal</label>
+            <select id="avBeard">
+              <option value="none">Yok</option>
+              <option value="stubble" selected>Kirli Sakal</option>
+              <option value="goatee">Top Sakal</option>
+              <option value="full">Tam Sakal</option>
+            </select>
+          </div>
+          <div>
+            <label for="avOutfit">Kıyafet</label>
+            <select id="avOutfit">
+              <option value="suit" selected>Takım Elbise</option>
+              <option value="tracksuit">Eşofman Ceketi</option>
+              <option value="turtleneck">Boğazlı Kazak</option>
+              <option value="shirt">Gömlek</option>
+            </select>
+          </div>
+          <div>
+            <label for="avGlasses">Gözlük</label>
+            <select id="avGlasses">
+              <option value="no" selected>Yok</option>
+              <option value="yes">Var</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Modern Club Picker -->
+  <div class="surface stack-sm" style="padding:14px;">
+    <div class="setup-step-hdr" style="margin-bottom:4px;">
+      <div class="setup-step-tag"><span class="setup-step-num">2</span><span>Kulüp Seç</span></div>
+      <span id="setupLeagueTitleLabel" style="font-size:11px;font-weight:700;color:var(--muted);">Süper Lig · 18 Takım</span>
+    </div>
+    <div id="setupLeaguePills" class="setup-league-strip"></div>
+    <input id="setupClubSearchInput" type="text" placeholder="🔍 Kulüp ara (örn. Galatasaray, Benfica, Arsenal)..." style="font-size:12px;padding:8px 11px;">
+    <div id="clubSelectGrid" class="setup-club-grid-v194"></div>
+  </div>
 </div>
-<div class="surface" style="padding:16px;">
-<div style="font-size:12px;font-weight:700;margin-bottom:12px;">Teknik Direktör Oluştur (2D)</div>
-<div class="manager-builder-grid">
-<div id="setupAvatarPreview" class="avatar-stage"></div>
-<div class="stack-sm">
-<div>
-<label for="managerNameInput" style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em;">Teknik Direktör Adı</label>
-<input id="managerNameInput" type="text" value="Alper Hoca" placeholder="Adını yaz...">
-</div>
-<div class="builder-fields">
-<div>
-<label for="avSkin">Ten Rengi</label>
-<select id="avSkin">
-<option value="#f3c6a5">Açık</option>
-<option value="#dfa67b" selected>Buğday</option>
-<option value="#b87c52">Esmer</option>
-<option value="#7c4f31">Koyu</option>
-</select>
-</div>
-<div>
-<label for="avHairStyle">Saç Stili</label>
-<select id="avHairStyle">
-<option value="short" selected>Kısa Klasik</option>
-<option value="messy">Dağınık</option>
-<option value="fade">Yanlar Kısa</option>
-<option value="bald">Kel</option>
-</select>
-</div>
-<div>
-<label for="avHairColor">Saç Rengi</label>
-<select id="avHairColor">
-<option value="#171717" selected>Siyah</option>
-<option value="#4a3121">Kahverengi</option>
-<option value="#b58938">Sarı</option>
-<option value="#94a3b8">Kır / Gri</option>
-</select>
-</div>
-<div>
-<label for="avBeard">Sakal</label>
-<select id="avBeard">
-<option value="none">Yok</option>
-<option value="stubble" selected>Kirli Sakal</option>
-<option value="goatee">Top Sakal</option>
-<option value="full">Tam Sakal</option>
-</select>
-</div>
-<div>
-<label for="avOutfit">Üst Baş / Kıyafet</label>
-<select id="avOutfit">
-<option value="suit" selected>Takım Elbise</option>
-<option value="tracksuit">Eşofman Ceketi</option>
-<option value="turtleneck">Boğazlı Kazak</option>
-<option value="shirt">Gömlek</option>
-</select>
-</div>
-<div>
-<label for="avGlasses">Gözlük</label>
-<select id="avGlasses">
-<option value="no" selected>Yok</option>
-<option value="yes">Var</option>
-</select>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="stack-sm">
-<div style="font-size:12px;font-weight:700;color:var(--muted);">Lig Seç (7 Oynanabilir Lig · 134 Kulüp)</div>
-<div id="setupLeaguePills" class="league-pills"></div>
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span id="setupLeagueTitleLabel" style="font-size:12px;font-weight:600;color:var(--muted);">Süper Lig Takımını Seç (18 Takım)</span>
-<span id="selectedClubLabel" style="font-size:12px;font-weight:700;color:var(--accent-text);">Galatasaray</span>
-</div>
-<div id="clubSelectGrid" class="club-select-grid"></div>
-</div>
-<div style="text-align:center;padding-top:4px;">
-<button id="startCareerBtn" type="button" class="btn btn-primary" style="padding:12px 28px;font-size:13px;">Kariyere Başla →</button>
-</div>
+
+<!-- Floating Start Career Dock -->
+<div class="setup-start-dock">
+  <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+    <div id="setupDockCrest" class="club-crest" style="width:36px;height:36px;border-radius:10px;font-size:11px;">GS</div>
+    <div style="min-width:0;">
+      <div id="selectedClubLabel" style="font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Galatasaray</div>
+      <div id="setupDockMeta" style="font-size:10.5px;color:var(--muted);font-weight:600;">GÜÇ 84 · €25.0M</div>
+    </div>
+  </div>
+  <button id="startCareerBtn" type="button" class="btn btn-primary" style="padding:10px 18px;font-size:12.5px;font-weight:800;border-radius:13px;flex-shrink:0;">Başla →</button>
 </div>
 </div>
 <!-- MAIN GAME SHELL -->
@@ -2165,9 +2465,9 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
     <div style="display:flex;align-items:center;gap:6px;min-width:0;">
       <span style="font-size:13px;">📅</span>
-      <strong id="fmStripDateLabel" style="font-size:12px;color:#f8fafc;">8 Ağu 2026 · Cumartesi</strong>
+      <strong id="fmStripDateLabel" style="font-size:12px;color:var(--text);">8 Ağu 2026 · Cumartesi</strong>
     </div>
-    <span id="fmStripCountdown" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">Maça 6 gün</span>
+    <span id="fmStripCountdown" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);border:1px solid var(--border-strong);">Maça 6 gün</span>
   </div>
   <div id="fmStripDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;"></div>
 </div>
@@ -2289,7 +2589,7 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   </div>
 </div>
 <div class="v152-tac-bar">
-  <button type="button" data-v152-tac-tab="squad" style="padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.22);color:#6ee7b7;cursor:pointer;">⚽ Kadro</button>
+  <button type="button" data-v152-tac-tab="squad" style="padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-text);cursor:pointer;">⚽ Kadro</button>
   <button type="button" data-v152-tac-tab="plan" style="padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;">🎛️ Oyun Planı</button>
   <button type="button" data-v152-tac-tab="train" style="padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;">🏋️ Antrenman</button>
 </div>
@@ -2344,7 +2644,7 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   <div class="surface stack-sm" style="padding:12px;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
       <div style="font-size:11.5px;font-weight:800;color:var(--text);">Oyun Stili (FM Presets)</div>
-      <span id="v154ActiveStyleBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.35);">Özel / Dengeli</span>
+      <span id="v154ActiveStyleBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);border:1px solid var(--accent);">Özel / Dengeli</span>
     </div>
     <div id="v154StyleGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;"></div>
     <div id="v154StyleEffectBox" style="font-size:11px;line-height:1.45;color:var(--muted);background:var(--elevated);border:1px solid var(--border);border-radius:9px;padding:8px 10px;"></div>
@@ -6366,25 +6666,53 @@ const leagueClubs = WORLD_CLUBS.filter(c => c.leagueId === setupSelectedLeague);
 if (!leagueClubs.some(c => c.id === setupSelectedClub) && leagueClubs.length) setupSelectedClub = leagueClubs[0].id;
 const lm = getLeagueMeta(setupSelectedLeague);
 const titleLbl = document.getElementById('setupLeagueTitleLabel');
-if (titleLbl) titleLbl.textContent = `${lm.name} Takımını Seç (${leagueClubs.length} Takım)`;
+if (titleLbl) titleLbl.textContent = `${lm.name} · ${leagueClubs.length} Takım`;
 const selClub = WORLD_CLUBS.find(x => x.id === setupSelectedClub);
 document.getElementById('selectedClubLabel').textContent = selClub ? selClub.name : '';
+const dockCrest = document.getElementById('setupDockCrest');
+const dockMeta = document.getElementById('setupDockMeta');
+if (dockCrest && selClub) {
+  dockCrest.textContent = selClub.short;
+  dockCrest.style.background = selClub.bg;
+  dockCrest.style.color = selClub.fg;
+}
+if (dockMeta && selClub) {
+  dockMeta.textContent = `GÜÇ ${selClub.ovr} · ${fmtMoney(selClub.budget)}`;
+}
 updateSetupAvatarPreview();
+const searchEl = document.getElementById('setupClubSearchInput');
+if (searchEl && !searchEl._v194Bound) {
+  searchEl._v194Bound = true;
+  searchEl.addEventListener('input', () => renderSetup());
+}
+const q = (searchEl && searchEl.value || '').trim().toLowerCase();
+const displayClubs = q
+  ? WORLD_CLUBS.filter(c => c.name.toLowerCase().includes(q) || c.short.toLowerCase().includes(q)).slice(0, 30)
+  : leagueClubs;
 const grid = document.getElementById('clubSelectGrid');
-grid.innerHTML = leagueClubs.map(c => `
-<button type="button" data-pick-club="${c.id}" class="club-pick-card ${setupSelectedClub === c.id ? 'selected' : ''}">
-<div class="club-crest" style="background:${c.bg};color:${c.fg};">${c.short}</div>
-<div style="min-width:0;flex:1;">
-<div class="truncate" style="font-size:13px;font-weight:700;">${c.name}</div>
-<div style="font-size:11px;color:var(--muted);">Güç ${c.ovr} · ${fmtMoney(c.budget)}</div>
-</div>
-</button>
-`).join('');
+grid.innerHTML = displayClubs.length === 0
+  ? '<div style="grid-column:1 / -1;text-align:center;padding:18px;font-size:12px;color:var(--muted);">Aramana uygun kulüp bulunamadı.</div>'
+  : displayClubs.map(c => {
+      const isSel = setupSelectedClub === c.id;
+      return `<button type="button" data-pick-club="${c.id}" class="club-pick-card-v194 ${isSel ? 'selected' : ''}" style="border-left-color:${c.bg};">
+        <div class="club-crest" style="width:34px;height:34px;border-radius:10px;font-size:10.5px;background:${c.bg};color:${c.fg};">${c.short}</div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:12.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:${isSel ? '18px' : '0'};">${c.name}</div>
+          <div style="display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap;">
+            <span class="club-pick-ovr">${c.ovr}</span>
+            <span style="font-size:10.5px;color:var(--muted);font-weight:600;">${fmtMoney(c.budget)}</span>
+          </div>
+        </div>
+        ${isSel ? '<span class="club-pick-check">✓</span>' : ''}
+      </button>`;
+    }).join('');
 grid.querySelectorAll('[data-pick-club]').forEach(btn => {
-btn.addEventListener('click', () => {
-setupSelectedClub = btn.dataset.pickClub;
-renderSetup();
-});
+  btn.addEventListener('click', () => {
+    setupSelectedClub = btn.dataset.pickClub;
+    const picked = WORLD_CLUBS.find(x => x.id === setupSelectedClub);
+    if (picked && picked.leagueId) setupSelectedLeague = picked.leagueId;
+    renderSetup();
+  });
 });
 }
 function renderHeader() {
@@ -6774,15 +7102,15 @@ function renderXiRolesCard() {
     const fitSub = isNat
       ? `<span style="color:var(--accent-text);">★ Doğal Rol</span>`
       : `<span style="color:var(--muted);">Doğal: ${nat.name}</span>`;
-    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:9px;background:var(--elevated);border:1px solid var(--border);">
-      <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
-        <span class="pos-pill pos-${p.pos}" style="width:28px;font-size:9px;padding:2px 0;flex-shrink:0;">${p.pos}</span>
+    return `<div class="xi-role-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:var(--surface);border:1px solid var(--border-strong);">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+        <span class="pos-pill pos-${p.pos}" style="width:30px;font-size:9.5px;padding:3px 0;flex-shrink:0;">${p.pos}</span>
         <div style="min-width:0;flex:1;">
-          <div style="font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
-          <div style="font-size:9.5px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${fitSub}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+          <div style="font-size:10px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${fitSub}</div>
         </div>
       </div>
-      <select data-xi-role-pid="${p.id}" style="width:auto;min-width:142px;max-width:166px;font-size:10.5px;font-weight:700;padding:5px 7px;flex-shrink:0;">${opts}</select>
+      <select data-xi-role-pid="${p.id}" style="width:auto;min-width:144px;max-width:170px;font-size:11px;font-weight:700;padding:6px 8px;flex-shrink:0;">${opts}</select>
     </div>`;
   }).join('');
   box.querySelectorAll('[data-xi-role-pid]').forEach(sel => {
@@ -6913,13 +7241,13 @@ function renderTacticalStylePicker(club) {
     const pTxt = cur.possBias > 0 ? `Topa Sahip Olma +${cur.possBias}%` : (cur.possBias < 0 ? `Topa Sahip Olma ${cur.possBias}%` : 'Dengeli Top');
     const aTxt = cur.attMod > 0 ? `Hücum +${cur.attMod.toFixed(1)}` : (cur.attMod < 0 ? `Hücum ${cur.attMod.toFixed(1)}` : 'Dengeli Hücum');
     const dTxt = cur.defMod > 0 ? `Savunma +${cur.defMod.toFixed(1)}` : (cur.defMod < 0 ? `Savunma ${cur.defMod.toFixed(1)}` : 'Dengeli Savunma');
-    box.innerHTML = `<strong style="color:#f8fafc;">${cur.name}:</strong> ${cur.desc}<div style="margin-top:5px;font-size:10.5px;font-weight:700;color:#6ee7b7;">${pTxt} · ${aTxt} · ${dTxt}</div>`;
+    box.innerHTML = `<strong style="color:var(--text);">${cur.name}:</strong> <span style="color:var(--text);opacity:0.88;">${cur.desc}</span><div style="margin-top:5px;font-size:10.5px;font-weight:800;color:var(--accent-text);">${pTxt} · ${aTxt} · ${dTxt}</div>`;
   }
   grid.innerHTML = Object.entries(TACTICAL_STYLES).map(([k, st]) => {
     const on = k === activeKey;
-    return `<button type="button" data-tac-style="${k}" style="text-align:left;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid ${on ? 'rgba(16,185,129,0.55)' : 'var(--border)'};background:${on ? 'rgba(16,185,129,0.16)' : 'rgba(15,23,42,0.55)'};color:${on ? '#ecfdf5' : '#e2e8f0'};">
+    return `<button type="button" data-tac-style="${k}" style="text-align:left;padding:8px 9px;border-radius:10px;cursor:pointer;border:1px solid ${on ? 'var(--accent)' : 'var(--border)'};background:${on ? 'var(--accent-soft)' : 'var(--elevated)'};color:${on ? 'var(--accent-text)' : 'var(--text)'};">
       <div style="font-size:11.5px;font-weight:800;line-height:1.2;">${st.name}</div>
-      <div style="font-size:10px;color:${on ? '#a7f3d0' : '#94a3b8'};margin-top:2px;line-height:1.25;">${st.short}</div>
+      <div style="font-size:10px;color:${on ? 'var(--text)' : 'var(--muted)'};opacity:${on ? '0.86' : '1'};margin-top:2px;line-height:1.25;">${st.short}</div>
     </button>`;
   }).join('');
   grid.querySelectorAll('[data-tac-style]').forEach(btn => {
@@ -7699,17 +8027,11 @@ function renderFmWeekStripHtml(containerId, matchDate, dayOffset) {
     const isToday = off === dayOffset;
     const isPast = off < dayOffset;
     const isMatch = off === 0;
-    const bg = isToday
-      ? 'rgba(16,185,129,0.24)'
-      : (isMatch ? 'rgba(245,158,11,0.16)' : (isPast ? 'rgba(15,23,42,0.35)' : 'rgba(15,23,42,0.65)'));
-    const brd = isToday
-      ? 'rgba(16,185,129,0.65)'
-      : (isMatch ? 'rgba(245,158,11,0.45)' : 'var(--border)');
-    const col = isToday ? '#ecfdf5' : (isPast ? '#64748b' : '#cbd5e1');
-    cells.push(`<div style="text-align:center;padding:5px 2px;border-radius:8px;background:${bg};border:1px solid ${brd};color:${col};transition:all 0.25s ease;">
+    const cls = isToday ? 'fm-day-cell fm-day-today' : (isMatch ? 'fm-day-cell fm-day-match' : (isPast ? 'fm-day-cell fm-day-past' : 'fm-day-cell'));
+    cells.push(`<div class="${cls}">
       <div style="font-size:9px;font-weight:700;opacity:0.85;">${FM_TR_DAYS_SHORT[d.getDay()]}</div>
       <div style="font-size:12px;font-weight:800;margin-top:1px;">${d.getDate()}</div>
-      <div style="font-size:8.5px;font-weight:800;margin-top:1px;color:${isMatch ? '#fcd34d' : (isToday ? '#6ee7b7' : '#64748b')};">${isMatch ? 'MAÇ' : (isToday ? 'BUGÜN' : (isPast ? '✓' : '·'))}</div>
+      <div class="fm-day-sub">${isMatch ? 'MAÇ' : (isToday ? 'BUGÜN' : (isPast ? '✓' : '·'))}</div>
     </div>`);
   }
   el.innerHTML = cells.join('');
@@ -7730,14 +8052,14 @@ function refreshFmCalendarStrip() {
   if (cd) {
     if (game.isUnemployed) {
       cd.textContent = `💼 Boşta · H${Math.min(getTotalWeeks(), game.week + 1)}`;
-      cd.style.background = 'rgba(245,158,11,0.18)';
-      cd.style.color = '#fbbf24';
-      cd.style.borderColor = 'rgba(245,158,11,0.45)';
+      cd.style.background = 'var(--amber-soft)';
+      cd.style.color = 'var(--text)';
+      cd.style.borderColor = 'var(--border-strong)';
     } else {
       cd.textContent = daysLeft === 0 ? '⚽ MAÇ GÜNÜ' : `Maça ${daysLeft} gün`;
-      cd.style.background = daysLeft === 0 ? 'rgba(16,185,129,0.2)' : 'rgba(56,189,248,0.16)';
-      cd.style.color = daysLeft === 0 ? '#6ee7b7' : '#7dd3fc';
-      cd.style.borderColor = daysLeft === 0 ? 'rgba(16,185,129,0.45)' : 'rgba(56,189,248,0.32)';
+      cd.style.background = daysLeft === 0 ? 'var(--accent-soft)' : 'var(--elevated)';
+      cd.style.color = daysLeft === 0 ? 'var(--accent-text)' : 'var(--text)';
+      cd.style.borderColor = daysLeft === 0 ? 'var(--accent)' : 'var(--border-strong)';
     }
   }
   renderFmWeekStripHtml('fmStripDays', matchDate, game.fmDayOffset);
@@ -17982,9 +18304,9 @@ enterCareer = function(careerObj) {
           const target = btn.getAttribute('data-v152-tac-tab');
           tacTabs.forEach(b => {
             const on = b.getAttribute('data-v152-tac-tab') === target;
-            b.style.background = on ? 'rgba(16,185,129,0.22)' : 'transparent';
+            b.style.background = on ? 'var(--accent-soft)' : 'transparent';
             b.style.color = on ? 'var(--accent-text)' : 'var(--muted)';
-            b.style.borderColor = on ? 'rgba(16,185,129,0.45)' : 'transparent';
+            b.style.borderColor = on ? 'var(--accent)' : 'transparent';
           });
           ['squad', 'plan', 'train'].forEach(k => {
             const pane = document.getElementById('v152TacPane_' + k);
