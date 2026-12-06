@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v180 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v181 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -5036,6 +5036,7 @@ activeProfileCtx = { player, clubId };
 const posEl = document.getElementById('pmPosBadge');
 posEl.textContent = player.pos; posEl.className = `pos-pill pos-${player.pos}`;
 document.getElementById('pmName').textContent = player.name;
+if (typeof ensureRealisticAltPos === 'function') ensureRealisticAltPos(player);
 const altTxt = (player.altPos && player.altPos.length) ? ` · Yan: ${player.altPos.join(', ')}` : '';
 document.getElementById('pmSub').textContent = `${clubName} · ${POS_FULL_NAME[player.pos] || player.pos}${altTxt} · Yaş ${player.age}`;
 document.getElementById('pmOvr').textContent = player.ovr;
@@ -5055,21 +5056,25 @@ document.getElementById('pmAttrs').innerHTML = Object.entries(attrs).map(([k, v]
 </div>
 `).join('');
 const _rObj = getPlayerRoleObj(player);
+const _nObj = getPlayerNaturalRoleObj(player);
 const _rBadge = document.getElementById('pmRoleBadge');
 const _rDesc = document.getElementById('pmRoleDesc');
 const _rSel = document.getElementById('pmRoleSelect');
-if (_rBadge) _rBadge.textContent = _rObj.name;
-if (_rDesc) _rDesc.textContent = _rObj.desc;
+const _syncPmRoleTxt = (curR) => {
+  const isNat = curR.id === _nObj.id;
+  if (_rBadge) _rBadge.innerHTML = `${curR.name} <span style="font-size:10px;font-weight:700;color:${isNat ? 'var(--accent-text)' : 'var(--muted)'};margin-left:4px;">${isNat ? '★ Doğal' : '(Doğal: ' + _nObj.name + ')'}</span>`;
+  if (_rDesc) _rDesc.textContent = curR.desc;
+};
+_syncPmRoleTxt(_rObj);
 if (_rSel) {
   const _isMine = clubId === game.myClubId && !game.isUnemployed;
   _rSel.classList.toggle('hidden', !_isMine);
   if (_isMine) {
-    _rSel.innerHTML = getRolesForPos(player.pos).map(r => `<option value="${r.id}" ${r.id === _rObj.id ? 'selected' : ''}>${r.name}</option>`).join('');
+    _rSel.innerHTML = getRolesForPos(player.pos).map(r => `<option value="${r.id}" ${r.id === _rObj.id ? 'selected' : ''}>${r.id === _nObj.id ? '★ ' : ''}${r.name}</option>`).join('');
     _rSel.onchange = (e) => {
       player.role = e.target.value;
       const nr = getPlayerRoleObj(player);
-      if (_rBadge) _rBadge.textContent = nr.name;
-      if (_rDesc) _rDesc.textContent = nr.desc;
+      _syncPmRoleTxt(nr);
       saveActiveCareer();
       if (typeof renderXiRolesCard === 'function') renderXiRolesCard();
       showToast(`Rol güncellendi: ${nr.name}`);
@@ -6123,24 +6128,152 @@ function getRolesForPos(pos) {
   return PLAYER_ROLES_BY_POS[pos] || PLAYER_ROLES_BY_POS.OS;
 }
 
+const REAL_PLAYER_PROFILES = {
+  // Süper Lig & Turkish Stars
+  'Victor Osimhen': { role: 'complete_fwd', altPos: [] },
+  'Mauro Icardi': { role: 'poacher', altPos: [] },
+  'Barış Alper Yılmaz': { role: 'classic_winger', altPos: ['SLK', 'SNT', 'SĞB'] },
+  'Leroy Sané': { role: 'inside_forward', altPos: ['SLK', 'OOS'] },
+  'Yunus Akgün': { role: 'inside_forward', altPos: ['OOS', 'SLK'] },
+  'Lucas Torreira': { role: 'ball_winner', altPos: ['OS'] },
+  'Gabriel Sara': { role: 'playmaker', altPos: ['OOS', 'DOS'] },
+  'İlkay Gündoğan': { role: 'playmaker', altPos: ['OOS', 'DOS'] },
+  'Davinson Sánchez': { role: 'ball_playing_cb', altPos: [] },
+  'Abdülkerim Bardakcı': { role: 'ball_playing_cb', altPos: ['SLB'] },
+  'Roland Sallai': { role: 'classic_winger', altPos: ['SLK', 'SĞB'] },
+  'Uğurcan Çakır': { role: 'classic_gk', altPos: [] },
+  'Youssef En-Nesyri': { role: 'target_man', altPos: [] },
+  'Edin Džeko': { role: 'target_man', altPos: [] },
+  'Anderson Talisca': { role: 'shadow_striker', altPos: ['SNT', 'SĞK'] },
+  'Sebastian Szymański': { role: 'shadow_striker', altPos: ['OS', 'SĞK'] },
+  'Fred': { role: 'box_to_box', altPos: ['DOS'] },
+  'Sofyan Amrabat': { role: 'anchor', altPos: ['OS', 'STP'] },
+  'İrfan Can Kahveci': { role: 'wide_playmaker', altPos: ['OOS', 'OS'] },
+  'Oğuz Aydın': { role: 'inside_forward', altPos: ['SĞK', 'SLK'] },
+  'Milan Škriniar': { role: 'stopper_cb', altPos: [] },
+  'Dominik Livaković': { role: 'classic_gk', altPos: [] },
+  'Rafa Silva': { role: 'shadow_striker', altPos: ['SLK', 'SĞK'] },
+  'Gedson Fernandes': { role: 'box_to_box', altPos: ['DOS', 'OOS'] },
+  'Orkun Kökçü': { role: 'playmaker', altPos: ['DOS', 'OOS'] },
+  'Milot Rashica': { role: 'classic_winger', altPos: ['SLK', 'SĞB'] },
+  'Ciro Immobile': { role: 'poacher', altPos: [] },
+  'Mert Günok': { role: 'classic_gk', altPos: [] },
+  'Arda Güler': { role: 'adv_playmaker', altPos: ['SĞK', 'OS'] },
+  'Kenan Yıldız': { role: 'inside_forward', altPos: ['OOS', 'SNT'] },
+  'Hakan Çalhanoğlu': { role: 'deep_playmaker', altPos: ['OS', 'OOS'] },
+  'Kerem Aktürkoğlu': { role: 'inside_forward', altPos: ['OOS', 'SĞK'] },
+  'Ferdi Kadıoğlu': { role: 'wingback', altPos: ['SĞB', 'SLK', 'OS'] },
+  // World Stars
+  'Kylian Mbappé': { role: 'complete_fwd', altPos: ['SLK'] },
+  'Vinícius Júnior': { role: 'inside_forward', altPos: ['SNT'] },
+  'Jude Bellingham': { role: 'shadow_striker', altPos: ['OS'] },
+  'Federico Valverde': { role: 'box_to_box', altPos: ['SĞB', 'SĞK', 'DOS'] },
+  'Lamine Yamal': { role: 'inside_forward', altPos: ['OOS'] },
+  'Pedri': { role: 'playmaker', altPos: ['OOS', 'DOS'] },
+  'Raphinha': { role: 'inside_forward', altPos: ['SĞK', 'OOS'] },
+  'Robert Lewandowski': { role: 'poacher', altPos: [] },
+  'Erling Haaland': { role: 'poacher', altPos: [] },
+  'Rodri': { role: 'deep_playmaker', altPos: ['STP'] },
+  'Phil Foden': { role: 'adv_playmaker', altPos: ['SĞK', 'SLK'] },
+  'Mohamed Salah': { role: 'inside_forward', altPos: ['SNT'] },
+  'Virgil van Dijk': { role: 'ball_playing_cb', altPos: [] },
+  'Trent Alexander-Arnold': { role: 'inverted_fb', altPos: ['OS'] },
+  'Bukayo Saka': { role: 'inside_forward', altPos: ['SLK', 'SĞB'] },
+  'Martin Ødegaard': { role: 'adv_playmaker', altPos: ['OS'] },
+  'Declan Rice': { role: 'box_to_box', altPos: ['DOS', 'STP'] },
+  'Cole Palmer': { role: 'classic_10', altPos: ['SĞK'] },
+  'Bruno Fernandes': { role: 'classic_10', altPos: ['OS'] },
+  'Harry Kane': { role: 'complete_fwd', altPos: ['OOS'] },
+  'Jamal Musiala': { role: 'adv_playmaker', altPos: ['SLK', 'OOS'] },
+  'Florian Wirtz': { role: 'classic_10', altPos: ['SLK', 'SĞK'] },
+  'Joshua Kimmich': { role: 'deep_playmaker', altPos: ['SĞB', 'OS'] },
+  'Manuel Neuer': { role: 'sweeper_gk', altPos: [] },
+  'Alisson': { role: 'sweeper_gk', altPos: [] },
+  'Ederson': { role: 'sweeper_gk', altPos: [] },
+  'Thibaut Courtois': { role: 'classic_gk', altPos: [] },
+  'Lautaro Martínez': { role: 'complete_fwd', altPos: [] },
+  'Nicolò Barella': { role: 'box_to_box', altPos: ['DOS'] },
+  'Rafael Leão': { role: 'inside_forward', altPos: ['SNT'] },
+  'Ousmane Dembélé': { role: 'classic_winger', altPos: ['SLK', 'OOS'] },
+  'Achraf Hakimi': { role: 'wingback', altPos: ['SĞK', 'SLB'] },
+  'Vitinha': { role: 'deep_playmaker', altPos: ['OS'] },
+  'Viktor Gyökeres': { role: 'complete_fwd', altPos: ['SLK'] },
+  'Cristiano Ronaldo': { role: 'poacher', altPos: ['SLK'] },
+  'Karim Benzema': { role: 'false_nine', altPos: ['SNT'] },
+  'Neymar': { role: 'wide_playmaker', altPos: ['OOS', 'SLK'] }
+};
+
+function ensureRealisticAltPos(player) {
+  if (!player || player._v181AltChecked) return;
+  player._v181AltChecked = true;
+  const prof = REAL_PLAYER_PROFILES[player.name];
+  if (prof && Array.isArray(prof.altPos)) {
+    player.altPos = prof.altPos.filter(ap => ap !== player.pos);
+    return;
+  }
+  if (player.pos === 'KL') { player.altPos = []; return; }
+  if (Array.isArray(player.altPos) && player.altPos.length > 0) {
+    player.altPos = player.altPos.filter(ap => ap !== player.pos && ap !== 'KL');
+    return;
+  }
+  let h = 0;
+  const key = String(player.name || player.id || 'p');
+  for (let i = 0; i < key.length; i++) h = ((h * 33) + key.charCodeAt(i)) & 0x7fffffff;
+  const map = {
+    STP: [[], [], ['DOS'], ['SĞB'], ['SLB']],
+    SĞB: [['SĞK'], ['SLB'], ['STP'], []],
+    SLB: [['SLK'], ['SĞB'], ['STP'], []],
+    DOS: [['OS'], ['OS', 'STP'], ['OS'], []],
+    OS:  [['DOS'], ['OOS'], ['DOS', 'OOS'], []],
+    OOS: [['OS'], ['SĞK'], ['SLK'], ['OS', 'SNT']],
+    SĞK: [['SLK'], ['SLK', 'OOS'], ['SNT'], ['SLK']],
+    SLK: [['SĞK'], ['SĞK', 'OOS'], ['SNT'], ['SĞK']],
+    SNT: [[], ['SLK'], ['SĞK'], ['OOS'], []]
+  };
+  const opts = map[player.pos] || [[]];
+  player.altPos = opts[h % opts.length].slice();
+}
+
+function getPlayerNaturalRoleObj(player) {
+  if (!player) return PLAYER_ROLES_BY_POS.OS[0];
+  ensureRealisticAltPos(player);
+  const list = getRolesForPos(player.pos);
+  if (player.naturalRole) {
+    const found = list.find(r => r.id === player.naturalRole);
+    if (found) return found;
+  }
+  const prof = REAL_PLAYER_PROFILES[player.name];
+  if (prof && prof.role && list.some(r => r.id === prof.role)) {
+    player.naturalRole = prof.role;
+    return list.find(r => r.id === prof.role);
+  }
+  let hash = 0;
+  const key = String(player.name || player.id || 'p');
+  for (let i = 0; i < key.length; i++) hash = ((hash * 31) + key.charCodeAt(i)) & 0x7fffffff;
+  if ((player.ovr || 72) >= 81 && (player.pos === 'SĞK' || player.pos === 'SLK')) {
+    player.naturalRole = (hash % 3 === 0) ? list[1].id : list[0].id;
+  } else if ((player.ovr || 72) >= 82 && player.pos === 'SNT') {
+    player.naturalRole = (hash % 3 === 0) ? list[1].id : list[0].id;
+  } else if (player.pos === 'STP' && (player.ovr || 72) >= 80) {
+    player.naturalRole = (hash % 2 === 0) ? 'ball_playing_cb' : 'stopper_cb';
+  } else if (player.pos === 'KL' && (player.ovr || 72) >= 82 && hash % 2 === 0) {
+    player.naturalRole = 'sweeper_gk';
+  } else {
+    player.naturalRole = list[hash % list.length].id;
+  }
+  return list.find(r => r.id === player.naturalRole) || list[0];
+}
+
 function getPlayerRoleObj(player) {
   if (!player) return PLAYER_ROLES_BY_POS.OS[0];
+  const nat = getPlayerNaturalRoleObj(player);
   const list = getRolesForPos(player.pos);
   if (player.role) {
     const found = list.find(r => r.id === player.role);
     if (found) return found;
   }
-  let hash = 0;
-  const key = String(player.name || player.id || 'p');
-  for (let i = 0; i < key.length; i++) hash = ((hash * 31) + key.charCodeAt(i)) & 0x7fffffff;
-  if ((player.ovr || 72) >= 82 && (player.pos === 'SĞK' || player.pos === 'SLK')) {
-    player.role = (hash % 3 === 0) ? list[1].id : list[0].id;
-  } else if ((player.ovr || 72) >= 83 && player.pos === 'SNT') {
-    player.role = (hash % 3 === 0) ? list[1].id : list[0].id;
-  } else {
-    player.role = list[hash % list.length].id;
-  }
-  return list.find(r => r.id === player.role) || list[0];
+  player.role = nat.id;
+  return nat;
 }
 
 function renderXiRolesCard() {
@@ -6151,13 +6284,21 @@ function renderXiRolesCard() {
   const starters = getLineupPlayers(club);
   box.innerHTML = starters.map(p => {
     const cur = getPlayerRoleObj(p);
-    const opts = getRolesForPos(p.pos).map(r => `<option value="${r.id}" ${r.id === cur.id ? 'selected' : ''}>${r.name}</option>`).join('');
+    const nat = getPlayerNaturalRoleObj(p);
+    const isNat = cur.id === nat.id;
+    const opts = getRolesForPos(p.pos).map(r => `<option value="${r.id}" ${r.id === cur.id ? 'selected' : ''}>${r.id === nat.id ? '★ ' : ''}${r.name}</option>`).join('');
+    const fitSub = isNat
+      ? `<span style="color:var(--accent-text);">★ Doğal Rol</span>`
+      : `<span style="color:var(--muted);">Doğal: ${nat.name}</span>`;
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:9px;background:var(--elevated);border:1px solid var(--border);">
       <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
         <span class="pos-pill pos-${p.pos}" style="width:28px;font-size:9px;padding:2px 0;flex-shrink:0;">${p.pos}</span>
-        <span style="font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</span>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+          <div style="font-size:9.5px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${fitSub}</div>
+        </div>
       </div>
-      <select data-xi-role-pid="${p.id}" style="width:auto;min-width:136px;max-width:158px;font-size:10.5px;font-weight:700;padding:5px 7px;flex-shrink:0;">${opts}</select>
+      <select data-xi-role-pid="${p.id}" style="width:auto;min-width:142px;max-width:166px;font-size:10.5px;font-weight:700;padding:5px 7px;flex-shrink:0;">${opts}</select>
     </div>`;
   }).join('');
   box.querySelectorAll('[data-xi-role-pid]').forEach(sel => {
@@ -6167,6 +6308,7 @@ function renderXiRolesCard() {
       if (pl) {
         pl.role = e.target.value;
         saveActiveCareer();
+        renderXiRolesCard();
         const rObj = getPlayerRoleObj(pl);
         showToast(`${pl.name.split(' ').pop()}: ${rObj.name}`);
       }
@@ -11251,7 +11393,9 @@ if (club && typeof getPlayerRoleObj === 'function') {
   let rAtt = 0, rDef = 0, rPoss = 0;
   xi.forEach(p => {
     const r = getPlayerRoleObj(p);
-    rAtt += (r.att || 0); rDef += (r.def || 0); rPoss += (r.poss || 0);
+    const n = getPlayerNaturalRoleObj(p);
+    const fitMult = (r.id === n.id) ? 1.0 : 0.75;
+    rAtt += (r.att || 0) * fitMult; rDef += (r.def || 0) * fitMult; rPoss += (r.poss || 0) * fitMult;
   });
   b.att += Math.max(-0.55, Math.min(0.55, rAtt * 0.45));
   b.def += Math.max(-0.55, Math.min(0.55, rDef * 0.45));
