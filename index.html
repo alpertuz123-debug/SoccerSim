@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v176 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v177 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -45,7 +45,7 @@ body[data-theme="light"] {
 --red-soft: rgba(185, 28, 28, 0.12);
 }
 body[data-theme="light"] .app-header { background: #dfdcd4; border-bottom-color: rgba(38,34,28,0.15); }
-body[data-theme="light"] .mobile-nav { background: #dfdcd4; border-top-color: rgba(38,34,28,0.15); }
+body[data-theme="light"] .mobile-nav { background: rgba(242, 239, 232, 0.96); border: 1px solid rgba(38,34,28,0.16); box-shadow: 0 8px 24px rgba(38,34,28,0.14); }
 body[data-theme="light"] .kpi-card,
 body[data-theme="light"] .surface { box-shadow: 0 1px 2px rgba(38,34,28,0.06); }
 body[data-theme="light"] .avatar-stage,
@@ -128,10 +128,14 @@ body[data-theme="glass"] select {
 background-color: rgba(10, 19, 30, 0.88);
 border-color: rgba(255, 255, 255, 0.22);
 }
-body[data-theme="glass"] .app-header,
-body[data-theme="glass"] .mobile-nav {
+body[data-theme="glass"] .app-header {
 background: #08101a;
 border-color: rgba(255, 255, 255, 0.18);
+}
+body[data-theme="glass"] .mobile-nav {
+background: rgba(8, 16, 26, 0.92);
+border: 1px solid rgba(255, 255, 255, 0.20);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
 body[data-theme="glass"] .modal-box {
 background: rgba(10, 18, 28, 0.94);
@@ -180,9 +184,9 @@ border-bottom: 1px solid rgba(203, 213, 225, 0.08);
 box-shadow: none;
 }
 body[data-theme="amoled"] .mobile-nav {
-background: rgba(0, 0, 0, 0.97);
-border-top: 1px solid rgba(203, 213, 225, 0.08);
-box-shadow: none;
+background: rgba(8, 10, 14, 0.96);
+border: 1px solid rgba(203, 213, 225, 0.14);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92);
 }
 body[data-theme="amoled"] .nav-btn {
 color: #718096;
@@ -658,15 +662,24 @@ font-size: 12px; font-weight: 500; color: var(--muted);
 }
 .nav-btn.active { background: var(--accent-soft); color: var(--accent-text); }
 /* Main */
-.app-main { max-width: 1020px; margin: 0 auto; padding: 16px 14px 92px; }
+.app-main { max-width: 1020px; margin: 0 auto; padding: 16px 14px 108px; }
 .stack-lg > * + * { margin-top: 10px; }
 .stack-md > * + * { margin-top: 8px; }
 .stack-sm > * + * { margin-top: 6px; }
-/* Mobile Bottom Nav */
+/* Mobile Floating Bottom Dock (v177) */
 .mobile-nav {
-position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-background: var(--surface); border-top: 1px solid var(--border);
-padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+position: fixed;
+bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+left: 50%;
+transform: translateX(-50%);
+width: calc(100% - 24px);
+max-width: 440px;
+z-index: 30;
+background: var(--surface);
+border: 1px solid var(--border-strong);
+border-radius: 22px;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+padding: 6px;
 display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
 }
 /* Manager Profile Screen */
@@ -714,7 +727,8 @@ display: flex; align-items: center; justify-content: center;
 .trust-bar-fill { height: 100%; border-radius: 999px; transition: width 220ms ease;
 }
 .mobile-nav .nav-btn {
-flex-direction: column; gap: 2px; padding: 6px 4px;
+flex-direction: column; gap: 2px; padding: 7px 4px;
+border-radius: 16px;
 font-size: 10px; justify-content: center;
 }
 /* Setup Screen + Manager Creator */
@@ -5212,7 +5226,7 @@ document.getElementById('liveAwayName').textContent = away.name;
 const hc = document.getElementById('liveHomeCrest'); hc.textContent = home.short; hc.style.background = home.bg; hc.style.color = home.fg;
 const ac = document.getElementById('liveAwayCrest'); ac.textContent = away.short; ac.style.background = away.bg; ac.style.color = away.fg;
 const _hb = document.getElementById('v102HomeBox'); if (_hb) { _hb.style.borderColor = home.bg; }
-const _ab = document.getElementById('v102AwayBox'); if (_ab) { _ab.style.borderColor = away.bg; }
+const _ab = document.getElementById('v102AwayBox'); if (_ab) { _ab.style.borderColor = away.fg || away.bg; }
 document.getElementById('liveMentalitySelect').value = myClub().mentality;
 document.getElementById('liveMatchFeed').innerHTML = '';
 document.getElementById('liveFinishBtn').classList.add('hidden');
@@ -14514,17 +14528,42 @@ enterCareer = function(careerObj) {
     return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
   }
 
+  function softenScoreboardHex(hex) {
+    const rgb = parseHexRgb(hex);
+    if (!rgb) return '#94a3b8';
+    let [r, g, b] = rgb;
+    const lum = r * 0.299 + g * 0.587 + b * 0.114;
+    // Soften blinding pure whites or neon yellows so they never glare on dark/AMOLED screens
+    if (lum > 225) {
+      r = Math.round(r * 0.78 + 38);
+      g = Math.round(g * 0.78 + 42);
+      b = Math.round(b * 0.78 + 48);
+    } else if (lum < 48) {
+      // Gently lift ultra-dark blacks/navies so scoreboard border stays clearly legible
+      r = Math.round(r * 0.65 + 48);
+      g = Math.round(g * 0.65 + 54);
+      b = Math.round(b * 0.65 + 66);
+    } else if (lum > 185) {
+      // Gently mute very bright yellows/cyans by blending slightly toward cool slate
+      r = Math.round(r * 0.86 + 18);
+      g = Math.round(g * 0.86 + 20);
+      b = Math.round(b * 0.86 + 24);
+    }
+    return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+  }
+
   function resolveBroadcastColors(homeClub, awayClub) {
     const hCol = (homeClub && (homeClub.bg || homeClub.color)) || '#ef4444';
-    let aCol = (awayClub && (awayClub.bg || awayClub.color)) || '#3b82f6';
-    if (colorDist(hCol, aCol) < 115) {
-      const alt = awayClub && (awayClub.bg2 || awayClub.color2 || awayClub.awayColor);
-      const altRgb = parseHexRgb(alt);
-      const altBright = altRgb ? (altRgb[0] * 0.299 + altRgb[1] * 0.587 + altRgb[2] * 0.114) : 0;
-      if (alt && colorDist(hCol, alt) >= 125 && altBright >= 95) {
-        aCol = alt;
+    // Away team uses its secondary color (fg / bg2 / awayColor) toned softly for eye comfort
+    const awaySecRaw = awayClub && (awayClub.fg || awayClub.bg2 || awayClub.color2 || awayClub.awayColor);
+    const awayPriRaw = awayClub && (awayClub.bg || awayClub.color);
+    let aCol = awaySecRaw ? softenScoreboardHex(awaySecRaw) : softenScoreboardHex(awayPriRaw || '#3b82f6');
+    if (colorDist(hCol, aCol) < 95) {
+      const priSoft = awayPriRaw ? softenScoreboardHex(awayPriRaw) : null;
+      if (priSoft && colorDist(hCol, priSoft) >= 105) {
+        aCol = priSoft;
       } else {
-        aCol = colorDist(hCol, '#38bdf8') >= 135 ? '#38bdf8' : '#f59e0b';
+        aCol = colorDist(hCol, '#38bdf8') >= 120 ? '#5ea8d6' : '#c99738';
       }
     }
     return { hCol, aCol };
