@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v181 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v182 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -27,45 +27,96 @@
 --red: #ef4444;
 --red-soft: rgba(239, 68, 68, 0.15);
 }
-/* THEME: LIGHT (AÇIK - SICAK MAT TAŞ / KAĞIT TONU, SIFIR PARLAMA) */
+/* THEME: LIGHT (v182 ELİT & FERAH — ALABASTER / İNCİ GRİSİ, SIFIR GÖZ YORGUNLUĞU) */
 body[data-theme="light"] {
---bg: #d9d6ce;
---surface: #e6e3dc;
---elevated: #d1cdc3;
---border: rgba(38, 34, 28, 0.13);
---border-strong: rgba(38, 34, 28, 0.24);
---text: #23201c;
---muted: #5c564d;
---accent: #15803d;
---accent-fg: #f4f2ec;
---accent-text: #166534;
---accent-soft: rgba(21, 128, 61, 0.13);
---blue-soft: rgba(29, 78, 216, 0.12);
---amber-soft: rgba(180, 83, 9, 0.14);
---red-soft: rgba(185, 28, 28, 0.12);
+color-scheme: light;
+--bg: #f1f4f8;
+--surface: #ffffff;
+--elevated: #eef2f6;
+--border: rgba(15, 23, 42, 0.085);
+--border-strong: rgba(15, 23, 42, 0.15);
+--text: #0f172a;
+--muted: #64748b;
+--accent: #0f766e;
+--accent-fg: #ffffff;
+--accent-text: #0f766e;
+--accent-soft: rgba(15, 118, 110, 0.10);
+--blue-soft: rgba(37, 99, 235, 0.10);
+--amber-soft: rgba(217, 119, 6, 0.12);
+--red-soft: rgba(220, 38, 38, 0.10);
+background: #f1f4f8;
+color: #0f172a;
 }
-body[data-theme="light"] .app-header { background: #dfdcd4; border-bottom-color: rgba(38,34,28,0.15); }
-body[data-theme="light"] .mobile-nav { background: rgba(242, 239, 232, 0.96); border: 1px solid rgba(38,34,28,0.16); box-shadow: 0 8px 24px rgba(38,34,28,0.14); }
+body[data-theme="light"] .app-header {
+background: #ffffff;
+border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+body[data-theme="light"] .mobile-nav {
+background: #ffffff;
+border: 1px solid rgba(15, 23, 42, 0.11);
+box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
 body[data-theme="light"] .kpi-card,
-body[data-theme="light"] .surface { box-shadow: 0 1px 2px rgba(38,34,28,0.06); }
+body[data-theme="light"] .surface,
+body[data-theme="light"] .v158-team-box,
+body[data-theme="light"] .next-match-hdr {
+background: #ffffff;
+border-color: rgba(15, 23, 42, 0.085);
+box-shadow: 0 2px 8px rgba(15, 23, 42, 0.045);
+}
+body[data-theme="light"] .player-list-row,
+body[data-theme="light"] .v158-transfer-row,
+body[data-theme="light"] .bench-chip {
+background: #ffffff;
+border-top-color: rgba(15, 23, 42, 0.09);
+border-right-color: rgba(15, 23, 42, 0.09);
+border-bottom-color: rgba(15, 23, 42, 0.09);
+box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+body[data-theme="light"] .modal-box,
+body[data-theme="light"] .modal-sheet {
+background: #ffffff;
+border: 1px solid rgba(15, 23, 42, 0.10);
+box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+}
+body[data-theme="light"] .modal-backdrop {
+background: rgba(15, 23, 42, 0.42);
+}
+body[data-theme="light"] input[type="text"],
+body[data-theme="light"] input[type="number"],
+body[data-theme="light"] select,
+body[data-theme="light"] textarea {
+background-color: #f8fafc;
+border-color: rgba(15, 23, 42, 0.13);
+color: #0f172a;
+}
+body[data-theme="light"] .btn-ghost {
+background: #f8fafc;
+border-color: rgba(15, 23, 42, 0.12);
+color: #1e293b;
+}
 body[data-theme="light"] .avatar-stage,
 body[data-theme="light"] .mgr-avatar-frame {
-background: radial-gradient(circle at 50% 35%, #d6d2c8 0%, #bfb9ad 100%);
+background: radial-gradient(circle at 50% 35%, #eef2f6 0%, #dce3ec 100%);
 }
 body[data-theme="light"] .pitch-2d {
-background: repeating-linear-gradient(180deg, #2d6a47 0px, #2d6a47 36px, #265c3d 36px, #265c3d 72px);
-border-color: rgba(38, 34, 28, 0.22);
+background: repeating-linear-gradient(180deg, #216b46 0px, #216b46 36px, #1b5c3b 36px, #1b5c3b 72px);
+border-color: rgba(15, 23, 42, 0.14);
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 body[data-theme="light"] .match-hero {
-color: #23201c;
-border-color: rgba(38, 34, 28, 0.18);
-background:
-linear-gradient(180deg, rgba(230,227,220,0.88) 0%, rgba(224,225,216,0.84) 58%, rgba(196,214,199,0.90) 100%),
-url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260'%3E%3Crect width='600' height='260' fill='%23dcd9d0'/%3E%3Cpath d='M0 135 Q300 72 600 135 L600 260 L0 260 Z' fill='%23c6cfc6'/%3E%3Cpath d='M25 148 Q300 92 575 148 L575 260 L25 260 Z' fill='%238fb599'/%3E%3Cellipse cx='300' cy='210' rx='240' ry='55' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='2'/%3E%3Cline x1='300' y1='155' x2='300' y2='260' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='300' cy='210' r='26' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='2'/%3E%3C/svg%3E") center/cover no-repeat;
+color: #0f172a;
+border-color: rgba(15, 23, 42, 0.10);
+background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
 }
-body[data-theme="light"] .match-hero .hero-muted { color: #524d45; }
+body[data-theme="light"] .match-hero .hero-muted { color: #64748b; }
 body[data-theme="light"] .match-hero #nextHomeName,
-body[data-theme="light"] .match-hero #nextAwayName { color: #1f1d1a !important; }
+body[data-theme="light"] .match-hero #nextAwayName { color: #0f172a !important; }
+body[data-theme="light"] .toast {
+background: #0f172a;
+color: #f8fafc;
+}
 /* THEME: STADIUM GREEN (STADYUM YEŞİL) */
 body[data-theme="stadium"] {
 --bg: #07140e;
@@ -84,7 +135,7 @@ body[data-theme="stadium"] .app-header {
 background: linear-gradient(180deg, #0b1f15 0%, #0d2419 100%);
 border-bottom-color: rgba(74, 222, 128, 0.22);
 }
-body[data-theme="stadium"] .mobile-nav { background: rgba(10, 28, 19, 0.95); border-color: rgba(74, 222, 128, 0.22); }
+body[data-theme="stadium"] .mobile-nav { background: #0a1c13; border: 1px solid rgba(74, 222, 128, 0.24); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52); }
 body[data-theme="stadium"] .kpi-card { background: linear-gradient(180deg, #102a1d 0%, #0d2117 100%); }
 body[data-theme="stadium"] .pitch-2d { border-color: rgba(74, 222, 128, 0.35); }
 /* THEME: GLASS (ŞEFFAF STADYUM - MOBİL KAYDIRMADA SIFIR BOZULMA) */
@@ -133,9 +184,9 @@ background: #08101a;
 border-color: rgba(255, 255, 255, 0.18);
 }
 body[data-theme="glass"] .mobile-nav {
-background: rgba(8, 16, 26, 0.92);
+background: #0b1623;
 border: 1px solid rgba(255, 255, 255, 0.20);
-box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56);
 }
 body[data-theme="glass"] .modal-box {
 background: rgba(10, 18, 28, 0.94);
@@ -184,10 +235,10 @@ border-bottom: 1px solid rgba(203, 213, 225, 0.08);
 box-shadow: none;
 }
 body[data-theme="amoled"] .mobile-nav {
-background: rgba(8, 10, 14, 0.96);
-border: 1px solid rgba(203, 213, 225, 0.14);
+background: #0b0e14;
+border: 1px solid rgba(203, 213, 225, 0.15);
 border-radius: 22px;
-box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.94);
 }
 body[data-theme="amoled"] .nav-btn {
 color: #718096;
@@ -544,6 +595,167 @@ border-color: rgba(203, 213, 225, 0.09);
 body[data-theme="amoled"] .nm-date-pill {
 background: #0e131b;
 border-color: rgba(203, 213, 225, 0.09);
+}
+
+
+/* v182 Modern Minimal Main Menu & Floating Live Match Controls Dock */
+.menu-card-v182 {
+width: 100%;
+max-width: 420px;
+padding: 26px 20px 22px;
+border-radius: 24px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+.menu-emblem-v182 {
+width: 60px;
+height: 60px;
+border-radius: 18px;
+margin: 0 auto 12px;
+background: var(--accent-soft);
+color: var(--accent-text);
+border: 1px solid var(--border-strong);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.menu-meta-pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 4px 11px;
+border-radius: 999px;
+background: var(--elevated);
+border: 1px solid var(--border);
+color: var(--muted);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+margin-bottom: 10px;
+}
+.menu-meta-dot {
+width: 6px;
+height: 6px;
+border-radius: 999px;
+background: var(--accent);
+}
+.menu-grid-2 {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 10px;
+}
+.menu-tile-btn {
+padding: 14px 13px;
+border-radius: 16px;
+background: var(--elevated);
+border: 1px solid var(--border);
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 10px;
+text-align: left;
+color: var(--text);
+transition: transform 140ms ease, border-color 140ms ease;
+}
+.menu-tile-btn:active { transform: scale(0.98); }
+.menu-tile-ico {
+width: 34px;
+height: 34px;
+border-radius: 11px;
+background: var(--accent-soft);
+color: var(--accent-text);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.menu-continue-v182 {
+width: 100%;
+padding: 14px 15px;
+border-radius: 18px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+text-align: left;
+transition: transform 140ms ease;
+}
+.menu-continue-v182:active { transform: scale(0.99); }
+.menu-footer-row {
+width: 100%;
+padding: 12px 14px;
+border-radius: 15px;
+background: var(--elevated);
+border: 1px solid var(--border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+font-size: 12.5px;
+font-weight: 700;
+color: var(--text);
+}
+body[data-theme="light"] .menu-tile-btn,
+body[data-theme="light"] .menu-footer-row {
+background: #f8fafc;
+border-color: rgba(15, 23, 42, 0.09);
+}
+body[data-theme="amoled"] .menu-card-v182 {
+background: #080a0e;
+border-color: rgba(203, 213, 225, 0.10);
+}
+body[data-theme="amoled"] .menu-tile-btn,
+body[data-theme="amoled"] .menu-footer-row {
+background: #0d1118;
+border-color: rgba(203, 213, 225, 0.10);
+}
+
+/* Floating Live Match Controls Dock (matches .mobile-nav, 100% opaque) */
+.live-dock-outer {
+padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+background: transparent;
+border-top: none;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+flex-shrink: 0;
+}
+.live-dock-pill {
+width: 100%;
+max-width: 520px;
+background: var(--surface);
+border: 1px solid var(--border-strong);
+border-radius: 20px;
+padding: 7px 8px;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+}
+.live-dock-pill .live-controls-bar {
+gap: 6px;
+}
+.live-dock-pill .live-controls-bar .btn {
+border-radius: 13px;
+padding: 8px 10px;
+font-size: 11.5px;
+}
+body[data-theme="light"] .live-dock-pill {
+background: #ffffff;
+border-color: rgba(15, 23, 42, 0.12);
+box-shadow: 0 10px 26px rgba(15, 23, 42, 0.13);
+}
+body[data-theme="stadium"] .live-dock-pill {
+background: #0a1c13;
+border-color: rgba(74, 222, 128, 0.24);
+}
+body[data-theme="glass"] .live-dock-pill {
+background: #0b1623;
+border-color: rgba(255, 255, 255, 0.20);
+}
+body[data-theme="amoled"] .live-dock-pill {
+background: #0b0e14;
+border-color: rgba(203, 213, 225, 0.15);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.94);
 }
 
 /* ACCENT OVERRIDES */
@@ -1430,50 +1642,65 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 </div>
 <!-- SCREEN 0: MAIN MENU -->
 <div id="mainMenuScreen" class="menu-wrap">
-<div class="surface menu-card">
-<div style="text-align:center;">
-<div class="menu-logo-ring">
-<svg class="svg-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 6 3 4-1 5H10l-1-5 3-4Z"/><path d="M12 2v4"/><path d="m4.93 10.93 4.07-.93"/><path d="m19.07 10.93-4.07-.93"/><path d="m6.5 18.5 3.5-3.5"/><path d="m17.5 18.5-3.5-3.5"/></svg>
-</div>
-<div class="btn-soft" style="display:inline-flex;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;margin-bottom:6px;">2026–27 DÜNYA SÜRÜMÜ · 7 LİG · v152</div>
-<h1 style="font-size:24px;font-weight:800;margin:0 0 4px;letter-spacing:-0.02em;">Soccer Simulator</h1>
-<p style="font-size:12px;color:var(--muted);margin:0;">Kendi teknik direktörlük kariyerini kur ve yönet.</p>
-</div>
-<!-- Quick Continue Card (Shown if at least 1 career exists) -->
-<button id="menuContinueBtn" type="button" class="hidden menu-action-btn btn-primary">
-<div style="display:flex;align-items:center;gap:10px;min-width:0;">
-<div id="menuContCrest" class="club-crest" style="width:36px;height:36px;">GS</div>
-<div style="min-width:0;">
-<div style="font-size:10px;opacity:0.85;text-transform:uppercase;letter-spacing:0.05em;">Son Kariyere Devam Et</div>
-<div id="menuContTitle" class="truncate" style="font-size:14px;font-weight:800;">Galatasaray</div>
-<div id="menuContSub" class="truncate" style="font-size:11px;opacity:0.85;">Alper Hoca · Hafta 1</div>
-</div>
-</div>
-<span style="font-size:16px;">→</span>
-</button>
-<div class="stack-sm">
-<button id="menuNewCareerBtn" type="button" class="menu-action-btn elevated">
-<span style="display:flex;align-items:center;gap:10px;">
-<svg class="svg-icon" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-<span>Yeni Kariyer Aç</span>
-</span>
-<span style="color:var(--muted);font-size:11px;">Yeni Kayıt</span>
-</button>
-<button id="menuLoadCareerBtn" type="button" class="menu-action-btn elevated">
-<span style="display:flex;align-items:center;gap:10px;">
-<svg class="svg-icon" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-<span>Kariyer Yükle</span>
-</span>
-<span id="menuCareerCountBadge" class="btn-soft" style="padding:2px 8px;border-radius:999px;font-size:11px;">0 Kayıt</span>
-</button>
-<button id="menuSettingsBtn" type="button" class="menu-action-btn elevated">
-<span style="display:flex;align-items:center;gap:10px;">
-<svg class="svg-icon" style="color:var(--accent-text);" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
-<span>Ayarlar &amp; Tema</span>
-</span>
-<span id="menuThemeHint" style="color:var(--muted);font-size:11px;">Koyu</span>
-</button>
-</div>
+<div class="surface menu-card-v182">
+  <div style="text-align:center;">
+    <div class="menu-emblem-v182">
+      <svg class="svg-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 6 3 4-1 5H10l-1-5 3-4Z"/><path d="M12 2v4"/><path d="m4.93 10.93 4.07-.93"/><path d="m19.07 10.93-4.07-.93"/><path d="m6.5 18.5 3.5-3.5"/><path d="m17.5 18.5-3.5-3.5"/></svg>
+    </div>
+    <div class="menu-meta-pill"><span class="menu-meta-dot"></span><span>2026–27 · 17 LİG · 300 KULÜP</span></div>
+    <h1 style="font-size:25px;font-weight:900;margin:0 0 5px;letter-spacing:-0.03em;color:var(--text);">Soccer Simulator</h1>
+    <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.4;">Kulübünü seç, taktiğini kur ve Avrupa'nın zirvesine yürü.</p>
+  </div>
+
+  <!-- Quick Continue Card -->
+  <button id="menuContinueBtn" type="button" class="hidden menu-continue-v182 btn-primary">
+    <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+      <div id="menuContCrest" class="club-crest" style="width:40px;height:40px;border-radius:12px;font-size:12px;">GS</div>
+      <div style="min-width:0;">
+        <div style="font-size:9.5px;opacity:0.82;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">Devam Et</div>
+        <div id="menuContTitle" class="truncate" style="font-size:15px;font-weight:900;margin-top:1px;">Galatasaray</div>
+        <div id="menuContSub" class="truncate" style="font-size:11px;opacity:0.86;">Alper Hoca · Hafta 1</div>
+      </div>
+    </div>
+    <span style="font-size:17px;font-weight:800;flex-shrink:0;">→</span>
+  </button>
+
+  <!-- Modern 2-Column Action Grid -->
+  <div class="menu-grid-2">
+    <button id="menuNewCareerBtn" type="button" class="menu-tile-btn">
+      <div class="menu-tile-ico">
+        <svg class="svg-icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:800;color:var(--text);">Yeni Kariyer</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">Sıfırdan başla</div>
+      </div>
+    </button>
+    <button id="menuLoadCareerBtn" type="button" class="menu-tile-btn">
+      <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        <div class="menu-tile-ico">
+          <svg class="svg-icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <span id="menuCareerCountBadge" class="btn-soft" style="padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;">0 Kayıt</span>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:800;color:var(--text);">Kariyer Yükle</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">Kayıtlı dosyalar</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Minimal Settings & Theme Bar -->
+  <button id="menuSettingsBtn" type="button" class="menu-footer-row">
+    <span style="display:flex;align-items:center;gap:9px;">
+      <svg class="svg-icon" style="color:var(--accent-text);width:16px;height:16px;" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+      <span>Ayarlar &amp; Tema</span>
+    </span>
+    <span style="display:inline-flex;align-items:center;gap:6px;">
+      <span id="menuThemeHint" style="color:var(--muted);font-size:11px;font-weight:700;">Koyu</span>
+      <span style="color:var(--muted);font-size:13px;">›</span>
+    </span>
+  </button>
 </div>
 </div>
 <!-- SCREEN 1: NEW CAREER + 2D MANAGER CREATOR -->
@@ -2496,7 +2723,8 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 </div>
 </div>
 <div id="liveMatchFeed" class="match-feed"></div>
-<div style="background:var(--surface);border-top:1px solid var(--border);padding:10px 14px;">
+<div class="live-dock-outer">
+<div class="live-dock-pill">
 <div class="live-controls-bar">
 <button id="livePauseBtn" type="button" class="btn btn-ghost">Duraklat</button>
 <button id="liveSpeedBtn" type="button" class="btn btn-ghost">Hız: 1x</button>
@@ -2505,7 +2733,8 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 <button id="liveSkipBtn" type="button" class="btn btn-ghost">Bitir (Sim)</button>
 <button id="liveFinishBtn" type="button" class="btn btn-primary hidden">Devam Et →</button>
 </div>
-<div id="liveMotmBanner" class="hidden" style="margin-top:8px;padding:10px 12px;border-radius:11px;background:linear-gradient(135deg,rgba(245,158,11,0.18),rgba(15,23,42,0.88));border:1px solid rgba(245,158,11,0.45);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+</div>
+<div id="liveMotmBanner" class="hidden" style="width:100%;max-width:520px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,0.18),rgba(15,23,42,0.88));border:1px solid rgba(245,158,11,0.45);display:flex;align-items:center;justify-content:space-between;gap:10px;">
   <div style="display:flex;align-items:center;gap:9px;min-width:0;">
     <span style="font-size:18px;">⭐</span>
     <div style="min-width:0;">
@@ -3472,7 +3701,7 @@ document.body.dataset.theme = settings.theme;
 document.body.dataset.accent = settings.accent;
 document.body.dataset.pitch = settings.pitchStyle;
 const themeNames = { dark: 'Koyu', light: 'Açık', stadium: 'Stadyum', glass: 'Şeffaf', amoled: 'AMOLED' };
-const themeColors = { dark: '#0b0e14', light: '#f4f2ec', stadium: '#07140f', glass: '#091119', amoled: '#000000' };
+const themeColors = { dark: '#0b0e14', light: '#f1f4f8', stadium: '#07140f', glass: '#091119', amoled: '#000000' };
 const metaThemeEl = document.querySelector('meta[name="theme-color"]');
 if (metaThemeEl) metaThemeEl.setAttribute('content', themeColors[settings.theme] || '#0b0e14');
 document.getElementById('menuThemeHint').textContent = themeNames[settings.theme] || 'Koyu';
