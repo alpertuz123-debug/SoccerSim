@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v194 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v198 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -1040,14 +1040,22 @@ border-color: rgba(203, 213, 225, 0.10);
 
 /* Floating Live Match Controls Dock (matches .mobile-nav, 100% opaque) */
 .live-dock-outer {
-padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px));
-background: transparent;
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+z-index: 65;
+padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px));
+background: transparent !important;
 border-top: none;
 display: flex;
 flex-direction: column;
 align-items: center;
 gap: 8px;
-flex-shrink: 0;
+pointer-events: none;
+}
+.live-dock-outer > * {
+pointer-events: auto;
 }
 .live-dock-pill {
 width: 100%;
@@ -1296,6 +1304,485 @@ border-color: rgba(203, 213, 225, 0.15);
 box-shadow: 0 10px 28px rgba(0, 0, 0, 0.94);
 }
 
+
+/* v195 YILBAŞI KIŞ THEME — Frosted Ice-Blue Winter Stadium & Champagne Gold Accents */
+#winterSnowLayer {
+display: none;
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 9990;
+overflow: hidden;
+contain: strict;
+}
+body[data-theme="winter"] #winterSnowLayer {
+display: block;
+}
+#winterSnowLayer .wsnow {
+position: absolute;
+top: -12px;
+border-radius: 999px;
+background: radial-gradient(circle, rgba(240, 249, 255, 0.95) 0%, rgba(186, 230, 253, 0.55) 55%, rgba(186, 230, 253, 0) 100%);
+will-change: transform;
+animation: winterSnowFall linear infinite;
+}
+#winterSnowLayer .wsnow.gold {
+background: radial-gradient(circle, rgba(254, 243, 199, 0.90) 0%, rgba(245, 208, 118, 0.45) 55%, rgba(245, 208, 118, 0) 100%);
+}
+@keyframes winterSnowFall {
+0%   { transform: translate3d(0, -16px, 0); }
+50%  { transform: translate3d(var(--drift, 14px), 52vh, 0); }
+100% { transform: translate3d(calc(var(--drift, 14px) * -0.6), 106vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+#winterSnowLayer .wsnow { animation: none; opacity: 0.25; }
+}
+
+body[data-theme="winter"] {
+color-scheme: dark;
+--bg: #071324;
+--surface: #0d1e36;
+--elevated: #132948;
+--border: rgba(147, 197, 253, 0.17);
+--border-strong: rgba(186, 230, 253, 0.28);
+--text: #edf6ff;
+--muted: #93b4d4;
+--danger: #fb7185;
+--warn: #f5d076;
+--info: #7dd3fc;
+background: radial-gradient(ellipse at 50% -8%, rgba(56, 189, 248, 0.20) 0%, rgba(13, 35, 66, 0.72) 42%, #061020 100%) fixed !important;
+background-color: #071324 !important;
+color: var(--text);
+}
+body[data-theme="winter"] main {
+background: transparent;
+}
+body[data-theme="winter"] .app-header {
+background: rgba(8, 21, 40, 0.94);
+border-bottom: 1px solid rgba(186, 230, 253, 0.20);
+box-shadow: 0 4px 18px rgba(2, 10, 24, 0.48), inset 0 -1px 0 rgba(245, 208, 118, 0.14);
+}
+body[data-theme="winter"] .mobile-nav {
+background: #0d1f38;
+border: 1px solid rgba(186, 230, 253, 0.26);
+border-radius: 22px;
+box-shadow: 0 10px 28px rgba(2, 10, 24, 0.76), inset 0 1px 0 rgba(224, 242, 254, 0.14);
+}
+body[data-theme="winter"] .nav-btn {
+color: #8eb0d2;
+}
+body[data-theme="winter"] .nav-btn.active {
+color: var(--accent-text);
+background: var(--accent-soft);
+}
+body[data-theme="winter"] .mobile-nav .nav-btn.active {
+border-radius: 16px;
+}
+body[data-theme="winter"] .surface,
+body[data-theme="winter"] .kpi-card,
+body[data-theme="winter"] .modal-sheet,
+body[data-theme="winter"] .modal-box,
+body[data-theme="winter"] .tactics-stat-box,
+body[data-theme="winter"] .v158-team-box,
+body[data-theme="winter"] .fixture-row,
+body[data-theme="winter"] .record-tile,
+body[data-theme="winter"] .mgr-link-bar,
+body[data-theme="winter"] .cup-card,
+body[data-theme="winter"] .wdl-card,
+body[data-theme="winter"] .award-card,
+body[data-theme="winter"] .v159-pm-hero,
+body[data-theme="winter"] .v159-pm-stat-strip,
+body[data-theme="winter"] .v159-scout-cell,
+body[data-theme="winter"] .trophy-strip-card,
+body[data-theme="winter"] .ind-award-pill {
+background: linear-gradient(180deg, #102440 0%, #0c1b31 100%);
+border-color: rgba(147, 197, 253, 0.18);
+box-shadow: 0 4px 14px rgba(2, 10, 24, 0.34), inset 0 1px 0 rgba(224, 242, 254, 0.08);
+}
+body[data-theme="winter"] .modal-backdrop {
+background: rgba(3, 11, 24, 0.84);
+}
+body[data-theme="winter"] .modal-sheet,
+body[data-theme="winter"] .modal-box {
+border: 1px solid rgba(186, 230, 253, 0.24);
+box-shadow: 0 14px 40px rgba(2, 10, 24, 0.85), inset 0 1px 0 rgba(224, 242, 254, 0.12);
+}
+body[data-theme="winter"] input,
+body[data-theme="winter"] select,
+body[data-theme="winter"] textarea {
+background-color: #09172c !important;
+border-color: rgba(147, 197, 253, 0.22);
+color: #edf6ff;
+}
+body[data-theme="winter"] select option {
+background-color: #0b1b33;
+color: #edf6ff;
+}
+body[data-theme="winter"] input:focus,
+body[data-theme="winter"] select:focus,
+body[data-theme="winter"] textarea:focus {
+border-color: rgba(56, 189, 248, 0.65);
+box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+body[data-theme="winter"] .btn-ghost,
+body[data-theme="winter"] .csel-opt,
+body[data-theme="winter"] .league-pill-btn:not(.active),
+body[data-theme="winter"] .info-chip-pill {
+background: #10233e;
+border-color: rgba(147, 197, 253, 0.20);
+color: #dbeeff;
+}
+body[data-theme="winter"] .btn-soft {
+background: rgba(56, 189, 248, 0.14);
+border-color: rgba(125, 211, 252, 0.30);
+color: #bae6fd;
+}
+body[data-theme="winter"] .btn-primary {
+background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
+color: #041524;
+box-shadow: 0 4px 16px rgba(56, 189, 248, 0.30);
+}
+body[data-theme="winter"] .theme-card-btn,
+body[data-theme="winter"] .club-pick-card {
+background: #0d1e36;
+border-color: rgba(147, 197, 253, 0.18);
+color: #edf6ff;
+}
+body[data-theme="winter"] .theme-card-btn.active,
+body[data-theme="winter"] .club-pick-card.selected {
+background: rgba(56, 189, 248, 0.16);
+border-color: rgba(125, 211, 252, 0.55);
+box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.24);
+}
+body[data-theme="winter"] .player-list-row,
+body[data-theme="winter"] .v158-transfer-row,
+body[data-theme="winter"] .xi-role-row {
+background: #0d1e36;
+border-top-color: rgba(147, 197, 253, 0.14);
+border-right-color: rgba(147, 197, 253, 0.14);
+border-bottom-color: rgba(147, 197, 253, 0.14);
+}
+body[data-theme="winter"] .player-list-row.selected {
+background: rgba(56, 189, 248, 0.18);
+border-top-color: rgba(125, 211, 252, 0.55);
+border-right-color: rgba(125, 211, 252, 0.55);
+border-bottom-color: rgba(125, 211, 252, 0.55);
+}
+body[data-theme="winter"] .bench-chip {
+background: #102440;
+border-color: rgba(147, 197, 253, 0.22);
+color: #edf6ff;
+}
+body[data-theme="winter"] .bench-chip.selected {
+background: rgba(56, 189, 248, 0.22);
+border-color: #7dd3fc;
+box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.24);
+}
+body[data-theme="winter"] .v158-ovr-chip,
+body[data-theme="winter"] .v158-ovr-pill,
+body[data-theme="winter"] .v159-pm-ovr-box {
+background: #132b4c;
+border-color: rgba(147, 197, 253, 0.26);
+color: #edf6ff;
+}
+body[data-theme="winter"] .match-hero {
+background: linear-gradient(155deg, #102849 0%, #0b1b33 58%, #091528 100%);
+border-color: rgba(186, 230, 253, 0.24);
+box-shadow: 0 8px 26px rgba(2, 10, 24, 0.52), inset 0 1px 0 rgba(224, 242, 254, 0.12);
+}
+body[data-theme="winter"] .next-match-hdr {
+background: rgba(10, 25, 48, 0.72);
+border-bottom-color: rgba(147, 197, 253, 0.16);
+}
+body[data-theme="winter"] .nm-date-pill {
+background: rgba(56, 189, 248, 0.16);
+border-color: rgba(125, 211, 252, 0.30);
+color: #bae6fd;
+}
+body[data-theme="winter"] .match-overlay,
+body[data-theme="winter"] #matchOverlay,
+body[data-theme="winter"] #liveMatchOverlay {
+background: radial-gradient(ellipse at 50% 0%, #0f2747 0%, #071324 72%);
+}
+body[data-theme="winter"] .pitch-2d {
+background: repeating-linear-gradient(180deg, #0d2734 0px, #0d2734 42px, #11303f 42px, #11303f 84px);
+border: 1px solid rgba(147, 197, 253, 0.22);
+box-shadow: 0 4px 16px rgba(2, 10, 24, 0.42);
+}
+body[data-theme="winter"][data-pitch="minimal"] .pitch-2d {
+background: #0f2b39;
+}
+body[data-theme="winter"] .pitch-2d::before {
+background: rgba(205, 236, 255, 0.24);
+}
+body[data-theme="winter"] .pitch-2d::after {
+border-color: rgba(205, 236, 255, 0.24);
+}
+body[data-theme="winter"] .player-name-tag {
+background: rgba(7, 19, 36, 0.90);
+border: 1px solid rgba(186, 230, 253, 0.24);
+color: #edf6ff;
+}
+/* ALL 12 Scene & Room Banners for Yılbaşı Kış */
+body[data-theme="winter"] .tab-scene-banner,
+body[data-theme="winter"] .theme-room-banner {
+border-color: rgba(186, 230, 253, 0.24) !important;
+box-shadow: 0 4px 16px rgba(2, 10, 24, 0.42), inset 0 1px 0 rgba(224, 242, 254, 0.14);
+}
+body[data-theme="winter"] .scene-stadium-bg  { background: linear-gradient(135deg, #0b2242 0%, #10325a 54%, #0b2444 100%) !important; }
+body[data-theme="winter"] .scene-tactics-bg  { background: linear-gradient(135deg, #0a243d 0%, #0f3252 54%, #0b2942 100%) !important; }
+body[data-theme="winter"] .scene-calendar-bg { background: linear-gradient(135deg, #0d2142 0%, #143260 54%, #0c2240 100%) !important; }
+body[data-theme="winter"] .scene-trophy-bg   { background: linear-gradient(135deg, #162542 0%, #1d3252 54%, #262b3d 100%) !important; }
+body[data-theme="winter"] .scene-transfer-bg { background: linear-gradient(135deg, #0a203e 0%, #113059 54%, #0a2548 100%) !important; }
+body[data-theme="winter"] .scene-office-bg   { background: linear-gradient(135deg, #0c1f3a 0%, #142d50 54%, #0e2240 100%) !important; }
+body[data-theme="winter"] .tactics-room-bg   { background: linear-gradient(135deg, #0a243d 0%, #0f3252 54%, #0b2942 100%) !important; }
+body[data-theme="winter"] .transfer-room-bg  { background: linear-gradient(135deg, #0a203e 0%, #113059 54%, #0a2548 100%) !important; }
+body[data-theme="winter"] .press-room-bg     { background: linear-gradient(135deg, #0b1f3d 0%, #132e57 54%, #0d2647 100%) !important; }
+body[data-theme="winter"] .board-room-bg     { background: linear-gradient(135deg, #162542 0%, #1d3252 54%, #262b3d 100%) !important; }
+body[data-theme="winter"] .locker-room-bg    { background: linear-gradient(135deg, #092238 0%, #103150 54%, #0c2440 100%) !important; }
+body[data-theme="winter"] .social-room-bg    { background: linear-gradient(135deg, #0e1e42 0%, #192f5e 54%, #102348 100%) !important; }
+body[data-theme="winter"] .cup-hero-card,
+body[data-theme="winter"] .unemp-hero,
+body[data-theme="winter"] .supercup-hero {
+background: linear-gradient(135deg, #102749 0%, #0c1d38 56%, #172844 100%) !important;
+border-color: rgba(245, 208, 118, 0.30) !important;
+}
+body[data-theme="winter"] .v152-tac-bar {
+background: #0a192e;
+border-color: rgba(147, 197, 253, 0.20);
+}
+body[data-theme="winter"] #v154StyleEffectBox {
+background: linear-gradient(135deg, rgba(16, 39, 71, 0.92), rgba(11, 27, 50, 0.95));
+border-color: rgba(125, 211, 252, 0.26);
+}
+body[data-theme="winter"] table thead th,
+body[data-theme="winter"] table.standings-table thead th,
+body[data-theme="winter"] #standingsCard table thead th,
+body[data-theme="winter"] #wsTableWrap table thead th,
+body[data-theme="winter"] #cupDetailBox table thead th {
+background: #0a1a30;
+color: #93b4d4;
+border-bottom-color: rgba(147, 197, 253, 0.18);
+}
+body[data-theme="winter"] table tbody tr {
+border-bottom-color: rgba(147, 197, 253, 0.10);
+}
+body[data-theme="winter"] table tbody tr.my-club-row,
+body[data-theme="winter"] table tbody tr.highlight,
+body[data-theme="winter"] table.standings-table tbody tr.my-row td,
+body[data-theme="winter"] #standingsCard table tbody tr.my-row td,
+body[data-theme="winter"] #wsTableWrap table tbody tr.my-row td,
+body[data-theme="winter"] #cupDetailBox table tbody tr.my-row td {
+background: rgba(56, 189, 248, 0.14);
+}
+body[data-theme="winter"] .st-pts-pill {
+background: rgba(56, 189, 248, 0.16);
+border-color: rgba(125, 211, 252, 0.30);
+color: #e0f2fe;
+}
+body[data-theme="winter"] .toast {
+background: #0e2340;
+border: 1px solid rgba(186, 230, 253, 0.34);
+color: #edf6ff;
+box-shadow: 0 10px 28px rgba(2, 10, 24, 0.72);
+}
+/* Main Menu, Live Dock, FM Calendar Strip & v194 Setup Screen for Yılbaşı Kış */
+body[data-theme="winter"] .menu-card-v182 {
+background: linear-gradient(180deg, #102440 0%, #0b1a30 100%);
+border-color: rgba(186, 230, 253, 0.22);
+box-shadow: 0 12px 34px rgba(2, 10, 24, 0.55), inset 0 1px 0 rgba(224, 242, 254, 0.12);
+}
+body[data-theme="winter"] .menu-tile-btn,
+body[data-theme="winter"] .menu-footer-row {
+background: #102440;
+border-color: rgba(147, 197, 253, 0.20);
+}
+body[data-theme="winter"] .live-dock-pill {
+background: #0d1f38;
+border-color: rgba(186, 230, 253, 0.26);
+box-shadow: 0 10px 28px rgba(2, 10, 24, 0.76), inset 0 1px 0 rgba(224, 242, 254, 0.14);
+}
+body[data-theme="winter"] .fm-day-cell {
+background: #0f223d;
+border-color: rgba(147, 197, 253, 0.16);
+color: #dbeeff;
+}
+body[data-theme="winter"] .fm-day-cell.fm-day-today {
+background: rgba(56, 189, 248, 0.22);
+border-color: #7dd3fc;
+color: #e0f2fe;
+}
+body[data-theme="winter"] .fm-day-cell.fm-day-match {
+background: rgba(245, 208, 118, 0.16);
+border-color: rgba(245, 208, 118, 0.44);
+color: #fef3c7;
+}
+body[data-theme="winter"] .fm-day-match .fm-day-sub {
+color: #f5d076;
+}
+body[data-theme="winter"] .club-pick-card-v194 {
+background: linear-gradient(180deg, #102440 0%, #0c1b31 100%);
+border-top-color: rgba(147, 197, 253, 0.18);
+border-right-color: rgba(147, 197, 253, 0.18);
+border-bottom-color: rgba(147, 197, 253, 0.18);
+}
+body[data-theme="winter"] .club-pick-card-v194.selected {
+background: rgba(56, 189, 248, 0.18);
+border-top-color: #7dd3fc;
+border-right-color: #7dd3fc;
+border-bottom-color: #7dd3fc;
+}
+body[data-theme="winter"] .setup-start-dock {
+background: #0d1f38;
+border-color: rgba(186, 230, 253, 0.26);
+box-shadow: 0 10px 28px rgba(2, 10, 24, 0.76), inset 0 1px 0 rgba(224, 242, 254, 0.14);
+}
+/* Harmonize inline dark-slate panels into icy winter navy */
+body[data-theme="winter"] [style*="background:rgba(15,23,42"],
+body[data-theme="winter"] [style*="background: rgba(15,23,42"],
+body[data-theme="winter"] [style*="background:#0f172a"],
+body[data-theme="winter"] [style*="background: #0f172a"],
+body[data-theme="winter"] [style*="background:#111827"],
+body[data-theme="winter"] [style*="background: #111827"],
+body[data-theme="winter"] [style*="background:#0b1220"],
+body[data-theme="winter"] [style*="background:#0d1526"] {
+background: #0b1b32 !important;
+}
+body[data-theme="winter"] [style*="background:rgba(30,41,59"],
+body[data-theme="winter"] [style*="background: rgba(30,41,59"],
+body[data-theme="winter"] [style*="background:#1e293b"],
+body[data-theme="winter"] [style*="background: #1e293b"] {
+background: #122745 !important;
+}
+body[data-theme="winter"] [style*="rgba(2,6,23"] {
+background: rgba(6, 16, 32, 0.88) !important;
+}
+
+
+/* v197 Live 2D Stage Winter Polish & Modern Minimal Team-Color Calendar */
+body[data-theme="winter"] #live2dStage {
+border-color: rgba(147, 197, 253, 0.26) !important;
+background: #081c26 !important;
+box-shadow: 0 4px 16px rgba(2, 10, 24, 0.44);
+}
+body[data-theme="winter"] #live2dFastOverlay {
+background: rgba(7, 19, 36, 0.44) !important;
+}
+body[data-theme="light"] #live2dStage {
+border-color: rgba(18, 26, 38, 0.22) !important;
+background: #2d5243 !important;
+}
+
+.cal-card-v197 {
+position: relative;
+width: 100%;
+text-align: left;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 10px 12px 10px 11px;
+border-radius: 13px;
+background: var(--surface);
+border: 1px solid var(--border);
+border-left: 4px solid var(--accent);
+color: var(--text);
+transition: transform 0.12s ease, border-color 0.15s ease;
+overflow: hidden;
+box-sizing: border-box;
+}
+.cal-card-v197:active { transform: scale(0.992); }
+.cal-card-v197.is-current {
+border-color: var(--border-strong);
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+.cal-card-v197 .cal-top-row {
+display: flex;
+align-items: center;
+gap: 5px;
+flex-wrap: wrap;
+margin-bottom: 4px;
+}
+.cal-card-v197 .cal-date-meta {
+font-size: 10px;
+color: var(--muted);
+font-weight: 600;
+}
+.cal-card-v197 .cal-next-tag {
+font-size: 9px;
+font-weight: 900;
+letter-spacing: 0.06em;
+padding: 1.5px 6px;
+border-radius: 999px;
+background: var(--accent-soft);
+color: var(--accent-text);
+border: 1px solid var(--accent);
+}
+.cal-card-v197 .cal-team-row {
+display: flex;
+align-items: center;
+gap: 9px;
+min-width: 0;
+}
+.cal-card-v197 .cal-crest-wrap {
+position: relative;
+flex-shrink: 0;
+}
+.cal-card-v197 .cal-opp-name {
+font-size: 13px;
+font-weight: 800;
+color: var(--text);
+line-height: 1.2;
+}
+.cal-card-v197 .cal-matchup-sub {
+display: flex;
+align-items: center;
+gap: 5px;
+margin-top: 2px;
+font-size: 10.5px;
+color: var(--muted);
+font-weight: 600;
+}
+.cal-card-v197 .cal-team-dot {
+width: 7px;
+height: 7px;
+border-radius: 999px;
+display: inline-block;
+flex-shrink: 0;
+border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.cal-card-v197 .cal-score-pill {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 46px;
+padding: 4px 9px;
+border-radius: 9px;
+font-size: 12px;
+font-weight: 900;
+font-variant-numeric: tabular-nums;
+letter-spacing: 0.03em;
+}
+body[data-theme="light"] .cal-card-v197 {
+background: #b6bfcb;
+border-top-color: rgba(18, 26, 38, 0.16);
+border-right-color: rgba(18, 26, 38, 0.16);
+border-bottom-color: rgba(18, 26, 38, 0.16);
+box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+body[data-theme="amoled"] .cal-card-v197 {
+background: #080a0e;
+border-top-color: rgba(203, 213, 225, 0.09);
+border-right-color: rgba(203, 213, 225, 0.09);
+border-bottom-color: rgba(203, 213, 225, 0.09);
+}
+body[data-theme="winter"] .cal-card-v197 {
+background: linear-gradient(180deg, #102440 0%, #0c1b31 100%);
+border-top-color: rgba(147, 197, 253, 0.18);
+border-right-color: rgba(147, 197, 253, 0.18);
+border-bottom-color: rgba(147, 197, 253, 0.18);
+}
+
 /* ACCENT OVERRIDES */
 body[data-accent="emerald"] { --accent: #10b981; --accent-fg: #052e16; --accent-soft: rgba(16, 185, 129, 0.15); --accent-text: #34d399; }
 body[data-accent="blue"]    { --accent: #3b82f6; --accent-fg: #ffffff; --accent-soft: rgba(59, 130, 246, 0.16); --accent-text: #60a5fa; }
@@ -1305,6 +1792,10 @@ body[data-theme="light"][data-accent="emerald"] { --accent: #176b5a; --accent-fg
 body[data-theme="light"][data-accent="blue"]    { --accent: #27548a; --accent-fg: #edf1f6; --accent-soft: rgba(39, 84, 138, 0.15); --accent-text: #1d4270; }
 body[data-theme="light"][data-accent="amber"]   { --accent: #945d1a; --accent-fg: #edf1f6; --accent-soft: rgba(148, 93, 26, 0.15); --accent-text: #744711; }
 body[data-theme="light"][data-accent="crimson"] { --accent: #96323a; --accent-fg: #edf1f6; --accent-soft: rgba(150, 50, 58, 0.15); --accent-text: #78232a; }
+body[data-theme="winter"][data-accent="emerald"] { --accent: #38bdf8; --accent-fg: #041524; --accent-soft: rgba(56, 189, 248, 0.18); --accent-text: #7dd3fc; }
+body[data-theme="winter"][data-accent="blue"]    { --accent: #60a5fa; --accent-fg: #041524; --accent-soft: rgba(96, 165, 250, 0.20); --accent-text: #93c5fd; }
+body[data-theme="winter"][data-accent="amber"]   { --accent: #f5d076; --accent-fg: #1b1404; --accent-soft: rgba(245, 208, 118, 0.18); --accent-text: #fde68a; }
+body[data-theme="winter"][data-accent="crimson"] { --accent: #fb7185; --accent-fg: #24060d; --accent-soft: rgba(251, 113, 133, 0.18); --accent-text: #fda4af; }
 *, *::before, *::after {
 box-sizing: border-box;
 -webkit-tap-highlight-color: transparent;
@@ -1443,7 +1934,7 @@ background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 100%);
 border: 1px solid var(--border-strong); overflow: hidden;
 display: flex; align-items: center; justify-content: center;
 }
-.wdl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wdl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .wdl-card {
 background: var(--elevated); border: 1px solid var(--border);
 border-radius: 12px; padding: 10px 8px; text-align: center;
@@ -1512,7 +2003,7 @@ transition: border-color 150ms ease, background-color 150ms ease;
 }
 .club-pick-card.selected { border-color: var(--accent); background: var(--accent-soft); }
 /* Theme Picker Cards */
-.theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .theme-card-btn {
 background: var(--elevated); border: 1px solid var(--border); border-radius: 12px;
 padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -1642,7 +2133,7 @@ contain-intrinsic-size: auto 60px;
 .player-list-row.pos-accent-FV { border-left-color: #f43f5e; }
 .player-list-row.selectable { cursor: pointer; }
 .player-list-row.selected { border-color: var(--accent); background: var(--accent-soft); }
-.tactics-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tactics-stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tactics-stat-box {
 background: var(--elevated); border: 1px solid var(--border-strong); border-radius: 12px;
 padding: 8px 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -1774,7 +2265,7 @@ overflow: hidden; overscroll-behavior: none;
 .match-feed {
 flex: 1; min-height: 0; overflow-y: auto;
 overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+padding: 12px 14px 140px; display: flex; flex-direction: column; gap: 8px;
 max-width: 720px; width: 100%; margin: 0 auto;
 }
 .live-stats-grid {
@@ -1854,7 +2345,7 @@ white-space: nowrap;
 .cup-hero-card { padding:14px; border-radius:14px; border:1.5px solid #3b82f6; background:linear-gradient(135deg, rgba(37,99,235,0.22), rgba(15,23,42,0.55)); }
 .youth-card { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; border-radius:12px; background:var(--elevated); border:1px solid var(--border-strong); }
 .pot-badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:9.5px; font-weight:800; background:rgba(245,158,11,0.18); color:#fbbf24; }
-.se-champ-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.se-champ-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 @media (max-width: 480px) { .se-champ-grid { grid-template-columns:1fr; } }
 
 
@@ -1904,7 +2395,7 @@ white-space: nowrap;
 
 
 /* v31 FM Depth Styles */
-.train-pills { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.train-pills { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 .train-btn { padding:7px 9px; border-radius:9px; border:1px solid var(--border-strong); background:var(--elevated); color:var(--text); font-size:11px; font-weight:700; cursor:pointer; text-align:left; transition:all 0.15s; }
 .train-btn.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-text); }
 .fac-card { padding:11px 12px; border-radius:12px; border:1px solid var(--border-strong); background:var(--elevated); display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -1960,7 +2451,7 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 .list-tag-sale { display:inline-block; padding:1px 6px; border-radius:5px; font-size:9.5px; font-weight:800; background:rgba(245,158,11,0.22); color:#fbbf24; margin-left:4px; }
 .list-tag-loan { display:inline-block; padding:1px 6px; border-radius:5px; font-size:9.5px; font-weight:800; background:rgba(56,189,248,0.22); color:#38bdf8; margin-left:4px; }
 .supercup-hero { border:1.5px solid #fbbf24 !important; background:linear-gradient(135deg, rgba(245,158,11,0.16), rgba(15,23,42,0.5)) !important; }
-.records-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.records-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .record-tile { padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:var(--elevated); }
 
 /* v40 Stage 1: 2D Match Engine Canvas Container */
@@ -2115,18 +2606,54 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .v159-scout-cell {
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
   padding: 7px 9px;
   border-radius: 9px;
   background: var(--elevated);
   border: 1px solid var(--border);
 }
 .v159-scout-k { font-size: 9.5px; font-weight: 700; color: var(--muted); }
-.v159-scout-v { font-size: 11.5px; font-weight: 800; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v159-scout-v {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.26;
+}
+#v158ScoutTrainCard {
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#v158CounterGrid {
+  width: 100%;
+  box-sizing: border-box;
+}
+#v158CounterGrid > button {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
 </style>
 </head>
-<body data-theme="dark" data-accent="emerald" data-pitch="striped">
+<body data-theme="winter" data-accent="emerald" data-pitch="striped">
+<div id="winterSnowLayer" aria-hidden="true"><span class="wsnow" style="left:4%;width:3px;height:3px;animation-duration:13s;animation-delay:0s;--drift:14px;opacity:0.42;"></span><span class="wsnow" style="left:11%;width:2px;height:2px;animation-duration:16s;animation-delay:-4s;--drift:-12px;opacity:0.3;"></span><span class="wsnow" style="left:18%;width:4px;height:4px;animation-duration:12s;animation-delay:-7s;--drift:18px;opacity:0.46;"></span><span class="wsnow gold" style="left:25%;width:2px;height:2px;animation-duration:18s;animation-delay:-2s;--drift:-16px;opacity:0.28;"></span><span class="wsnow" style="left:32%;width:3px;height:3px;animation-duration:14s;animation-delay:-9s;--drift:12px;opacity:0.4;"></span><span class="wsnow" style="left:39%;width:2px;height:2px;animation-duration:17s;animation-delay:-5s;--drift:-14px;opacity:0.32;"></span><span class="wsnow" style="left:46%;width:4px;height:4px;animation-duration:11s;animation-delay:-1s;--drift:16px;opacity:0.48;"></span><span class="wsnow gold" style="left:53%;width:2px;height:2px;animation-duration:15s;animation-delay:-8s;--drift:-10px;opacity:0.3;"></span><span class="wsnow" style="left:60%;width:3px;height:3px;animation-duration:13s;animation-delay:-3s;--drift:15px;opacity:0.42;"></span><span class="wsnow" style="left:67%;width:2px;height:2px;animation-duration:19s;animation-delay:-11s;--drift:-18px;opacity:0.26;"></span><span class="wsnow" style="left:74%;width:4px;height:4px;animation-duration:12s;animation-delay:-6s;--drift:14px;opacity:0.45;"></span><span class="wsnow gold" style="left:81%;width:2px;height:2px;animation-duration:16s;animation-delay:-10s;--drift:-12px;opacity:0.32;"></span><span class="wsnow" style="left:88%;width:3px;height:3px;animation-duration:14s;animation-delay:-4s;--drift:16px;opacity:0.4;"></span><span class="wsnow" style="left:94%;width:3px;height:3px;animation-duration:15s;animation-delay:-8s;--drift:-14px;opacity:0.36;"></span><span class="wsnow" style="left:8%;width:2px;height:2px;animation-duration:20s;animation-delay:-13s;--drift:10px;opacity:0.24;"></span><span class="wsnow" style="left:22%;width:3px;height:3px;animation-duration:15s;animation-delay:-11s;--drift:-15px;opacity:0.34;"></span><span class="wsnow" style="left:42%;width:2px;height:2px;animation-duration:18s;animation-delay:-6s;--drift:12px;opacity:0.28;"></span><span class="wsnow" style="left:58%;width:3px;height:3px;animation-duration:14s;animation-delay:-12s;--drift:-16px;opacity:0.36;"></span><span class="wsnow" style="left:71%;width:2px;height:2px;animation-duration:17s;animation-delay:-2s;--drift:14px;opacity:0.3;"></span><span class="wsnow gold" style="left:85%;width:3px;height:3px;animation-duration:13s;animation-delay:-9s;--drift:-11px;opacity:0.38;"></span></div>
 <div id="glassBackdrop" aria-hidden="true">
 <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -2727,7 +3254,7 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   <div id="v158ScoutTrainCard" class="surface stack-sm" style="padding:12px;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
       <span style="font-size:12px;font-weight:800;color:var(--text);">Rakip Analizi</span>
-      <span id="v158ScoutOppBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--text);">Hazırlanıyor</span>
+      <span id="v158ScoutOppBadge" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--text);flex-shrink:0;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Hazırlanıyor</span>
     </div>
     <div id="v158ScoutSummary" class="v159-scout-grid"></div>
     <div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;">Özel Önlem</div>
@@ -2747,7 +3274,7 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
   </div>
 
   <div class="surface stack-sm" style="padding:12px;">
-    <div style="font-size:11.5px;font-weight:800;color:#e2e8f0;">Antrenman Yoğunluğu</div>
+    <div style="font-size:11.5px;font-weight:800;color:var(--text);">Antrenman Yoğunluğu</div>
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
       <button type="button" data-train-int="light" class="train-btn" style="text-align:center;padding:8px 6px;">Hafif<span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">+Kondisyon</span></button>
       <button type="button" data-train-int="normal" class="train-btn active" style="text-align:center;padding:8px 6px;">Dengeli<span style="display:block;font-size:9.5px;color:var(--muted);font-weight:500;">Standart</span></button>
@@ -3156,9 +3683,13 @@ select:focus, select:active, button:focus, button:active, input:focus, a:focus {
 <span class="theme-swatch" style="background:linear-gradient(135deg, rgba(16,185,129,0.45), rgba(15,23,42,0.8));border-color:rgba(255,255,255,0.5);"></span>
 <span>Şeffaf</span>
 </button>
-<button type="button" data-set-theme="amoled" class="theme-card-btn" style="grid-column:1 / -1;flex-direction:row;justify-content:center;gap:10px;padding:10px 12px;">
+<button type="button" data-set-theme="amoled" class="theme-card-btn">
 <span class="theme-swatch" style="background:#000000;border-color:rgba(148,163,184,0.45);"></span>
-<span>AMOLED <span style="font-size:10px;color:var(--muted);font-weight:500;">(Tam Siyah)</span></span>
+<span>AMOLED</span>
+</button>
+<button type="button" data-set-theme="winter" class="theme-card-btn">
+<span class="theme-swatch" style="background:linear-gradient(135deg, #0b2242 0%, #38bdf8 62%, #f5d076 100%);border-color:#bae6fd;"></span>
+<span>❄️ Yılbaşı Kış</span>
 </button>
 </div>
 </div>
@@ -4141,7 +4672,7 @@ const CAREERS_KEY = 'soccer_simulator_careers_v4';
 const SETTINGS_KEY = 'soccer_simulator_settings_v4';
 const LEGACY_V3_KEY = 'soccer_simulator_sl_v3';
 const DEFAULT_SETTINGS = {
-theme: 'dark',
+theme: 'winter',
 accent: 'emerald',
 matchSpeed: 1,
 currency: 'EUR',
@@ -4255,8 +4786,8 @@ function applySettingsUI() {
 document.body.dataset.theme = settings.theme;
 document.body.dataset.accent = settings.accent;
 document.body.dataset.pitch = settings.pitchStyle;
-const themeNames = { dark: 'Koyu', light: 'Sis Grisi', stadium: 'Stadyum', glass: 'Şeffaf', amoled: 'AMOLED' };
-const themeColors = { dark: '#0b0e14', light: '#a3adb9', stadium: '#07140f', glass: '#091119', amoled: '#000000' };
+const themeNames = { dark: 'Koyu', light: 'Sis Grisi', stadium: 'Stadyum', glass: 'Şeffaf', amoled: 'AMOLED', winter: '❄️ Yılbaşı Kış' };
+const themeColors = { dark: '#0b0e14', light: '#a3adb9', stadium: '#07140f', glass: '#091119', amoled: '#000000', winter: '#071324' };
 const metaThemeEl = document.querySelector('meta[name="theme-color"]');
 if (metaThemeEl) metaThemeEl.setAttribute('content', themeColors[settings.theme] || '#0b0e14');
 document.getElementById('menuThemeHint').textContent = themeNames[settings.theme] || 'Koyu';
@@ -8547,9 +9078,9 @@ function renderScoutTrainingCard() {
   }
   grid.innerHTML = Object.entries(V158_COUNTERS).map(([k, c]) => {
     const on = rep.userCounter === k;
-    return `<button type="button" data-v158-counter="${k}" style="text-align:left;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid ${on ? 'var(--accent)' : 'var(--border)'};background:${on ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--text);">
-      <div style="font-size:11.5px;font-weight:800;color:${on ? 'var(--accent-text)' : 'var(--text)'};">${c.name}</div>
-      <div style="font-size:10px;color:var(--muted);margin-top:2px;line-height:1.25;">${c.short}</div>
+    return `<button type="button" data-v158-counter="${k}" style="text-align:left;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid ${on ? 'var(--accent)' : 'var(--border)'};background:${on ? 'var(--accent-soft)' : 'var(--elevated)'};color:var(--text);min-width:0;width:100%;box-sizing:border-box;">
+      <div style="font-size:11px;font-weight:800;line-height:1.25;color:${on ? 'var(--accent-text)' : 'var(--text)'};">${c.name}</div>
+      <div style="font-size:9.8px;color:var(--muted);margin-top:2px;line-height:1.25;">${c.short}</div>
     </button>`;
   }).join('');
   grid.querySelectorAll('[data-v158-counter]').forEach(btn => {
@@ -11889,33 +12420,64 @@ if (m) entries.push({ type: 'cup', week: cw, comp: `🏆 ${cup.name} · ${CUP_RO
 }
 entries.sort((a, b) => a.week - b.week || (a.type === 'league' ? 1 : -1));
 const filtered = entries.filter(e => calFilter === 'all' || e.type === calFilter);
+const _calHexRgb = (hex) => {
+const h = String(hex || '').replace('#', '').trim();
+if (h.length === 3) return [parseInt(h[0]+h[0],16), parseInt(h[1]+h[1],16), parseInt(h[2]+h[2],16)];
+if (h.length === 6) return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+return null;
+};
+const _myRgb = _calHexRgb(club.bg);
 list.innerHTML = filtered.length ? filtered.map((e, idx) => {
 const m = e.match, isHome = m.home === club.id, opp = getClub(isHome ? m.away : m.home);
 const isCurrent = e.week === game.week && !m.played;
 const haHtml = `<span class="ha-pill ${isHome ? 'ha-home' : 'ha-away'}">${isHome ? 'EV' : 'DEP'}</span>`;
 const canReport = m.played && (e.type === 'league' || !!m.report);
+const oppRgb = _calHexRgb(opp.bg);
+const leftColor = isCurrent ? (club.bg || opp.bg || 'var(--accent)') : (opp.bg || 'var(--accent)');
+const tintRgb = isCurrent ? (_myRgb || oppRgb) : oppRgb;
+const tintBg = tintRgb
+  ? (isCurrent && oppRgb
+      ? `linear-gradient(95deg, rgba(${tintRgb[0]},${tintRgb[1]},${tintRgb[2]},0.20) 0%, rgba(${oppRgb[0]},${oppRgb[1]},${oppRgb[2]},0.10) 58%, transparent 100%)`
+      : `linear-gradient(95deg, rgba(${tintRgb[0]},${tintRgb[1]},${tintRgb[2]},0.15) 0%, rgba(${tintRgb[0]},${tintRgb[1]},${tintRgb[2]},0.03) 48%, transparent 100%)`)
+  : '';
 let rightHtml = '';
 if (m.played) {
 const myG = isHome ? m.hg : m.ag, opG = isHome ? m.ag : m.hg;
 const cls = myG > opG ? 'form-W' : (myG === opG ? 'form-D' : 'form-L');
-rightHtml = `<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span class="form-pill ${cls}" style="width:auto;padding:3px 9px;font-size:12px;">${m.hg}-${m.ag}${m.penTxt || ''}</span>${canReport ? '<span style="font-size:10px;color:var(--accent-text);font-weight:700;">Rapor</span>' : ''}</div>`;
+rightHtml = `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;"><span class="form-pill cal-score-pill ${cls}">${m.hg} - ${m.ag}${m.penTxt || ''}</span>${canReport ? '<span style="font-size:9.5px;color:var(--accent-text);font-weight:700;">Rapor ›</span>' : ''}</div>`;
 } else if (e.type === 'league') {
-rightHtml = `<button type="button" data-sim-until="${e.week}" class="btn btn-soft" style="padding:4px 9px;font-size:10.5px;">Buraya Sim</button>`;
+rightHtml = `<button type="button" data-sim-until="${e.week}" class="btn btn-soft" style="padding:5px 10px;font-size:10.5px;border-radius:9px;flex-shrink:0;">Buraya Sim</button>`;
 } else if (e.week === game.week) {
-rightHtml = `<button type="button" data-sim-cup-now="1" class="btn btn-primary" style="padding:4px 9px;font-size:10.5px;">Simüle Et</button>`;
+rightHtml = `<button type="button" data-sim-cup-now="1" class="btn btn-primary" style="padding:5px 10px;font-size:10.5px;border-radius:9px;flex-shrink:0;">Simüle Et</button>`;
 } else if (e.week > game.week) {
-rightHtml = `<button type="button" data-sim-to-cup="${e.week}" data-sim-cup-name="${e.comp}" class="btn btn-soft" style="padding:4px 9px;font-size:10.5px;">Buraya Sim</button>`;
+rightHtml = `<button type="button" data-sim-to-cup="${e.week}" data-sim-cup-name="${e.comp}" class="btn btn-soft" style="padding:5px 10px;font-size:10.5px;border-radius:9px;flex-shrink:0;">Buraya Sim</button>`;
 } else {
-rightHtml = `<span style="font-size:10.5px;color:var(--muted);font-weight:700;">Hafta ${e.week + 1}</span>`;
+rightHtml = `<span style="font-size:10.5px;color:var(--muted);font-weight:700;flex-shrink:0;">Hafta ${e.week + 1}</span>`;
 }
 const tag = canReport ? `button type="button" data-cal-rep-idx="${idx}"` : 'div';
 const closeTag = canReport ? 'button' : 'div';
-return `<${tag} class="fixture-row ${isCurrent ? 'current' : ''}" style="width:100%;text-align:left;${canReport ? 'cursor:pointer;' : ''}">
-<div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
-<span class="club-crest" style="width:28px;height:28px;font-size:9.5px;background:${opp.bg};color:${opp.fg};">${opp.short}</span>
-<div style="min-width:0;">
-<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="comp-badge ${e.badgeCls}">${e.comp}</span>${haHtml}<span style="font-size:10px;color:var(--muted);">H${e.week + 1} · ${game.weekDates[e.week] || ''}</span></div>
-<div class="truncate" style="font-size:12.5px;font-weight:700;margin-top:2px;">${opp.name}</div>
+const homeShort = isHome ? club.short : opp.short;
+const awayShort = isHome ? opp.short : club.short;
+const homeDot = isHome ? club.bg : opp.bg;
+const awayDot = isHome ? opp.bg : club.bg;
+return `<${tag} class="cal-card-v197 ${isCurrent ? 'is-current' : ''}" style="border-left-color:${leftColor};${tintBg ? `background-image:${tintBg};` : ''}${canReport ? 'cursor:pointer;' : ''}">
+<div class="cal-team-row" style="flex:1;">
+<div class="cal-crest-wrap">
+<span class="club-crest" style="width:34px;height:34px;font-size:10px;background:${opp.bg};color:${opp.fg};box-shadow:0 2px 10px ${oppRgb ? `rgba(${oppRgb[0]},${oppRgb[1]},${oppRgb[2]},0.36)` : 'rgba(0,0,0,0.25)'};">${opp.short}</span>
+</div>
+<div style="min-width:0;flex:1;">
+<div class="cal-top-row">
+<span class="comp-badge ${e.badgeCls}">${e.comp}</span>
+${haHtml}
+${isCurrent ? '<span class="cal-next-tag">SIRADAKİ</span>' : ''}
+<span class="cal-date-meta">H${e.week + 1} · ${game.weekDates[e.week] || ''}</span>
+</div>
+<div class="cal-opp-name truncate">${opp.name}</div>
+<div class="cal-matchup-sub">
+<span class="cal-team-dot" style="background:${homeDot};"></span><span>${homeShort}</span>
+<span style="opacity:0.55;">vs</span>
+<span class="cal-team-dot" style="background:${awayDot};"></span><span>${awayShort}</span>
+</div>
 </div>
 </div>
 ${rightHtml}
@@ -11935,7 +12497,7 @@ const sweep = () => {
 try {
 document.querySelectorAll('body > *').forEach(el => {
 if (!el || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
-if (el.id && ['mainMenuScreen','setupScreen','gameShell','toastEl'].includes(el.id)) return;
+if (el.id && ['mainMenuScreen','setupScreen','gameShell','toastEl','winterSnowLayer','glassBackdrop'].includes(el.id)) return;
 if (el.classList && (el.classList.contains('modal-backdrop') || el.classList.contains('overlay-screen'))) return;
 const tag = (el.tagName || '').toLowerCase();
 const idc = ((el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : '')).toLowerCase();
@@ -17632,17 +18194,33 @@ enterCareer = function(careerObj) {
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      // Rich dark OLED broadcast turf stripes
-      ctx.fillStyle = '#071b11';
+      // v197 Theme-synchronized broadcast turf (matches active theme's tactics pitch)
+      const _tName = (document.body && document.body.dataset && document.body.dataset.theme) || 'dark';
+      const _isMinPitch = (document.body && document.body.dataset && document.body.dataset.pitch) === 'minimal';
+      const _pitchPalettes = {
+        winter:  { outer: '#081c26', s1: '#0d2734', s2: '#11303f', min: '#0f2b39', line: 'rgba(205, 236, 255, 0.26)' },
+        light:   { outer: '#2d5243', s1: '#3e6b58', s2: '#355f4d', min: '#396552', line: 'rgba(235, 243, 240, 0.30)' },
+        stadium: { outer: '#061a10', s1: '#0e3521', s2: '#0b2b1b', min: '#0c301e', line: 'rgba(255, 255, 255, 0.24)' },
+        glass:   { outer: '#082418', s1: '#10482c', s2: '#0c3a23', min: '#0e4128', line: 'rgba(255, 255, 255, 0.26)' },
+        amoled:  { outer: '#04110b', s1: '#0c2419', s2: '#0a1e15', min: '#0b2117', line: 'rgba(255, 255, 255, 0.22)' },
+        dark:    { outer: '#071b11', s1: '#0d261c', s2: '#0f2d21', min: '#0d261c', line: 'rgba(255, 255, 255, 0.22)' }
+      };
+      const _pp = _pitchPalettes[_tName] || _pitchPalettes.dark;
+      ctx.fillStyle = _pp.outer;
       ctx.fillRect(0, 0, w, h);
-      const stripes = 10;
-      for (let i = 0; i < stripes; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#0c2c1b' : '#0a2517';
-        ctx.fillRect(padX + (i / stripes) * iw, padY, iw / stripes + 0.5, ih);
+      if (_isMinPitch) {
+        ctx.fillStyle = _pp.min;
+        ctx.fillRect(padX, padY, iw, ih);
+      } else {
+        const stripes = 10;
+        for (let i = 0; i < stripes; i++) {
+          ctx.fillStyle = i % 2 === 0 ? _pp.s1 : _pp.s2;
+          ctx.fillRect(padX + (i / stripes) * iw, padY, iw / stripes + 0.5, ih);
+        }
       }
 
       // Crisp pitch markings
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.strokeStyle = _pp.line;
       ctx.lineWidth = 1.1;
       ctx.strokeRect(padX, padY, iw, ih);
       ctx.beginPath();
