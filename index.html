@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v182 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v183 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -116,6 +116,147 @@ body[data-theme="light"] .match-hero #nextAwayName { color: #0f172a !important; 
 body[data-theme="light"] .toast {
 background: #0f172a;
 color: #f8fafc;
+}
+/* v183 Cohesive Light Theme — Zero Stray Dark-Navy Slabs & Crisp Contrast Everywhere */
+body[data-theme="light"] .tab-scene-banner,
+body[data-theme="light"] .theme-room-banner {
+border-color: rgba(15, 23, 42, 0.10) !important;
+box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+color: #0f172a !important;
+}
+body[data-theme="light"] .tab-scene-banner svg.scene-art,
+body[data-theme="light"] .theme-room-banner svg.room-bg {
+opacity: 0.22 !important;
+filter: saturate(0.85);
+}
+body[data-theme="light"] .scene-stadium-bg  { background: linear-gradient(135deg, #e7f4ef 0%, #f4f7fb 58%, #e5eef9 100%) !important; }
+body[data-theme="light"] .tactics-room-bg   { background: linear-gradient(135deg, #e5f5ee 0%, #f2f6fa 58%, #e3f2ec 100%) !important; }
+body[data-theme="light"] .transfer-room-bg  { background: linear-gradient(135deg, #e6f0fb 0%, #f3f7fc 58%, #e4effa 100%) !important; }
+body[data-theme="light"] .press-room-bg     { background: linear-gradient(135deg, #e8eff8 0%, #f4f6fa 58%, #e6eef7 100%) !important; }
+body[data-theme="light"] .board-room-bg     { background: linear-gradient(135deg, #f7efe2 0%, #faf6f0 58%, #f2e8d8 100%) !important; }
+body[data-theme="light"] .locker-room-bg    { background: linear-gradient(135deg, #e6f4ee 0%, #f3f8f6 58%, #e5f2ec 100%) !important; }
+body[data-theme="light"] .social-room-bg    { background: linear-gradient(135deg, #eceafe 0%, #f5f4fe 58%, #e8ecfc 100%) !important; }
+body[data-theme="light"] .theme-room-banner *,
+body[data-theme="light"] .tab-scene-banner * {
+text-shadow: none !important;
+}
+body[data-theme="light"] .theme-room-banner [style*="color:#f8fafc"],
+body[data-theme="light"] .theme-room-banner [style*="color:#ecfdf5"],
+body[data-theme="light"] .theme-room-banner [style*="color:#ffffff"],
+body[data-theme="light"] .tab-scene-banner [style*="color:#f8fafc"],
+body[data-theme="light"] .tab-scene-banner [style*="color:#ffffff"] {
+color: #0f172a !important;
+}
+body[data-theme="light"] .theme-room-banner [style*="color:#6ee7b7"],
+body[data-theme="light"] .theme-room-banner [style*="color:#a7f3d0"],
+body[data-theme="light"] .theme-room-banner [style*="color:#34d399"] {
+color: #0f766e !important;
+}
+body[data-theme="light"] .theme-room-banner [style*="rgba(16,185,129,0.20)"] {
+background: rgba(15, 118, 110, 0.12) !important;
+border-color: rgba(15, 118, 110, 0.25) !important;
+color: #0f766e !important;
+}
+/* Convert all stray dark-navy inline containers (outside pitch & crests) to crisp light surfaces */
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background:rgba(15,23,42"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background: rgba(15,23,42"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background:#0f172a"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background: #0f172a"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background:#111827"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background: #111827"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background:#0b1220"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background:#0d1526"] {
+background: #ffffff !important;
+border-color: rgba(15, 23, 42, 0.10) !important;
+}
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background:rgba(30,41,59"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background: rgba(30,41,59"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background:#1e293b"],
+body[data-theme="light"] :not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.toast)[style*="background: #1e293b"] {
+background: #eef2f6 !important;
+border-color: rgba(15, 23, 42, 0.10) !important;
+}
+/* Fix washed-out dark-mode text colors on light surfaces (preserving pitch/2D stage/buttons/crests) */
+body[data-theme="light"] :not(.pitch-2d):not(#live2dStage):not(.club-crest):not(.st-crest-mini):not(.player-disc):not(.btn-primary):not(.toast) > [style*="color:#e2e8f0"],
+body[data-theme="light"] [style*="color:#e2e8f0"]:not(.club-crest):not(.player-disc):not(#v101OvPas),
+body[data-theme="light"] [style*="color:#cbd5e1"]:not(.club-crest):not(.player-disc) {
+color: #1e293b !important;
+}
+body[data-theme="light"] [style*="color:#6ee7b7"],
+body[data-theme="light"] [style*="color:#34d399"]:not(#v101OvXg),
+body[data-theme="light"] [style*="color:#86efac"],
+body[data-theme="light"] [style*="color:#a7f3d0"] {
+color: #047857 !important;
+}
+body[data-theme="light"] [style*="color:#7dd3fc"],
+body[data-theme="light"] [style*="color:#38bdf8"],
+body[data-theme="light"] [style*="color:#60a5fa"] {
+color: #0369a1 !important;
+}
+body[data-theme="light"] [style*="color:#fbbf24"]:not(#v101OvCor),
+body[data-theme="light"] [style*="color:#fcd34d"],
+body[data-theme="light"] [style*="color:#fde68a"] {
+color: #b45309 !important;
+}
+body[data-theme="light"] [style*="color:#f87171"],
+body[data-theme="light"] [style*="color:#fb7185"] {
+color: #b91c1c !important;
+}
+/* Live Match & MOTM & Pills in Light Theme */
+body[data-theme="light"] .match-overlay,
+body[data-theme="light"] #liveMatchOverlay {
+background: #f1f4f8 !important;
+color: #0f172a;
+}
+body[data-theme="light"] #live2dWrap {
+background: #e6ecf3 !important;
+border-bottom-color: rgba(15, 23, 42, 0.10) !important;
+}
+body[data-theme="light"] #liveMotmBanner {
+background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%) !important;
+border-color: rgba(217, 119, 6, 0.35) !important;
+}
+body[data-theme="light"] #liveMotmName {
+color: #0f172a !important;
+}
+body[data-theme="light"] #liveMotmRating {
+background: rgba(217, 119, 6, 0.15) !important;
+color: #92400e !important;
+border-color: rgba(217, 119, 6, 0.35) !important;
+}
+body[data-theme="light"] .nm-comp-pill.cup-mode,
+body[data-theme="light"] .comp-cup {
+background: rgba(217, 119, 6, 0.12);
+color: #b45309;
+}
+body[data-theme="light"] .nm-comp-pill.euro-mode,
+body[data-theme="light"] .comp-euro {
+background: rgba(37, 99, 235, 0.11);
+color: #1d4ed8;
+}
+body[data-theme="light"] .ha-home { background: rgba(4, 120, 87, 0.12); color: #047857; }
+body[data-theme="light"] .ha-away { background: rgba(185, 28, 28, 0.11); color: #b91c1c; }
+body[data-theme="light"] .v152-tac-bar {
+background: #e9eef4 !important;
+border-color: rgba(15, 23, 42, 0.10) !important;
+}
+body[data-theme="light"] .v152-tac-bar [data-v152-tac-tab] {
+color: #475569;
+}
+body[data-theme="light"] #v154StyleEffectBox {
+background: #f8fafc !important;
+color: #334155 !important;
+border-color: rgba(15, 23, 42, 0.10) !important;
+}
+body[data-theme="light"] .ind-award-pill {
+background: linear-gradient(135deg, rgba(124, 58, 237, 0.10), rgba(37, 99, 235, 0.08));
+border-color: rgba(124, 58, 237, 0.28);
+color: #5b21b6;
+}
+body[data-theme="light"] .trophy-strip-card {
+background: linear-gradient(135deg, #fef9e7 0%, #fffdf5 100%);
+border-color: rgba(217, 119, 6, 0.30);
+color: #0f172a;
 }
 /* THEME: STADIUM GREEN (STADYUM YEŞİL) */
 body[data-theme="stadium"] {
