@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v210 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v211 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -5486,6 +5486,307 @@ body[data-theme="light"] .v209-role-tag.neg { color: #842029; }
   white-space: normal !important;
   line-height: 1.35 !important;
   overflow-wrap: break-word !important;
+}
+
+
+/* =========================================================================
+   v211: GLOBAL MINIMALIST UNIFICATION PASS (ALL SCREENS & ALL 6 THEMES)
+   ========================================================================= */
+
+/* 1. Ortak Yüzey, Köşe ve Boşluk Ritmi */
+:root {
+  --v211-r-card: 14px;
+  --v211-r-ctrl: 10px;
+}
+.surface,
+.kpi-card,
+.v199-club-hero,
+.v199-vital-card,
+.home-hub-card,
+.v202-card,
+.v208-month-shell,
+.menu-card-v182 {
+  border-radius: var(--v211-r-card) !important;
+  box-shadow: none !important;
+}
+.modal-box,
+.modal-sheet {
+  border-radius: 18px !important;
+}
+.elevated,
+.v159-pm-stat-strip,
+.v159-scout-cell,
+.v209-fine-card,
+.v209-trole-box,
+.v209-xi-card,
+.wdl-card,
+.record-tile,
+.obj-row,
+.fac-card {
+  border-radius: var(--v211-r-ctrl) !important;
+}
+
+/* Aşırı radyal kulüp parlamalarını yumuşat (kopukluk yerine sakin vurgu) */
+.v199-club-hero::before,
+#nextMatchCard::before,
+#clubModal .modal-box::before,
+#playerModal .v159-pm-hero::before,
+#matchReportModal .match-versus::before,
+#preMatchOverlay > div:first-child::before {
+  opacity: 0.38 !important;
+}
+
+/* 2. Modallardaki Eski Karikatür Room Banner'larını Yeni Sade Dile Eşitle */
+.modal-box .theme-room-banner {
+  background: var(--elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-left: 3px solid var(--accent) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+.modal-box .theme-room-banner svg.room-bg {
+  display: none !important;
+}
+.modal-box .theme-room-banner h3,
+.modal-box .theme-room-banner .room-fg > div > div {
+  color: var(--text) !important;
+}
+.modal-box .theme-room-banner .room-fg > div > div[style*="color:#bfdbfe"],
+.modal-box .theme-room-banner .room-fg > span {
+  color: var(--muted) !important;
+}
+.modal-box .theme-room-banner .btn-ghost {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* 3. Genel Ekran (#tab-home) — Kompakt, Tekrarsız ve Bütünlüklü Akış */
+#tab-home.stack-lg > * + * {
+  margin-top: 9px;
+}
+#v199ClubHero {
+  padding: 11px 13px !important;
+}
+.v199-vitals-row {
+  gap: 7px !important;
+}
+.v199-vital-card {
+  padding: 8px 6px !important;
+  gap: 5px !important;
+}
+.v199-ring-wrap,
+.v199-ring-wrap svg {
+  width: 36px !important;
+  height: 36px !important;
+}
+.v199-ring-val {
+  font-size: 9.5px !important;
+}
+@media (min-width: 520px) {
+  .v199-vital-card {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 8px 10px !important;
+    gap: 9px !important;
+  }
+  .v199-vital-info {
+    align-items: flex-start !important;
+  }
+}
+
+/* KPI ızgarasını 4 ağır kutu yerine tek parça temiz istatistik şeridine çevir */
+#homeClubKpiGrid.kpi-grid {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--v211-r-card);
+  padding: 4px !important;
+  gap: 0 !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+#homeClubKpiGrid .kpi-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 7px 4px !important;
+  text-align: center;
+  align-items: center;
+}
+#homeClubKpiGrid .kpi-card + .kpi-card {
+  border-left: 1px solid var(--border) !important;
+}
+#homeClubKpiGrid .kpi-label {
+  font-size: 9px !important;
+}
+#homeClubKpiGrid .kpi-value {
+  font-size: 13px !important;
+}
+@media (min-width: 480px) {
+  #homeClubKpiGrid .kpi-value {
+    font-size: 14.5px !important;
+  }
+}
+
+/* Maç Merkezi kartında iç içe koyu kutu yığılmasını temizle */
+#nextMatchCard {
+  padding: 12px !important;
+}
+#nextMatchCard .next-match-hdr {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 2px 4px !important;
+  box-shadow: none !important;
+}
+#nextMatchCard .v158-team-box {
+  background: rgba(148, 163, 184, 0.07) !important;
+  border: 1px solid var(--border) !important;
+  padding: 10px 8px !important;
+}
+body[data-theme="light"] #nextMatchCard .v158-team-box {
+  background: rgba(15, 23, 42, 0.05) !important;
+}
+#nextMatchCard .v199-ovr-compare {
+  background: transparent !important;
+  border: none !important;
+  padding: 4px 2px 2px !important;
+}
+
+/* Gelen Kutusu, Sosyal Medya ve Mini Puan Durumu sadeleştirmesi */
+.home-hub-card {
+  padding: 10px 12px !important;
+  border-color: var(--border) !important;
+}
+.v199-mini-st-row {
+  padding: 7px 9px !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+}
+.v199-mini-st-row.is-me {
+  background: var(--accent-soft) !important;
+}
+
+/* 4. Taktik, Oyun Planı & Antrenman (#tab-tactics) — Katman Kalabalığını Azalt */
+#v152TacPane_plan .surface,
+#v152TacPane_train .surface {
+  padding: 11px !important;
+}
+#v154StyleGrid button {
+  padding: 8px 9px !important;
+  border-radius: 10px !important;
+}
+#v154StyleEffectBox,
+.v207-train-summary {
+  border-radius: 9px !important;
+  padding: 7px 10px !important;
+  font-size: 10.5px !important;
+}
+.v209-fine-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding: 7px 0 !important;
+}
+.v209-fine-card:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+.v209-xi-card {
+  padding: 8px 9px !important;
+  gap: 5px !important;
+}
+.v210-xi-desc {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 2px !important;
+}
+#v152TacPane_train .train-btn {
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+}
+
+/* 5. Transfer (#tab-transfer) — 11 Mevki Butonunu Tek Satır Şerit Yap */
+#transferBuyWrap .surface > div:last-child {
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+#transferBuyWrap .surface > div:last-child > div:first-child {
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+#transferBuyWrap .pos-filter-btn {
+  flex: 0 0 auto;
+  border-radius: 999px !important;
+  padding: 5px 10px !important;
+}
+#tab-transfer .info-chip-pill {
+  background: var(--elevated) !important;
+  border-color: var(--border) !important;
+  padding: 7px 9px !important;
+}
+#transferMarketList .v158-transfer-row,
+#transferSellList .player-list-row {
+  border-radius: 11px !important;
+}
+
+/* 6. Takvim (#tab-calendar) & Lig (#tab-table) — Daha Temiz Izgara */
+.v208-day-cell {
+  border-radius: 9px !important;
+  min-height: 56px !important;
+}
+.cal-card-v197 {
+  border-radius: 11px !important;
+  padding: 9px 11px !important;
+}
+
+/* 7. Hoca Ekranı (#tab-manager) — Üst Yedekleme Bandını İncelt & Karneyi Düzleştir */
+#tab-manager > .surface:first-child {
+  padding: 8px 11px !important;
+  background: var(--elevated) !important;
+  border-style: dashed !important;
+}
+#tab-manager .wdl-card {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  padding: 8px 6px !important;
+}
+
+/* 8. Canlı Maç (#liveMatchOverlay) — Temiz Kenar Yönetimi & Emojisiz Kapsül */
+#liveMatchOverlay #livePauseBtn::before,
+#liveMatchOverlay #liveSpeedBtn::before,
+#liveMatchOverlay #liveTacticsBtn::before,
+#liveMatchOverlay #liveRatingsBtn::before,
+#liveMatchOverlay #liveSkipBtn::before {
+  content: none !important;
+  display: none !important;
+}
+#liveMatchOverlay .live-dock-pill::before {
+  display: none !important;
+}
+#liveMatchOverlay .live-dock-pill {
+  border-radius: 16px !important;
+  padding: 5px !important;
+}
+#liveMatchOverlay .live-dock-pill .live-controls-bar .btn {
+  border-radius: 11px !important;
+  font-size: 11px !important;
+  padding: 8px 7px !important;
+}
+#v202TouchlineDesk {
+  gap: 7px !important;
+}
+#v202TouchlineDesk .v202-card {
+  padding: 9px 11px !important;
+}
+#v202TouchlineDesk .v202-chip {
+  font-size: 10px !important;
+  padding: 2.5px 7px !important;
 }
 
 </style>
