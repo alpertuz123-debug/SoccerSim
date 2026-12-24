@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e14">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Soccer Simulator v211 — 2026–27 Menajerlik</title>
+<title>Soccer Simulator v228 — 2026–27 Menajerlik</title>
 <style>
 :root {
 --bg: #0b0e14;
@@ -1385,7 +1385,7 @@ body[data-theme="winter"] .kpi-card,
 body[data-theme="winter"] .modal-sheet,
 body[data-theme="winter"] .modal-box,
 body[data-theme="winter"] .tactics-stat-box,
-body[data-theme="winter"] .v158-team-box,
+body[data-theme="winter"] .v158-team-box:not(#nextHomeBox):not(#nextAwayBox),
 body[data-theme="winter"] .fixture-row,
 body[data-theme="winter"] .record-tile,
 body[data-theme="winter"] .mgr-link-bar,
@@ -5490,303 +5490,1245 @@ body[data-theme="light"] .v209-role-tag.neg { color: #842029; }
 
 
 /* =========================================================================
-   v211: GLOBAL MINIMALIST UNIFICATION PASS (ALL SCREENS & ALL 6 THEMES)
+   v225: COMPACT NEXT MATCH CARD, MODERN FLOATING DOCK,
+         MODERN STANDINGS CONTROLS & FULL-VISIBILITY FORM COLUMN
    ========================================================================= */
 
-/* 1. Ortak Yüzey, Köşe ve Boşluk Ritmi */
-:root {
-  --v211-r-card: 14px;
-  --v211-r-ctrl: 10px;
+/* --- 2. MODERN FLOATING BOTTOM DOCK (.mobile-nav) --- */
+.mobile-nav {
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  width: calc(100% - 20px) !important;
+  max-width: 460px !important;
+  border-radius: 24px !important;
+  padding: 5px 6px !important;
+  gap: 3px !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.11) !important;
 }
+.mobile-nav .nav-btn {
+  position: relative !important;
+  border-radius: 17px !important;
+  padding: 7px 2px 5px !important;
+  gap: 2.5px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease !important;
+}
+.mobile-nav .nav-btn:active {
+  transform: scale(0.92) !important;
+}
+.mobile-nav .nav-btn .svg-icon {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.9;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.mobile-nav .nav-btn span {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+  opacity: 0.80;
+  transition: opacity 0.18s ease !important;
+}
+
+.mobile-nav .nav-btn.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent-text) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+}
+
+.mobile-nav .nav-btn.active .svg-icon {
+  stroke-width: 2.25;
+  transform: translateY(-1px) scale(1.06) !important;
+}
+.mobile-nav .nav-btn.active span {
+  font-weight: 800 !important;
+  opacity: 1;
+}
+/* Theme-true dock polish */
+body[data-theme="light"] .mobile-nav {
+  background: #bcc5d1 !important;
+  border-color: rgba(18, 26, 38, 0.22) !important;
+  box-shadow: 0 10px 26px -4px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.44) !important;
+}
+body[data-theme="light"] .mobile-nav .nav-btn.active {
+  border-color: rgba(18, 26, 38, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+body[data-theme="winter"] .mobile-nav {
+  background: #0d1f39 !important;
+  border-color: rgba(186, 230, 253, 0.28) !important;
+  box-shadow: 0 12px 30px -4px rgba(2, 10, 24, 0.78), inset 0 1px 0 rgba(224, 242, 254, 0.16) !important;
+}
+body[data-theme="amoled"] .mobile-nav {
+  background: #0a0d13 !important;
+  border-color: rgba(203, 213, 225, 0.16) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+body[data-theme="stadium"] .mobile-nav {
+  background: #0a1d14 !important;
+  border-color: rgba(74, 222, 128, 0.26) !important;
+}
+body[data-theme="glass"] .mobile-nav {
+  background: #0a131d !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* --- 3. MODERN LEAGUE TABLE CONTROLS (#tab-table) --- */
+.v225-table-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+@media (min-width: 720px) {
+  .v225-table-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .v225-table-seg {
+    flex: 1 1 auto;
+    max-width: 470px;
+  }
+  .v225-league-bar {
+    flex: 0 0 auto;
+    min-width: 220px;
+  }
+}
+
+.v225-table-seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.v225-table-seg .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px !important;
+  border-radius: 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.v225-table-seg .btn:active {
+  transform: scale(0.97);
+}
+.v225-table-seg .btn.btn-ghost {
+  background: transparent !important;
+  color: var(--muted) !important;
+  border-color: transparent !important;
+}
+.v225-table-seg .btn.btn-ghost:hover {
+  color: var(--text) !important;
+  background: rgba(148, 163, 184, 0.08) !important;
+}
+.v225-table-seg .btn.btn-primary {
+  background: var(--accent-soft) !important;
+  color: var(--accent-text) !important;
+  border-color: var(--accent) !important;
+  font-weight: 800 !important;
+  filter: none !important;
+}
+body[data-theme="light"] .v225-table-seg .btn.btn-primary {
+  background: var(--accent) !important;
+  color: var(--accent-fg) !important;
+  border-color: transparent !important;
+}
+body[data-theme="winter"] .v225-table-seg {
+  background: #0b1c33;
+  border-color: rgba(147, 197, 253, 0.22);
+}
+body[data-theme="amoled"] .v225-table-seg {
+  background: #080a0e;
+  border-color: rgba(203, 213, 225, 0.12);
+}
+
+/* Integrated Modern League Dropdown Pill */
+.v225-league-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 8px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  min-width: 0;
+}
+.v225-league-bar:has(#tableLeagueSelect.hidden) {
+  display: none !important;
+}
+.v225-league-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v225-league-ico .svg-icon {
+  width: 13px;
+  height: 13px;
+}
+.v225-league-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.v225-league-bar #tableLeagueSelect {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 26px 6px 2px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+  border-radius: 8px !important;
+}
+body[data-theme="winter"] .v225-league-bar {
+  background: #0b1c33;
+  border-color: rgba(147, 197, 253, 0.22);
+}
+body[data-theme="amoled"] .v225-league-bar {
+  background: #080a0e;
+  border-color: rgba(203, 213, 225, 0.12);
+}
+body[data-theme="light"] .v225-league-bar {
+  background: #b6bfcb;
+  border-color: rgba(18, 26, 38, 0.20);
+}
+
+/* Modern 2-Tab Segmented Bar for Managers Filter */
+.v225-mgr-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+.v225-mgr-seg .btn {
+  width: 100%;
+  padding: 7px 8px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+.v225-mgr-seg .btn.btn-ghost {
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+.v225-mgr-seg .btn.btn-primary {
+  background: var(--accent-soft) !important;
+  color: var(--accent-text) !important;
+  border-color: var(--accent) !important;
+  filter: none !important;
+}
+body[data-theme="light"] .v225-mgr-seg .btn.btn-primary {
+  background: var(--accent) !important;
+  color: var(--accent-fg) !important;
+  border-color: transparent !important;
+}
+
+/* --- 4. STANDINGS TABLE: ZERO HALF-CLIPPED FORM, CLEAN SWIPE-RIGHT REVEAL --- */
+#standingsCard.v225-st-card,
+#wsTableWrap.v225-st-card {
+  padding: 4px 0 0 !important;
+  overflow: hidden !important;
+}
+.v225-st-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.v225-st-scroll table {
+  width: 100%;
+  min-width: 452px;
+  border-collapse: collapse;
+}
+#standingsCard.v225-st-card thead th,
+#wsTableWrap.v225-st-card thead th {
+  white-space: nowrap;
+  padding: 8px 5px;
+}
+#standingsCard.v225-st-card tbody td,
+#wsTableWrap.v225-st-card tbody td {
+  padding: 8px 5px;
+  white-space: nowrap;
+}
+/* Column proportions: # -> P fills mobile screen cleanly; Form sits cleanly right after P */
+.v225-st-scroll th:nth-child(1),
+.v225-st-scroll td:nth-child(1) {
+  width: 34px;
+  padding-left: 8px !important;
+  padding-right: 4px !important;
+}
+.v225-st-scroll th:nth-child(2),
+.v225-st-scroll td:nth-child(2) {
+  min-width: 138px;
+  max-width: 180px;
+}
+.v225-st-scroll td:nth-child(2) .st-club-cell {
+  max-width: 168px;
+}
+.v225-st-scroll th:nth-child(3),
+.v225-st-scroll td:nth-child(3),
+.v225-st-scroll th:nth-child(4),
+.v225-st-scroll td:nth-child(4),
+.v225-st-scroll th:nth-child(5),
+.v225-st-scroll td:nth-child(5),
+.v225-st-scroll th:nth-child(6),
+.v225-st-scroll td:nth-child(6) {
+  min-width: 24px;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+.v225-st-scroll th:nth-child(7),
+.v225-st-scroll td:nth-child(7) {
+  min-width: 32px;
+}
+.v225-st-scroll th:nth-child(8),
+.v225-st-scroll td:nth-child(8) {
+  min-width: 40px;
+  padding-right: 8px !important;
+}
+.v225-st-scroll th:nth-child(9),
+.v225-st-scroll td:nth-child(9),
+.v225-st-scroll th.v225-form-th,
+.v225-st-scroll td.v200-form-td {
+  min-width: 84px;
+  text-align: center !important;
+  padding-left: 8px !important;
+  padding-right: 14px !important;
+}
+.v225-st-scroll .v200-st-form {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.v225-st-scroll .v200-st-fdot {
+  width: 7.5px;
+  height: 7.5px;
+}
+
+/* Subtle mobile-only swipe hint (hidden on wider screens where Form is already 100% visible) */
+.v225-st-swipe-hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 12px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.78;
+}
+@media (min-width: 500px) {
+  .v225-st-scroll table {
+    min-width: 100%;
+  }
+  .v225-st-swipe-hint {
+    display: none;
+  }
+}
+
+
+/* =========================================================================
+   v226: AIRY & PROMINENT NEXT MATCH HERO, MODERN INBOX & SOCIAL HUB CARDS,
+         MINIMAL MODERN TRANSFER & MANAGER SCREENS
+   ========================================================================= */
+
+/* --- 2. MODERN & PROMINENT INBOX + SOCIAL MEDIA HUB CARDS --- */
+.v226-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+.v226-hub-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px !important;
+  padding: 13px 13px 11px !important;
+  background: var(--surface) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px !important;
+  text-align: left;
+  min-width: 0;
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.18s ease, transform 0.14s ease !important;
+}
+.v226-hub-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.v226-hub-card.is-inbox::before {
+  background: radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.18), transparent 64%);
+}
+.v226-hub-card.is-social::before {
+  background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 64%);
+}
+.v226-hub-card > * {
+  position: relative;
+  z-index: 1;
+}
+.v226-hub-card:active {
+  transform: scale(0.975) !important;
+}
+.v226-hub-card.is-inbox:hover {
+  border-color: var(--accent) !important;
+}
+.v226-hub-card.is-social:hover {
+  border-color: #38bdf8 !important;
+}
+.v226-hub-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+.v226-hub-id {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.v226-hub-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v226-hub-ico .svg-icon {
+  width: 17px;
+  height: 17px;
+}
+.v226-hub-ico.is-inbox {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+.v226-hub-ico.is-social {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+.v226-hub-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.v226-hub-kicker {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.1;
+}
+.v226-hub-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v226-hub-card.is-social #homeSocialBadge {
+  background: #38bdf8;
+  color: #041524;
+}
+.v226-hub-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+.v226-hub-preview {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+.v226-hub-arrow {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1;
+  flex-shrink: 0;
+}
+body[data-theme="light"] .v226-hub-card {
+  background: #bcc5d1 !important;
+  border-color: rgba(18, 26, 38, 0.20) !important;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+}
+body[data-theme="light"] .v226-hub-ico.is-social {
+  background: rgba(29, 78, 216, 0.14);
+  color: #1d4ed8;
+  border-color: rgba(29, 78, 216, 0.28);
+}
+body[data-theme="light"] .v226-hub-card.is-social #homeSocialBadge {
+  background: #1d4ed8;
+  color: #eef2f6;
+}
+body[data-theme="winter"] .v226-hub-card {
+  border-color: rgba(147, 197, 253, 0.24) !important;
+}
+body[data-theme="amoled"] .v226-hub-card {
+  background: #0a0d12 !important;
+  border-color: rgba(203, 213, 225, 0.13) !important;
+}
+@media (max-width: 390px) {
+  .v226-hub-card {
+    padding: 11px 10px 10px !important;
+    gap: 8px !important;
+  }
+  .v226-hub-ico {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+  }
+  .v226-hub-ico .svg-icon {
+    width: 15px;
+    height: 15px;
+  }
+  .v226-hub-name {
+    font-size: 12px;
+  }
+}
+
+/* --- 3. MODERN & MINIMAL TRANSFER TAB (#tab-transfer) --- */
+.v226-tr-head {
+  width: 100%;
+}
+#tab-transfer .v226-tr-kpis.info-chip-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  width: 100%;
+}
+#tab-transfer .v226-tr-kpi.info-chip-pill {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 13px !important;
+  padding: 9px 10px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+#tab-transfer .v226-tr-kpi.is-budget {
+  border-color: rgba(16, 185, 129, 0.34) !important;
+}
+body[data-theme="winter"] #tab-transfer .v226-tr-kpi.is-budget {
+  border-color: rgba(56, 189, 248, 0.38) !important;
+}
+.v226-tr-kpi-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.v226-tr-kpi-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.1;
+}
+.v226-tr-kpi-val {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.v226-tr-kpi-val.is-accent {
+  color: var(--accent-text);
+}
+
+/* Shared 3-Column Modern Segmented Control (Matches League Table & Tactics!) */
+.v226-seg-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.v226-seg-3 .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 6px !important;
+  border-radius: 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.v226-seg-3 .btn:active { transform: scale(0.97); }
+.v226-seg-3 .btn.btn-ghost {
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+.v226-seg-3 .btn.btn-ghost:hover {
+  color: var(--text) !important;
+  background: rgba(148, 163, 184, 0.08) !important;
+}
+.v226-seg-3 .btn.btn-primary {
+  background: var(--accent-soft) !important;
+  color: var(--accent-text) !important;
+  border-color: var(--accent) !important;
+  font-weight: 800 !important;
+  filter: none !important;
+}
+body[data-theme="light"] .v226-seg-3 .btn.btn-primary {
+  background: var(--accent) !important;
+  color: var(--accent-fg) !important;
+  border-color: transparent !important;
+}
+body[data-theme="winter"] .v226-seg-3 {
+  background: #0b1c33;
+  border-color: rgba(147, 197, 253, 0.22);
+}
+body[data-theme="amoled"] .v226-seg-3 {
+  background: #080a0e;
+  border-color: rgba(203, 213, 225, 0.12);
+}
+
+/* Streamlined Transfer Filter Card */
+.v226-tr-filter {
+  padding: 12px !important;
+  border-radius: 15px !important;
+}
+.v226-tr-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v226-tr-search-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: 10px;
+  padding: 8.5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.v226-tr-count {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  padding: 5px 9px;
+  border-radius: 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.v226-tr-selects {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.v226-tr-selects-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.v226-tr-selects select {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 8px 26px 8px 10px !important;
+  border-radius: 10px;
+}
+
+/* Single-Row Scrollable Position Filter Strip (Replaces messy 3-row wrapping!) */
+.v226-pos-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+  width: 100%;
+}
+.v226-pos-strip .pos-filter-btn {
+  flex: 0 0 auto;
+  padding: 5.5px 11px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border: 1px solid var(--border) !important;
+}
+.v226-pos-strip .pos-filter-btn.btn-soft {
+  border-color: var(--accent) !important;
+}
+
+/* --- 4. MODERN & MINIMAL MANAGER TAB (#tab-manager) --- */
+.v226-mgr-hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 14px !important;
+  border-radius: 17px !important;
+  border: 1px solid var(--border-strong) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v226-mgr-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.v226-mgr-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.v226-mgr-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.v226-mgr-name {
+  font-size: 17.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.15;
+}
+.v226-mgr-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.v226-mgr-trust {
+  margin-top: 6px;
+}
+.v226-mgr-trust-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.v226-mgr-trust-head strong {
+  color: var(--accent-text);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.v226-mgr-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.v226-mgr-actions .btn {
+  width: 100%;
+  padding: 8.5px 6px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  border-radius: 11px !important;
+}
+
+/* Compact 4-Column Career KPI Strip */
+#tab-manager .v226-mgr-kpis.kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+@media (max-width: 360px) {
+  #tab-manager .v226-mgr-kpis.kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+#tab-manager .v226-mgr-kpis .kpi-card {
+  text-align: center;
+  padding: 10px 6px !important;
+  border-radius: 13px;
+}
+#tab-manager .v226-mgr-kpis .kpi-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#tab-manager .v226-mgr-kpis .kpi-value {
+  font-size: 16px;
+  font-weight: 900;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified Minimalist Manager Section Cards */
+.v226-mgr-sec {
+  padding: 13px !important;
+  border-radius: 15px !important;
+}
+.v226-sec-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.v226-sec-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.v226-sec-meta {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+/* Refined W/D/L Stat Tiles */
+.v226-wdl {
+  padding: 10px 6px !important;
+  border-radius: 12px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border-top-width: 2.5px !important;
+}
+.v226-wdl.is-w { border-top-color: #10b981 !important; }
+.v226-wdl.is-d { border-top-color: #f59e0b !important; }
+.v226-wdl.is-l { border-top-color: #ef4444 !important; }
+.v226-wdl-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.v226-wdl-val {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.v226-wdl-pct {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.v226-mgr-substats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  text-align: center;
+}
+.v226-mgr-substats > .elevated {
+  padding: 8px 6px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.v226-mgr-substats > .elevated span {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.v226-mgr-substats > .elevated strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal Bottom Utility Backup Card */
+.v226-backup-card {
+  padding: 11px 13px !important;
+  border-radius: 14px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.v226-backup-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.v226-backup-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+}
+.v226-backup-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.v226-backup-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.v226-backup-btns .btn {
+  padding: 6.5px 11px !important;
+  font-size: 11px !important;
+  border-radius: 9px !important;
+}
+
+
+/* =========================================================================
+   v227: CLEANER & SIMPLER NEXT MATCH CARD + REDUCED EMBOSS / BEVEL EFFECT
+   ========================================================================= */
+
+/* --- 2. GLOBAL EMBOSS / BEVEL REDUCTION (FLATTER, CLEANER, CALMER DEPTH) --- */
+/* Strip top white inset-bevel highlights & soften heavy shadows across themes */
 .surface,
 .kpi-card,
 .v199-club-hero,
 .v199-vital-card,
-.home-hub-card,
-.v202-card,
-.v208-month-shell,
-.menu-card-v182 {
-  border-radius: var(--v211-r-card) !important;
+.v225-table-seg,
+.v226-seg-3,
+.v225-league-bar,
+.v226-mgr-hero-card,
+.v226-mgr-sec,
+.v226-backup-card,
+#tab-transfer .v226-tr-kpi.info-chip-pill {
   box-shadow: none !important;
+}
+
+/* Soft, clean elevation only on truly floating layers (dock, modals, toast) */
+.mobile-nav {
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.36) !important;
+}
+.mobile-nav .nav-btn.active {
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+.live-dock-pill,
+.setup-start-dock {
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.36) !important;
 }
 .modal-box,
 .modal-sheet {
-  border-radius: 18px !important;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.48) !important;
 }
-.elevated,
-.v159-pm-stat-strip,
-.v159-scout-cell,
-.v209-fine-card,
-.v209-trole-box,
-.v209-xi-card,
-.wdl-card,
-.record-tile,
-.obj-row,
-.fac-card {
-  border-radius: var(--v211-r-ctrl) !important;
+.v226-hub-card {
+  border-width: 1px !important;
+  box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.18) !important;
 }
 
-/* Aşırı radyal kulüp parlamalarını yumuşat (kopukluk yerine sakin vurgu) */
-.v199-club-hero::before,
-#nextMatchCard::before,
-#clubModal .modal-box::before,
-#playerModal .v159-pm-hero::before,
-#matchReportModal .match-versus::before,
-#preMatchOverlay > div:first-child::before {
-  opacity: 0.38 !important;
-}
-
-/* 2. Modallardaki Eski Karikatür Room Banner'larını Yeni Sade Dile Eşitle */
-.modal-box .theme-room-banner {
-  background: var(--elevated) !important;
-  border: 1px solid var(--border) !important;
-  border-left: 3px solid var(--accent) !important;
-  border-radius: 12px !important;
-  padding: 10px 12px !important;
-  color: var(--text) !important;
+/* Winter Theme: keep exact icy-blue palette, remove glossy 3D bevels & heavy card shadows */
+body[data-theme="winter"] .app-header {
   box-shadow: none !important;
 }
-.modal-box .theme-room-banner svg.room-bg {
-  display: none !important;
+body[data-theme="winter"] .surface,
+body[data-theme="winter"] .kpi-card,
+body[data-theme="winter"] .tactics-stat-box,
+body[data-theme="winter"] .v158-team-box,
+body[data-theme="winter"] .fixture-row,
+body[data-theme="winter"] .record-tile,
+body[data-theme="winter"] .mgr-link-bar,
+body[data-theme="winter"] .cup-card,
+body[data-theme="winter"] .wdl-card,
+body[data-theme="winter"] .award-card,
+body[data-theme="winter"] .v159-pm-hero,
+body[data-theme="winter"] .v159-pm-stat-strip,
+body[data-theme="winter"] .v159-scout-cell,
+body[data-theme="winter"] .trophy-strip-card,
+body[data-theme="winter"] .ind-award-pill,
+body[data-theme="winter"] .cal-card-v197,
+body[data-theme="winter"] .club-pick-card-v194 {
+  background: #0e203a !important;
+  box-shadow: none !important;
 }
-.modal-box .theme-room-banner h3,
-.modal-box .theme-room-banner .room-fg > div > div {
-  color: var(--text) !important;
+body[data-theme="winter"] .modal-sheet,
+body[data-theme="winter"] .modal-box {
+  background: #0d1e36 !important;
+  box-shadow: 0 12px 30px -8px rgba(2, 10, 24, 0.62) !important;
 }
-.modal-box .theme-room-banner .room-fg > div > div[style*="color:#bfdbfe"],
-.modal-box .theme-room-banner .room-fg > span {
-  color: var(--muted) !important;
+body[data-theme="winter"] .mobile-nav,
+body[data-theme="winter"] .live-dock-pill,
+body[data-theme="winter"] .setup-start-dock {
+  box-shadow: 0 6px 20px -4px rgba(2, 10, 24, 0.50) !important;
 }
-.modal-box .theme-room-banner .btn-ghost {
-  background: var(--surface) !important;
-  color: var(--text) !important;
-  border-color: var(--border-strong) !important;
+body[data-theme="winter"] .btn-primary {
+  background: #38bdf8 !important;
+  box-shadow: none !important;
 }
-
-/* 3. Genel Ekran (#tab-home) — Kompakt, Tekrarsız ve Bütünlüklü Akış */
-#tab-home.stack-lg > * + * {
-  margin-top: 9px;
+body[data-theme="winter"] .menu-card-v182 {
+  background: #0d1e36 !important;
+  box-shadow: 0 8px 24px -8px rgba(2, 10, 24, 0.45) !important;
 }
-#v199ClubHero {
-  padding: 11px 13px !important;
+body[data-theme="winter"] .tab-scene-banner,
+body[data-theme="winter"] .theme-room-banner {
+  box-shadow: none !important;
 }
-.v199-vitals-row {
-  gap: 7px !important;
-}
-.v199-vital-card {
-  padding: 8px 6px !important;
-  gap: 5px !important;
-}
-.v199-ring-wrap,
-.v199-ring-wrap svg {
-  width: 36px !important;
-  height: 36px !important;
-}
-.v199-ring-val {
-  font-size: 9.5px !important;
-}
-@media (min-width: 520px) {
-  .v199-vital-card {
-    flex-direction: row !important;
-    justify-content: flex-start !important;
-    text-align: left !important;
-    padding: 8px 10px !important;
-    gap: 9px !important;
-  }
-  .v199-vital-info {
-    align-items: flex-start !important;
-  }
+body[data-theme="winter"] .v226-hub-card {
+  background: #0e203a !important;
+  box-shadow: none !important;
 }
 
-/* KPI ızgarasını 4 ağır kutu yerine tek parça temiz istatistik şeridine çevir */
-#homeClubKpiGrid.kpi-grid {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--v211-r-card);
-  padding: 4px !important;
-  gap: 0 !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+/* Sis Grisi (Light) Theme: remove strong white 0.34-0.44 inset bevel highlights */
+body[data-theme="light"] .app-header {
+  box-shadow: none !important;
 }
-#homeClubKpiGrid .kpi-card {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 7px 4px !important;
-  text-align: center;
-  align-items: center;
+body[data-theme="light"] .kpi-card,
+body[data-theme="light"] .surface,
+body[data-theme="light"] .v158-team-box,
+body[data-theme="light"] .next-match-hdr,
+body[data-theme="light"] .fixture-row,
+body[data-theme="light"] .record-tile,
+body[data-theme="light"] .mgr-link-bar,
+body[data-theme="light"] .v159-pm-hero,
+body[data-theme="light"] .v159-pm-stat-strip,
+body[data-theme="light"] .v159-scout-cell,
+body[data-theme="light"] .cup-card,
+body[data-theme="light"] .player-list-row,
+body[data-theme="light"] .v158-transfer-row,
+body[data-theme="light"] .bench-chip,
+body[data-theme="light"] .xi-role-row,
+body[data-theme="light"] .btn-ghost,
+body[data-theme="light"] .csel-opt,
+body[data-theme="light"] .league-pill-btn:not(.active),
+body[data-theme="light"] .info-chip-pill,
+body[data-theme="light"] .menu-tile-btn,
+body[data-theme="light"] .menu-footer-row,
+body[data-theme="light"] .cal-card-v197,
+body[data-theme="light"] .club-pick-card-v194,
+body[data-theme="light"] .tab-scene-banner,
+body[data-theme="light"] .theme-room-banner,
+body[data-theme="light"] .v226-hub-card {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
 }
-#homeClubKpiGrid .kpi-card + .kpi-card {
-  border-left: 1px solid var(--border) !important;
+body[data-theme="light"] .mobile-nav,
+body[data-theme="light"] .live-dock-pill,
+body[data-theme="light"] .setup-start-dock {
+  box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.18) !important;
 }
-#homeClubKpiGrid .kpi-label {
-  font-size: 9px !important;
+body[data-theme="light"] .mobile-nav .nav-btn.active {
+  box-shadow: none !important;
 }
-#homeClubKpiGrid .kpi-value {
-  font-size: 13px !important;
+body[data-theme="light"] .modal-box,
+body[data-theme="light"] .modal-sheet {
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.22) !important;
 }
-@media (min-width: 480px) {
-  #homeClubKpiGrid .kpi-value {
-    font-size: 14.5px !important;
-  }
+body[data-theme="light"] input[type="text"],
+body[data-theme="light"] input[type="number"],
+body[data-theme="light"] select,
+body[data-theme="light"] textarea {
+  box-shadow: none !important;
 }
 
-/* Maç Merkezi kartında iç içe koyu kutu yığılmasını temizle */
+/* Keep AMOLED pure flat */
+body[data-theme="amoled"] .mobile-nav,
+body[data-theme="amoled"] .live-dock-pill,
+body[data-theme="amoled"] .setup-start-dock {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75) !important;
+}
+
+
+/* =========================================================================
+   v228: EXACT PIXEL-SPLIT STANDINGS TABLE (100% COLS #..P + CLEAN SWIPE FORM)
+         & UNTOUCHED v210 NEXT MATCH CARD PROTECTION
+   ========================================================================= */
+
+/* Protect untouched v210 #nextMatchCard subtle surface feel (soft shadow, no heavy bevel) */
 #nextMatchCard {
-  padding: 12px !important;
+  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.28) !important;
 }
-#nextMatchCard .next-match-hdr {
-  background: transparent !important;
-  border: none !important;
-  padding: 0 2px 4px !important;
+body[data-theme="amoled"] #nextMatchCard {
   box-shadow: none !important;
 }
-#nextMatchCard .v158-team-box {
-  background: rgba(148, 163, 184, 0.07) !important;
-  border: 1px solid var(--border) !important;
-  padding: 10px 8px !important;
-}
-body[data-theme="light"] #nextMatchCard .v158-team-box {
-  background: rgba(15, 23, 42, 0.05) !important;
-}
-#nextMatchCard .v199-ovr-compare {
-  background: transparent !important;
-  border: none !important;
-  padding: 4px 2px 2px !important;
+
+/* Exact 100% viewport split for Standings (# -> P = 100%, Form = clean 92px right panel) */
+#standingsCard.v225-st-card .v225-st-scroll,
+#wsTableWrap.v225-st-card .v225-st-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
 }
 
-/* Gelen Kutusu, Sosyal Medya ve Mini Puan Durumu sadeleştirmesi */
-.home-hub-card {
-  padding: 10px 12px !important;
-  border-color: var(--border) !important;
-}
-.v199-mini-st-row {
-  padding: 7px 9px !important;
-  border-radius: 10px !important;
-  background: transparent !important;
-}
-.v199-mini-st-row.is-me {
-  background: var(--accent-soft) !important;
+#standingsCard.v225-st-card .v225-st-scroll table,
+#wsTableWrap.v225-st-card .v225-st-scroll table {
+  table-layout: fixed !important;
+  width: calc(100% + 92px) !important;
+  min-width: 0 !important;
+  border-collapse: collapse !important;
 }
 
-/* 4. Taktik, Oyun Planı & Antrenman (#tab-tactics) — Katman Kalabalığını Azalt */
-#v152TacPane_plan .surface,
-#v152TacPane_train .surface {
-  padding: 11px !important;
+/* Explicit column widths (box-sizing: border-box guarantees Cols 1..8 == EXACTLY 100%) */
+.v225-st-scroll col.st-c-rank    { width: 32px; }
+.v225-st-scroll col.st-c-rank-ws { width: 50px; }
+.v225-st-scroll col.st-c-club    { width: auto; }
+.v225-st-scroll col.st-c-num     { width: 24px; }
+.v225-st-scroll col.st-c-av      { width: 32px; }
+.v225-st-scroll col.st-c-pts     { width: 40px; }
+.v225-st-scroll col.st-c-form    { width: 92px; }
+
+/* Snap targets: start = Cols 1..8 (0px Form visible), end = full 92px Form revealed */
+.v225-st-scroll thead th:nth-child(1) {
+  scroll-snap-align: start;
 }
-#v154StyleGrid button {
-  padding: 8px 9px !important;
-  border-radius: 10px !important;
-}
-#v154StyleEffectBox,
-.v207-train-summary {
-  border-radius: 9px !important;
-  padding: 7px 10px !important;
-  font-size: 10.5px !important;
-}
-.v209-fine-card {
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 1px solid var(--border) !important;
-  border-radius: 0 !important;
-  padding: 7px 0 !important;
-}
-.v209-fine-card:last-child {
-  border-bottom: none !important;
-  padding-bottom: 0 !important;
-}
-.v209-xi-card {
-  padding: 8px 9px !important;
-  gap: 5px !important;
-}
-.v210-xi-desc {
-  background: transparent !important;
-  border: none !important;
-  padding: 0 2px !important;
-}
-#v152TacPane_train .train-btn {
-  padding: 8px 10px !important;
-  border-radius: 10px !important;
+.v225-st-scroll thead th:nth-child(9) {
+  scroll-snap-align: end;
 }
 
-/* 5. Transfer (#tab-transfer) — 11 Mevki Butonunu Tek Satır Şerit Yap */
-#transferBuyWrap .surface > div:last-child {
-  flex-direction: column;
-  align-items: stretch !important;
+/* Tight, clean cell padding so every fixed column has breathing room */
+.v225-st-scroll th,
+.v225-st-scroll td {
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+.v225-st-scroll th:nth-child(1),
+.v225-st-scroll td:nth-child(1) {
+  padding-left: 6px !important;
+  padding-right: 2px !important;
+  text-align: center !important;
+}
+.v225-st-scroll th:nth-child(2),
+.v225-st-scroll td:nth-child(2) {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  overflow: hidden !important;
+}
+.v225-st-scroll td:nth-child(2) .st-club-cell {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
   gap: 6px !important;
 }
-#transferBuyWrap .surface > div:last-child > div:first-child {
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 2px;
+.v225-st-scroll td:nth-child(2) .st-club-cell > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-#transferBuyWrap .pos-filter-btn {
-  flex: 0 0 auto;
-  border-radius: 999px !important;
-  padding: 5px 10px !important;
+.v225-st-scroll th:nth-child(3),
+.v225-st-scroll td:nth-child(3),
+.v225-st-scroll th:nth-child(4),
+.v225-st-scroll td:nth-child(4),
+.v225-st-scroll th:nth-child(5),
+.v225-st-scroll td:nth-child(5),
+.v225-st-scroll th:nth-child(6),
+.v225-st-scroll td:nth-child(6) {
+  padding-left: 1px !important;
+  padding-right: 1px !important;
 }
-#tab-transfer .info-chip-pill {
-  background: var(--elevated) !important;
-  border-color: var(--border) !important;
-  padding: 7px 9px !important;
+.v225-st-scroll th:nth-child(7),
+.v225-st-scroll td:nth-child(7) {
+  padding-left: 2px !important;
+  padding-right: 2px !important;
 }
-#transferMarketList .v158-transfer-row,
-#transferSellList .player-list-row {
-  border-radius: 11px !important;
+.v225-st-scroll th:nth-child(8),
+.v225-st-scroll td:nth-child(8) {
+  padding-left: 2px !important;
+  padding-right: 6px !important;
+}
+/* Crisp divider right at the 100% seam between P and Form */
+.v225-st-scroll th:nth-child(9),
+.v225-st-scroll td:nth-child(9),
+.v225-st-scroll th.v225-form-th,
+.v225-st-scroll td.v200-form-td {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  text-align: center !important;
+  border-left: 1px solid var(--border) !important;
+}
+.v225-st-scroll .v200-st-form {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+.v225-st-scroll .v200-st-fdot {
+  width: 7.5px !important;
+  height: 7.5px !important;
 }
 
-/* 6. Takvim (#tab-calendar) & Lig (#tab-table) — Daha Temiz Izgara */
-.v208-day-cell {
-  border-radius: 9px !important;
-  min-height: 56px !important;
-}
-.cal-card-v197 {
-  border-radius: 11px !important;
-  padding: 9px 11px !important;
-}
-
-/* 7. Hoca Ekranı (#tab-manager) — Üst Yedekleme Bandını İncelt & Karneyi Düzleştir */
-#tab-manager > .surface:first-child {
-  padding: 8px 11px !important;
-  background: var(--elevated) !important;
-  border-style: dashed !important;
-}
-#tab-manager .wdl-card {
-  background: transparent !important;
-  border: 1px solid var(--border) !important;
-  padding: 8px 6px !important;
-}
-
-/* 8. Canlı Maç (#liveMatchOverlay) — Temiz Kenar Yönetimi & Emojisiz Kapsül */
-#liveMatchOverlay #livePauseBtn::before,
-#liveMatchOverlay #liveSpeedBtn::before,
-#liveMatchOverlay #liveTacticsBtn::before,
-#liveMatchOverlay #liveRatingsBtn::before,
-#liveMatchOverlay #liveSkipBtn::before {
-  content: none !important;
-  display: none !important;
-}
-#liveMatchOverlay .live-dock-pill::before {
-  display: none !important;
-}
-#liveMatchOverlay .live-dock-pill {
-  border-radius: 16px !important;
-  padding: 5px !important;
-}
-#liveMatchOverlay .live-dock-pill .live-controls-bar .btn {
-  border-radius: 11px !important;
-  font-size: 11px !important;
-  padding: 8px 7px !important;
-}
-#v202TouchlineDesk {
-  gap: 7px !important;
-}
-#v202TouchlineDesk .v202-card {
-  padding: 9px 11px !important;
-}
-#v202TouchlineDesk .v202-chip {
-  font-size: 10px !important;
-  padding: 2.5px 7px !important;
+/* On wider screens (>= 520px), show ALL 9 columns 100% without scrolling */
+@media (min-width: 520px) {
+  #standingsCard.v225-st-card .v225-st-scroll,
+  #wsTableWrap.v225-st-card .v225-st-scroll {
+    scroll-snap-type: none;
+  }
+  #standingsCard.v225-st-card .v225-st-scroll table,
+  #wsTableWrap.v225-st-card .v225-st-scroll table {
+    width: 100% !important;
+  }
+  .v225-st-swipe-hint {
+    display: none !important;
+  }
 }
 
 </style>
@@ -6269,26 +7211,42 @@ body[data-theme="light"] #nextMatchCard .v158-team-box {
 </div>
 <button id="openBoardMeetingFromHomeBtn" type="button" class="btn btn-danger" style="padding:7px 12px;font-size:11.5px;">Toplantıya Katıl</button>
 </div>
-<div class="home-hub-grid">
-<button id="openInboxBtn" type="button" class="home-hub-card">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-<div style="display:flex;align-items:center;gap:6px;">
-<svg class="svg-icon" style="color:var(--accent-text);" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-<strong style="font-size:12.5px;">Gelen Kutusu</strong>
-</div>
-<span id="homeInboxBadge" class="unread-pill hidden">0</span>
-</div>
-<div id="homeInboxPreview" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Yönetim ve kulüp bildirimleri</div>
+<div class="home-hub-grid v226-hub-grid">
+<button id="openInboxBtn" type="button" class="home-hub-card v226-hub-card is-inbox">
+  <div class="v226-hub-top">
+    <div class="v226-hub-id">
+      <span class="v226-hub-ico is-inbox" aria-hidden="true">
+        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </span>
+      <div class="v226-hub-titles">
+        <span class="v226-hub-kicker">Kulüp Postası</span>
+        <strong class="v226-hub-name">Gelen Kutusu</strong>
+      </div>
+    </div>
+    <span id="homeInboxBadge" class="unread-pill hidden">0</span>
+  </div>
+  <div class="v226-hub-foot">
+    <span id="homeInboxPreview" class="v226-hub-preview">Yönetim ve kulüp bildirimleri</span>
+    <span class="v226-hub-arrow" aria-hidden="true">›</span>
+  </div>
 </button>
-<button id="openSocialBtn" type="button" class="home-hub-card">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-<div style="display:flex;align-items:center;gap:6px;">
-<svg class="svg-icon" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-<strong style="font-size:12.5px;">Sosyal Medya</strong>
-</div>
-<span id="homeSocialBadge" class="unread-pill hidden">0</span>
-</div>
-<div id="homeSocialPreview" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Yorumcular, taraftarlar ve kulüpler</div>
+<button id="openSocialBtn" type="button" class="home-hub-card v226-hub-card is-social">
+  <div class="v226-hub-top">
+    <div class="v226-hub-id">
+      <span class="v226-hub-ico is-social" aria-hidden="true">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <div class="v226-hub-titles">
+        <span class="v226-hub-kicker">Canlı Gündem</span>
+        <strong class="v226-hub-name">Sosyal Medya</strong>
+      </div>
+    </div>
+    <span id="homeSocialBadge" class="unread-pill hidden">0</span>
+  </div>
+  <div class="v226-hub-foot">
+    <span id="homeSocialPreview" class="v226-hub-preview">Yorumcular, taraftarlar ve kulüpler</span>
+    <span class="v226-hub-arrow" aria-hidden="true">›</span>
+  </div>
 </button>
 </div>
 <div class="surface" style="padding:14px;">
@@ -6561,17 +7519,25 @@ body[data-theme="light"] #nextMatchCard .v158-team-box {
 <div class="scene-fg"><div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#fcd34d;">KUPA MÜZESİ &amp; ZİRVE YARIŞI</div><div style="font-size:14px;font-weight:800;">Puan Durumu, Krallık &amp; Avrupa</div></div>
 <div class="scene-fg" style="font-size:20px;">🏆</div>
 </div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-<div style="display:flex;gap:6px;flex-wrap:wrap;">
-<button id="subTabStandingsBtn" type="button" class="btn btn-primary">Puan Durumu</button>
-<button id="subTabScorersBtn" type="button" class="btn btn-ghost">Gol Krallığı</button>
-<button id="subTabCupsBtn" type="button" class="btn btn-ghost">Kupalar &amp; Avrupa</button>
-<button id="subTabManagersBtn" type="button" class="btn btn-ghost">Hocalar</button>
+<div class="v225-table-controls">
+  <div class="v225-table-seg" role="tablist" aria-label="Lig Görünümü">
+    <button id="subTabStandingsBtn" type="button" class="btn btn-primary">Puan Durumu</button>
+    <button id="subTabScorersBtn" type="button" class="btn btn-ghost">Gol Krallığı</button>
+    <button id="subTabCupsBtn" type="button" class="btn btn-ghost">Kupalar</button>
+    <button id="subTabManagersBtn" type="button" class="btn btn-ghost">Hocalar</button>
+  </div>
+  <div id="v225LeagueBar" class="v225-league-bar">
+    <span class="v225-league-ico" aria-hidden="true">
+      <svg class="svg-icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    </span>
+    <span class="v225-league-tag">LİG</span>
+    <select id="tableLeagueSelect"></select>
+  </div>
 </div>
-<select id="tableLeagueSelect" style="width:auto;min-width:140px;padding:6px 10px;font-size:12px;font-weight:700;"></select>
-</div>
-<div id="standingsCard" class="surface table-wrap" style="padding:6px 4px;">
+<div id="standingsCard" class="surface v225-st-card">
+<div class="v225-st-scroll">
 <table>
+<colgroup><col class="st-c-rank"><col class="st-c-club"><col class="st-c-num"><col class="st-c-num"><col class="st-c-num"><col class="st-c-num"><col class="st-c-av"><col class="st-c-pts"><col class="st-c-form"></colgroup>
 <thead>
 <tr>
 <th class="num">#</th>
@@ -6582,11 +7548,13 @@ body[data-theme="light"] #nextMatchCard .v158-team-box {
 <th class="num">M</th>
 <th class="num">AV</th>
 <th class="num">P</th>
-<th class="num" style="text-align:center;">Form</th>
+<th class="num v225-form-th">Form</th>
 </tr>
 </thead>
 <tbody id="standingsBody"></tbody>
 </table>
+</div>
+<div class="v225-st-swipe-hint" aria-hidden="true"><span>Form sütunu için tabloyu sağa kaydır →</span></div>
 <div id="standingsLegend" class="zone-legend"></div>
 </div>
 <div id="scorersCard" class="surface hidden" style="padding:12px;">
@@ -6597,9 +7565,9 @@ body[data-theme="light"] #nextMatchCard .v158-team-box {
 <div id="cupDetailBox" class="stack-sm"></div>
 </div>
 <div id="managersCard" class="surface hidden stack-sm" style="padding:10px;">
-<div style="display:flex;gap:6px;flex-wrap:wrap;">
-<button id="mgrFilterLeagueBtn" type="button" class="btn btn-primary" style="padding:5px 10px;font-size:11px;">Lig Hocaları</button>
-<button id="mgrFilterFreeBtn" type="button" class="btn btn-ghost" style="padding:5px 10px;font-size:11px;">Boşta Olan Hocalar</button>
+<div class="v225-mgr-seg">
+<button id="mgrFilterLeagueBtn" type="button" class="btn btn-primary">Lig Hocaları</button>
+<button id="mgrFilterFreeBtn" type="button" class="btn btn-ghost">Boşta Olan Hocalar</button>
 </div>
 <div id="managersListBox" class="stack-sm"></div>
 </div>
@@ -6619,60 +7587,71 @@ body[data-theme="light"] #nextMatchCard .v158-team-box {
 <div class="scene-fg"><div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#7dd3fc;">TRANSFER MASASI &amp; GÖZLEMCİ OFİSİ</div><div style="font-size:14px;font-weight:800;">Pazarlık, Serbest Pazar &amp; Tesisler</div></div>
 <div class="scene-fg" style="font-size:20px;">✍️</div>
 </div>
-<div class="surface" style="padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-<div class="info-chip-row">
-<div class="info-chip-pill chip-emerald" style="padding:5px 12px 5px 6px;">
-<span class="chip-ico-circle" style="width:24px;height:24px;font-size:12px;">💶</span>
-<div><div style="font-size:9.5px;color:var(--muted);line-height:1;">Bütçe</div><div id="transferBudgetVal" style="font-size:14px;font-weight:800;color:var(--accent-text);line-height:1.2;">€26.0M</div></div>
-</div>
-<div class="info-chip-pill chip-blue" style="padding:5px 11px 5px 6px;">
-<span class="chip-ico-circle" style="width:24px;height:24px;font-size:12px;">👥</span>
-<div><div style="font-size:9.5px;color:var(--muted);line-height:1;">Kadro</div><div id="transferSquadPillVal" style="font-size:13px;font-weight:800;line-height:1.2;">22</div></div>
-</div>
-<div class="info-chip-pill chip-amber" style="padding:5px 11px 5px 6px;">
-<span class="chip-ico-circle" style="width:24px;height:24px;font-size:12px;">🏷️</span>
-<div><div style="font-size:9.5px;color:var(--muted);line-height:1;">Listede</div><div id="transferListedPillVal" style="font-size:13px;font-weight:800;line-height:1.2;">0</div></div>
-</div>
-</div>
-<div style="display:flex;gap:6px;">
-<button id="transferTabBuy" type="button" class="btn btn-primary">Oyuncu Al</button>
-<button id="transferTabSell" type="button" class="btn btn-ghost">Oyuncu Sat</button>
-<button id="transferTabFac" type="button" class="btn btn-ghost">Tesisler</button>
-</div>
+<div class="v226-tr-head stack-sm">
+  <div class="v226-tr-kpis info-chip-row">
+    <div class="v226-tr-kpi is-budget info-chip-pill chip-emerald">
+      <span class="chip-ico-circle">💶</span>
+      <div class="v226-tr-kpi-inner">
+        <span class="v226-tr-kpi-lbl">Bütçe</span>
+        <strong id="transferBudgetVal" class="v226-tr-kpi-val is-accent">€26.0M</strong>
+      </div>
+    </div>
+    <div class="v226-tr-kpi info-chip-pill chip-blue">
+      <span class="chip-ico-circle">👥</span>
+      <div class="v226-tr-kpi-inner">
+        <span class="v226-tr-kpi-lbl">Kadro</span>
+        <strong id="transferSquadPillVal" class="v226-tr-kpi-val">22</strong>
+      </div>
+    </div>
+    <div class="v226-tr-kpi info-chip-pill chip-amber">
+      <span class="chip-ico-circle">🏷️</span>
+      <div class="v226-tr-kpi-inner">
+        <span class="v226-tr-kpi-lbl">Listede</span>
+        <strong id="transferListedPillVal" class="v226-tr-kpi-val">0</strong>
+      </div>
+    </div>
+  </div>
+  <div class="v226-seg-3" role="tablist" aria-label="Transfer Bölümleri">
+    <button id="transferTabBuy" type="button" class="btn btn-primary">Oyuncu Al</button>
+    <button id="transferTabSell" type="button" class="btn btn-ghost">Oyuncu Sat</button>
+    <button id="transferTabFac" type="button" class="btn btn-ghost">Tesisler</button>
+  </div>
 </div>
 <div id="transferBuyWrap" class="stack-sm">
-<div class="surface stack-sm" style="padding:12px;">
-<input id="transferSearchInput" type="text" placeholder="Oyuncu veya kulüp adı ara...">
-<select id="transferLeagueFilter">
-<option value="ALL">Tüm Ligler (7 Lig + Dış Pazar)</option>
-</select>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-<select id="transferClubFilter">
-<option value="ALL">Tüm Kulüpler + Dış Pazar</option>
-</select>
-<select id="transferSortSelect">
-<option value="ovr_desc">Güç: Yüksekten Düşüğe</option>
-<option value="val_asc">Değer: Düşükten Yükseğe</option>
-<option value="val_desc">Değer: Yüksekten Düşüğe</option>
-<option value="age_asc">Yaş: Gençten Yaşlıya</option>
-</select>
-</div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-<div style="display:flex;gap:5px;flex-wrap:wrap;">
-<button type="button" data-pos-filter="ALL" class="pos-filter-btn btn btn-soft" style="padding:5px 9px;font-size:11px;">Tümü</button>
-<button type="button" data-pos-filter="KL" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">KL</button>
-<button type="button" data-pos-filter="STP" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">STP</button>
-<button type="button" data-pos-filter="SĞB" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">SĞB</button>
-<button type="button" data-pos-filter="SLB" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">SLB</button>
-<button type="button" data-pos-filter="DOS" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">DOS</button>
-<button type="button" data-pos-filter="OS" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">OS</button>
-<button type="button" data-pos-filter="OOS" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">OOS</button>
-<button type="button" data-pos-filter="SĞK" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">SĞK</button>
-<button type="button" data-pos-filter="SLK" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">SLK</button>
-<button type="button" data-pos-filter="SNT" class="pos-filter-btn btn btn-ghost" style="padding:5px 9px;font-size:11px;">SNT</button>
-</div>
-<span id="transferCountLabel" style="font-size:11px;color:var(--muted);">0 oyuncu</span>
-</div>
+<div class="surface v226-tr-filter stack-sm">
+  <div class="v226-tr-search-row">
+    <input id="transferSearchInput" type="text" placeholder="🔍 Oyuncu veya kulüp ara...">
+    <span id="transferCountLabel" class="v226-tr-count">0 oyuncu</span>
+  </div>
+  <div class="v226-tr-selects">
+    <select id="transferLeagueFilter">
+      <option value="ALL">Tüm Ligler (17 Lig + Dış Pazar)</option>
+    </select>
+    <div class="v226-tr-selects-2">
+      <select id="transferClubFilter">
+        <option value="ALL">Tüm Kulüpler + Dış Pazar</option>
+      </select>
+      <select id="transferSortSelect">
+        <option value="ovr_desc">Güç: Yüksekten Düşüğe</option>
+        <option value="val_asc">Değer: Düşükten Yükseğe</option>
+        <option value="val_desc">Değer: Yüksekten Düşüğe</option>
+        <option value="age_asc">Yaş: Gençten Yaşlıya</option>
+      </select>
+    </div>
+  </div>
+  <div class="v226-pos-strip">
+    <button type="button" data-pos-filter="ALL" class="pos-filter-btn btn btn-soft">Tümü</button>
+    <button type="button" data-pos-filter="KL" class="pos-filter-btn btn btn-ghost">KL</button>
+    <button type="button" data-pos-filter="STP" class="pos-filter-btn btn btn-ghost">STP</button>
+    <button type="button" data-pos-filter="SĞB" class="pos-filter-btn btn btn-ghost">SĞB</button>
+    <button type="button" data-pos-filter="SLB" class="pos-filter-btn btn btn-ghost">SLB</button>
+    <button type="button" data-pos-filter="DOS" class="pos-filter-btn btn btn-ghost">DOS</button>
+    <button type="button" data-pos-filter="OS" class="pos-filter-btn btn btn-ghost">OS</button>
+    <button type="button" data-pos-filter="OOS" class="pos-filter-btn btn btn-ghost">OOS</button>
+    <button type="button" data-pos-filter="SĞK" class="pos-filter-btn btn btn-ghost">SĞK</button>
+    <button type="button" data-pos-filter="SLK" class="pos-filter-btn btn btn-ghost">SLK</button>
+    <button type="button" data-pos-filter="SNT" class="pos-filter-btn btn btn-ghost">SNT</button>
+  </div>
 </div>
 <div id="transferMarketList" class="stack-sm"></div>
 <button id="transferLoadMoreBtn" type="button" class="btn btn-ghost hidden" style="width:100%;">Daha Fazla Oyuncu Göster</button>
@@ -6692,17 +7671,7 @@ body[data-theme="light"] #nextMatchCard .v158-team-box {
 </div>
 </section>
 <!-- TAB 6: MANAGER / TEKNİK DİREKTÖR -->
-<section id="tab-manager" class="hidden stack-lg">
-<div class="surface" style="padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-  <div>
-    <div style="font-size:12px;font-weight:800;">💾 Kariyer Yedekleme</div>
-    <div style="font-size:10.5px;color:var(--muted);">Kariyerini JSON dosyası olarak sakla veya geri yükle</div>
-  </div>
-  <div style="display:flex;gap:6px;">
-    <button id="v152QuickExportBtn" type="button" class="btn btn-soft" style="padding:6px 10px;font-size:11px;">Dışa Aktar</button>
-    <button id="v152QuickImportBtn" type="button" class="btn btn-ghost" style="padding:6px 10px;font-size:11px;">İçe Aktar</button>
-  </div>
-</div>
+<section id="tab-manager" class="hidden stack-md">
 <div class="tab-scene-banner scene-office-bg">
 <svg class="scene-art" viewBox="0 0 600 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <rect x="380" y="18" width="170" height="84" rx="6" fill="#0f172a" stroke="#64748b" stroke-opacity="0.45" stroke-width="2"/>
@@ -6715,131 +7684,148 @@ body[data-theme="light"] #nextMatchCard .v158-team-box {
 <div class="scene-fg"><div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#cbd5e1;">TEKNİK DİREKTÖR OFİSİ</div><div style="font-size:14px;font-weight:800;">Kariyer Özgeçmişi, İtibar &amp; Yönetim</div></div>
 <div class="scene-fg" style="font-size:20px;">👔</div>
 </div>
-<!-- Hero Profile Card -->
-<div class="surface" style="padding:16px;">
-<div class="mgr-hero">
-<div id="mgrAvatarBig" class="mgr-avatar-frame"></div>
-<div style="flex:1;min-width:190px;">
-<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-<h2 id="mgrNameHeading" style="font-size:18px;font-weight:800;margin:0;">Alper Hoca</h2>
-<span id="mgrTitleBadge" class="obj-badge obj-track">Genç Taktisyen</span>
+
+<!-- Hero Profile Card (Clean Top Anchor) -->
+<div class="surface v226-mgr-hero-card">
+  <div class="v226-mgr-top">
+    <div id="mgrAvatarBig" class="mgr-avatar-frame"></div>
+    <div class="v226-mgr-identity">
+      <div class="v226-mgr-name-row">
+        <h2 id="mgrNameHeading" class="v226-mgr-name">Alper Hoca</h2>
+        <span id="mgrTitleBadge" class="obj-badge obj-track">Genç Taktisyen</span>
+      </div>
+      <div id="mgrClubSub" class="v226-mgr-sub">Galatasaray · 2026-27 Sezonu</div>
+      <div class="v226-mgr-trust">
+        <div class="v226-mgr-trust-head">
+          <span>Yönetim Güveni</span>
+          <strong id="mgrTrustPct">%75</strong>
+        </div>
+        <div class="trust-bar-wrap"><div id="mgrTrustBar" class="trust-bar-fill" style="width:75%;background:var(--accent);"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="v226-mgr-actions">
+    <button id="mgrJobOffersBtn" type="button" class="btn btn-primary">Teklifler</button>
+    <button id="mgrEditAvatarBtn" type="button" class="btn btn-soft">Görünüm</button>
+    <button id="mgrResignBtn" type="button" class="btn btn-danger">İstifa Et</button>
+  </div>
 </div>
-<div id="mgrClubSub" style="font-size:12px;color:var(--muted);margin-top:3px;">Galatasaray · 2026-27 Sezonu</div>
-<div style="margin-top:10px;">
-<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;">
-<span style="color:var(--muted);">Yönetim Güveni</span>
-<strong id="mgrTrustPct" style="color:var(--accent-text);">%75</strong>
+
+<!-- Core Career KPIs (Clean 4-Col Strip) -->
+<div class="kpi-grid v226-mgr-kpis">
+  <div class="kpi-card">
+    <div class="kpi-label">M.B.P.O</div>
+    <div id="mgrPpgVal" class="kpi-value" style="color:var(--accent-text);">0.00</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Maç</div>
+    <div id="mgrPlayedVal" class="kpi-value">0</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Galibiyet</div>
+    <div id="mgrWinRateVal" class="kpi-value">%0</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Kupa</div>
+    <div id="mgrTrophyCountVal" class="kpi-value" style="color:#fbbf24;">0</div>
+  </div>
 </div>
-<div class="trust-bar-wrap"><div id="mgrTrustBar" class="trust-bar-fill" style="width:75%;background:var(--accent);"></div></div>
-</div>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:6px;">
-<button id="mgrJobOffersBtn" type="button" class="btn btn-primary" style="padding:7px 11px;font-size:11px;">Kulüp Teklifleri</button>
-<button id="mgrEditAvatarBtn" type="button" class="btn btn-soft" style="padding:7px 11px;font-size:11px;">Görünümü Düzenle</button>
-<button id="mgrResignBtn" type="button" class="btn btn-danger" style="padding:7px 11px;font-size:11px;">İstifa Et</button>
-</div>
-</div>
-</div>
-<!-- Core Career KPIs -->
-<div class="kpi-grid">
-<div class="kpi-card">
-<div class="kpi-label">M.B.P.O</div>
-<div id="mgrPpgVal" class="kpi-value" style="color:var(--accent-text);">0.00</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label">Toplam Maç</div>
-<div id="mgrPlayedVal" class="kpi-value">0</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label">Kazanma %</div>
-<div id="mgrWinRateVal" class="kpi-value">%0</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label">Kupalar</div>
-<div id="mgrTrophyCountVal" class="kpi-value" style="color:#fbbf24;">0</div>
-</div>
-</div>
+
 <!-- W/D/L Breakdown & Extra Records -->
-<div class="surface stack-md" style="padding:14px;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:13px;font-weight:700;">Kariyer Karnesi</span>
-<span id="mgrTotalPtsLabel" style="font-size:11px;color:var(--muted);">Toplam 0 Puan</span>
+<div class="surface v226-mgr-sec stack-sm">
+  <div class="v226-sec-hdr">
+    <span class="v226-sec-title">Kariyer Karnesi</span>
+    <span id="mgrTotalPtsLabel" class="v226-sec-meta">Toplam 0 Puan</span>
+  </div>
+  <div class="wdl-grid">
+    <div class="wdl-card v226-wdl is-w">
+      <div class="v226-wdl-lbl">Galibiyet</div>
+      <div id="mgrWinVal" class="v226-wdl-val" style="color:#10b981;">0</div>
+      <span id="mgrPctW" class="v226-wdl-pct" style="color:#10b981;">G: %0</span>
+    </div>
+    <div class="wdl-card v226-wdl is-d">
+      <div class="v226-wdl-lbl">Beraberlik</div>
+      <div id="mgrDrawVal" class="v226-wdl-val" style="color:#f59e0b;">0</div>
+      <span id="mgrPctD" class="v226-wdl-pct" style="color:#f59e0b;">B: %0</span>
+    </div>
+    <div class="wdl-card v226-wdl is-l">
+      <div class="v226-wdl-lbl">Mağlubiyet</div>
+      <div id="mgrLossVal" class="v226-wdl-val" style="color:#ef4444;">0</div>
+      <span id="mgrPctL" class="v226-wdl-pct" style="color:#ef4444;">M: %0</span>
+    </div>
+  </div>
+  <div class="wdl-bar" aria-label="Galibiyet beraberlik mağlubiyet dağılımı">
+    <div id="mgrBarW" class="wdl-seg-w" style="width:0%;"></div>
+    <div id="mgrBarD" class="wdl-seg-d" style="width:0%;"></div>
+    <div id="mgrBarL" class="wdl-seg-l" style="width:0%;"></div>
+  </div>
+  <div class="v226-mgr-substats">
+    <div class="elevated">
+      <span>Atılan / Yenilen</span>
+      <strong id="mgrGoalsPair">0 / 0</strong>
+    </div>
+    <div class="elevated">
+      <span>Golsüz Maç</span>
+      <strong id="mgrCleanSheets">0</strong>
+    </div>
+    <div class="elevated">
+      <span>En İyi Seri</span>
+      <strong id="mgrBestRun">0 Maç</strong>
+    </div>
+  </div>
+  <div id="mgrBiggestWinRow" style="font-size:11px;color:var(--muted);display:none;"></div>
 </div>
-<div class="wdl-grid">
-<div class="wdl-card">
-<div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Galibiyet</div>
-<div id="mgrWinVal" style="font-size:20px;font-weight:800;color:#10b981;margin-top:2px;">0</div>
-</div>
-<div class="wdl-card">
-<div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Beraberlik</div>
-<div id="mgrDrawVal" style="font-size:20px;font-weight:800;color:#f59e0b;margin-top:2px;">0</div>
-</div>
-<div class="wdl-card">
-<div style="font-size:10px;color:var(--muted);text-transform:uppercase;">Mağlubiyet</div>
-<div id="mgrLossVal" style="font-size:20px;font-weight:800;color:#ef4444;margin-top:2px;">0</div>
-</div>
-</div>
-<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:-4px;">
-<span id="mgrPctW" style="color:#10b981;">G: %0</span>
-<span id="mgrPctD" style="color:#f59e0b;">B: %0</span>
-<span id="mgrPctL" style="color:#ef4444;">M: %0</span>
-</div>
-<div class="wdl-bar" aria-label="Galibiyet beraberlik mağlubiyet dağılımı">
-<div id="mgrBarW" class="wdl-seg-w" style="width:0%;"></div>
-<div id="mgrBarD" class="wdl-seg-d" style="width:0%;"></div>
-<div id="mgrBarL" class="wdl-seg-l" style="width:0%;"></div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px;text-align:center;">
-<div class="elevated" style="padding:8px 6px;">
-<div style="color:var(--muted);font-size:10px;">Atılan / Yenilen</div>
-<strong id="mgrGoalsPair" style="font-size:12px;">0 / 0</strong>
-</div>
-<div class="elevated" style="padding:8px 6px;">
-<div style="color:var(--muted);font-size:10px;">Golsüz Maç</div>
-<strong id="mgrCleanSheets" style="font-size:12px;">0</strong>
-</div>
-<div class="elevated" style="padding:8px 6px;">
-<div style="color:var(--muted);font-size:10px;">En İyi Seri</div>
-<strong id="mgrBestRun" style="font-size:12px;">0 Maç</strong>
-</div>
-</div>
-<div id="mgrBiggestWinRow" style="font-size:11px;color:var(--muted);display:none;"></div>
-</div>
+
 <!-- Season Objectives -->
-<div class="surface stack-sm" style="padding:14px;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:13px;font-weight:700;">Sezon Hedefleri</span>
-<span id="mgrObjSeasonTag" style="font-size:11px;color:var(--muted);">2026-27</span>
+<div class="surface v226-mgr-sec stack-sm">
+  <div class="v226-sec-hdr">
+    <span class="v226-sec-title">Sezon Hedefleri</span>
+    <span id="mgrObjSeasonTag" class="v226-sec-meta">2026-27</span>
+  </div>
+  <div id="mgrObjectivesList" class="stack-sm"></div>
 </div>
-<div id="mgrObjectivesList" class="stack-sm"></div>
-</div>
+
 <!-- Trophy Cabinet -->
-<div class="surface stack-sm" style="padding:14px;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:13px;font-weight:700;">Kupa Müzesi</span>
-<span id="mgrTrophySub" style="font-size:11px;color:var(--muted);">Süper Lig</span>
+<div class="surface v226-mgr-sec stack-sm">
+  <div class="v226-sec-hdr">
+    <span class="v226-sec-title">Kupa Müzesi</span>
+    <span id="mgrTrophySub" class="v226-sec-meta">Süper Lig</span>
+  </div>
+  <div id="mgrTrophiesBox"></div>
+  <div id="mgrIndAwardsWrap" class="hidden" style="margin-top:6px;">
+    <div style="font-size:10.5px;font-weight:800;color:#c084fc;margin-bottom:5px;letter-spacing:0.03em;text-transform:uppercase;">Bireysel Ödüller</div>
+    <div id="mgrIndAwardsBox" class="ind-award-strip"></div>
+  </div>
 </div>
-<div id="mgrTrophiesBox"></div>
-<div id="mgrIndAwardsWrap" class="hidden" style="margin-top:6px;">
-<div style="font-size:11px;font-weight:800;color:#c084fc;margin-bottom:4px;">🎖️ Bireysel Ödüller</div>
-<div id="mgrIndAwardsBox" class="ind-award-strip"></div>
-</div>
-</div>
+
 <!-- Club & Career Records Book -->
-<div class="surface stack-sm" style="padding:14px;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:13px;font-weight:700;">Kulüp &amp; Kariyer Rekorları</span>
-<span style="font-size:10.5px;color:var(--muted);">Kalıcı Defter</span>
+<div class="surface v226-mgr-sec stack-sm">
+  <div class="v226-sec-hdr">
+    <span class="v226-sec-title">Kulüp &amp; Kariyer Rekorları</span>
+    <span class="v226-sec-meta">Kalıcı Defter</span>
+  </div>
+  <div id="mgrRecordsGrid" class="records-grid"></div>
 </div>
-<div id="mgrRecordsGrid" class="records-grid"></div>
+
+<!-- Season-by-Season Career History -->
+<div class="surface v226-mgr-sec stack-sm">
+  <div class="v226-sec-hdr">
+    <span class="v226-sec-title">Kariyer Geçmişi</span>
+    <span id="mgrSeasonsCount" class="v226-sec-meta">1 Sezon</span>
+  </div>
+  <div id="mgrHistoryList" class="stack-sm"></div>
 </div>
-<!-- Season-by-Season Career History (Simplified) -->
-<div class="surface stack-sm" style="padding:14px;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:13px;font-weight:700;">Kariyer Geçmişi</span>
-<span id="mgrSeasonsCount" style="font-size:11px;color:var(--muted);">1 Sezon</span>
-</div>
-<div id="mgrHistoryList" class="stack-sm"></div>
+
+<!-- Minimal Utility Footer: Career Backup (Moved cleanly to bottom!) -->
+<div class="surface v226-backup-card">
+  <div class="v226-backup-info">
+    <span class="v226-backup-title">Kariyer Yedekleme</span>
+    <span class="v226-backup-sub">JSON olarak dışa aktar veya geri yükle</span>
+  </div>
+  <div class="v226-backup-btns">
+    <button id="v152QuickExportBtn" type="button" class="btn btn-soft">Dışa Aktar</button>
+    <button id="v152QuickImportBtn" type="button" class="btn btn-ghost">İçe Aktar</button>
+  </div>
 </div>
 </section>
 </main>
@@ -7761,11 +8747,15 @@ Kalecin kırmızı kart gördü! Devam etmek için sahadan bir oyuncuyu seçip y
 <div style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px;">
 <div style="max-width:740px;margin:0 auto;">
 <div id="wsMatchesList" class="stack-sm"></div>
-<div id="wsTableWrap" class="hidden surface table-wrap" style="padding:6px 4px;">
+<div id="wsTableWrap" class="hidden surface v225-st-card">
+<div class="v225-st-scroll">
 <table>
-<thead><tr><th class="num">#</th><th>Takım</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">AV</th><th class="num">P</th><th class="num" style="text-align:center;">Form</th></tr></thead>
+<colgroup><col class="st-c-rank-ws"><col class="st-c-club"><col class="st-c-num"><col class="st-c-num"><col class="st-c-num"><col class="st-c-num"><col class="st-c-av"><col class="st-c-pts"><col class="st-c-form"></colgroup>
+<thead><tr><th class="num">#</th><th>Takım</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">AV</th><th class="num">P</th><th class="num v225-form-th">Form</th></tr></thead>
 <tbody id="wsStandingsBody"></tbody>
 </table>
+</div>
+<div class="v225-st-swipe-hint" aria-hidden="true"><span>Form sütunu için tabloyu sağa kaydır →</span></div>
 <div id="wsStandingsLegend" class="zone-legend"></div>
 </div>
 </div>
@@ -11435,6 +12425,8 @@ sel.innerHTML = LEAGUES_META.map(l => `<option value="${l.id}">${l.name}</option
 if (sel) {
 sel.value = tableLeagueId || game.activeLeagueId || 'super_lig';
 sel.classList.toggle('hidden', tableSubTab === 'cups');
+const lBar = document.getElementById('v225LeagueBar');
+if (lBar) lBar.classList.toggle('hidden', tableSubTab === 'cups');
 }
 document.getElementById('subTabStandingsBtn').className = tableSubTab === 'standings' ? 'btn btn-primary' : 'btn btn-ghost';
 document.getElementById('subTabScorersBtn').className = tableSubTab === 'scorers' ? 'btn btn-primary' : 'btn btn-ghost';
@@ -11451,9 +12443,7 @@ const tot = standings.length;
 body.innerHTML = standings.map((c, idx) => {
 const rank = idx + 1, rCls = getZoneClass(curLid, rank, tot);
 const av = c.stats.gf - c.stats.ga;
-const prevR = (curLid === game.activeLeagueId && game.prevRanks && game.prevRanks[c.id]) || rank;
-const delta = prevR - rank;
-const deltaHtml = delta > 0 ? `<span class="rank-delta delta-up">▲${delta}</span>` : (delta < 0 ? `<span class="rank-delta delta-dn">▼${Math.abs(delta)}</span>` : '');
+const deltaHtml = '';
 const avCls = av > 0 ? 'st-av-pos' : (av < 0 ? 'st-av-neg' : 'st-av-zero');
 return `<tr class="${c.id === game.myClubId ? 'my-row' : ''}"><td class="num" style="white-space:nowrap;"><span class="rank-dot ${rCls}">${rank}</span>${deltaHtml}</td><td><button type="button" data-open-club="${c.id}" class="club-link-btn st-club-cell"><span class="st-crest-mini" style="background:${c.bg};color:${c.fg};">${c.short}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.name}</span></button></td><td class="num">${c.stats.p}</td><td class="num">${c.stats.w}</td><td class="num">${c.stats.d}</td><td class="num">${c.stats.l}</td><td class="num ${avCls}">${av > 0 ? '+' + av : av}</td><td class="num"><span class="st-pts-pill">${c.stats.pts}</span></td></tr>`;
 }).join('');
